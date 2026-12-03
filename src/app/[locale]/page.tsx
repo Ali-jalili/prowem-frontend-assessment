@@ -17,7 +17,7 @@ export default async function Page(props: any) {
 
   return (
     <div id="wrapper">
-      <Header locale={locale} menu={searchParams.menu} />
+      <Header locale={locale} />
       <Hero locale={locale} />
       <Partners locale={locale} />
       <Services locale={locale} />

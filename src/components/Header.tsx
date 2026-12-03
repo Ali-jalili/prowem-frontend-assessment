@@ -2,6 +2,7 @@
 
 import { openDb } from "@/lib/db";
 import localFont from "next/font/local";
+import MobileMenu from "./MobileMenu";
 
 const plusJakartaSans = localFont({
   src: "../app/fonts/PlusJakartaSans-SemiBold.woff2",
@@ -19,7 +20,7 @@ const ubuntu = localFont({
   preload: false,
 });
 
-export default async function Header({ locale, menu }: any) {
+export default async function Header({ locale }: any) {
   const db = openDb();
   const row: any = db
     .prepare(
@@ -30,61 +31,54 @@ export default async function Header({ locale, menu }: any) {
     .get();
   db.close();
 
-  const isOpen = menu == "open";
-
   return (
     <div id="header">
       <div className="header-inner">
         <a href={"/" + locale} className="logo">
-          <img src="/images/logo.svg.svg" alt="Prowem" />
+          <img src="/images/logo.svg" alt="Prowem" />
         </a>
-        <a
-          className="burger"
-          aria-label={isOpen ? "Close menu" : "Open menu"}
-          aria-expanded={isOpen}
-          href={isOpen ? "?" : "?menu=open"}
-        >
-          {isOpen ? "✕" : "☰"}
-        </a>
-        <nav
-          className={`${isOpen ? "nav nav-open" : "nav"} ${plusJakartaSans.className}`}
-        >
-          <a href="#lifecycle">Lifecycle</a>
-          <a href="#services">Services</a>
-          <a href="#">For Clubs</a>
-          <a href="#">Why Prowem</a>
-          <span className="nav-link-unavailable">Details</span>
-          <a href="#">Plans</a>
-          <a href="#faq">FAQ</a>
-          <div className="header-actions">
-            <div className="langs" aria-label="Language selector">
-              <a
-                href="/en"
-                className={locale === "en" ? "lang-active" : ""}
-                aria-current={locale === "en" ? "page" : undefined}
-              >
-                EN
-              </a>
-              <a
-                href="/de"
-                className={locale === "de" ? "lang-active" : ""}
-                aria-current={locale === "de" ? "page" : undefined}
-              >
-                DE
-              </a>
-              <a
-                href="/ar"
-                className={locale === "ar" ? "lang-active" : ""}
-                aria-current={locale === "ar" ? "page" : undefined}
-              >
-                AR
+        <MobileMenu>
+          <nav
+            id="primary-navigation"
+            className={`nav ${plusJakartaSans.className}`}
+          >
+            <a href="#lifecycle">Lifecycle</a>
+            <a href="#services">Services</a>
+            <a href="#">For Clubs</a>
+            <a href="#">Why Prowem</a>
+            <span className="nav-link-unavailable">Details</span>
+            <a href="#">Plans</a>
+            <a href="#faq">FAQ</a>
+            <div className="header-actions">
+              <div className="langs" aria-label="Language selector">
+                <a
+                  href="/en"
+                  className={locale === "en" ? "lang-active" : ""}
+                  aria-current={locale === "en" ? "page" : undefined}
+                >
+                  EN
+                </a>
+                <a
+                  href="/de"
+                  className={locale === "de" ? "lang-active" : ""}
+                  aria-current={locale === "de" ? "page" : undefined}
+                >
+                  DE
+                </a>
+                <a
+                  href="/ar"
+                  className={locale === "ar" ? "lang-active" : ""}
+                  aria-current={locale === "ar" ? "page" : undefined}
+                >
+                  AR
+                </a>
+              </div>
+              <a href="#" className={`header-btn ${ubuntu.className}`}>
+                {row ? row.value : "nav.cta"}
               </a>
             </div>
-            <a href="#" className={`header-btn ${ubuntu.className}`}>
-              {row ? row.value : "nav.cta"}
-            </a>
-          </div>
-        </nav>
+          </nav>
+        </MobileMenu>
       </div>
     </div>
   );
