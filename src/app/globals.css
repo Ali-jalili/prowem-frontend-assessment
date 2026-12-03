@@ -52,19 +52,25 @@ p {
 }
 
 .header-inner {
-  width: 1200px;
+  width: calc(100% - 32px);
+  max-width: 1200px;
   margin: 0 auto;
   height: 60px;
-  line-height: 60px;
+  display: flex;
+  align-items: center;
 }
 
 .logo {
-  float: left;
-  font-size: 22px;
-  font-weight: bold;
-  font-style: italic;
-  color: #ff6600;
+  display: flex;
+  align-items: center;
   margin-right: 60px;
+  flex: 0 0 auto;
+}
+
+.logo img {
+  display: block;
+  width: 132px;
+  height: auto;
 }
 
 .burger {
@@ -72,37 +78,76 @@ p {
 }
 
 .nav {
-  float: left;
-  margin: 0;
-  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex: 1;
+  min-width: 0;
 }
 
 .nav a {
-  margin-right: 22px;
-  font-size: 11px;
-  color: #888;
+  color: #e4e4e4;
+  font-size: 14px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.nav-link-unavailable {
+  color: #e4e4e4;
+  font-size: 14px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-left: auto;
 }
 
 .langs {
-  float: left;
-  margin-left: 30px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .langs a {
-  margin-right: 6px;
-  font-size: 16px;
+  color: #e4e4e4;
+  font-size: 12px;
+  line-height: 24px;
+  padding: 0 5px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.langs a.lang-active {
+  color: #ff6249;
+  background: #1b1b1b;
 }
 
 .header-btn {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 156px;
+  height: 40px;
+  padding: 13px 16px;
+  border: 1px solid #ef6e37;
   float: right;
-  background: #ff6600;
+  background: #ff6249;
   color: #fff;
-  height: 28px;
-  line-height: 28px;
-  padding: 0 16px;
-  border-radius: 20px;
-  margin-top: 16px;
-  font-size: 11px;
+  border-radius: 50px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.nav .header-btn {
+  font-size: 16px;
+  line-height: 1;
 }
 
 /* ---------- hero ---------- */
@@ -682,14 +727,18 @@ p {
 
   .logo {
     margin-left: 10px;
-    margin-right: 0;
+    margin-right: auto;
+  }
+
+  .logo img {
+    width: 100px;
   }
 
   .burger {
     display: block;
-    float: right;
     font-size: 24px;
     margin-right: 10px;
+    line-height: 1;
   }
 
   .nav {
@@ -697,28 +746,41 @@ p {
   }
 
   .nav-open {
-    display: block;
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
     position: absolute;
     top: 60px;
     left: 0;
     background: #000;
     width: 100%;
+    padding: 10px 14px 16px;
+    box-sizing: border-box;
   }
 
   .nav a {
     display: block;
     font-size: 14px;
     line-height: 34px;
-    margin-left: 14px;
   }
 
-  .langs {
-    float: right;
-    margin-right: 10px;
+  .nav-link-unavailable {
+    display: block;
+    font-size: 14px;
+    line-height: 34px;
+  }
+
+  .header-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+    margin: 12px 0 0;
   }
 
   .header-btn {
-    display: none;
+    width: 156px;
+    align-self: flex-start;
   }
 
   .hero-left,
