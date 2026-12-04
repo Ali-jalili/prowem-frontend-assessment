@@ -2,10 +2,35 @@
 
 "use client";
 
-import _ from "lodash";
+import { useState } from "react";
 import { getContentStatusMessage, useContent, t } from "@/lib/api";
 import Image from "next/image";
 import localFont from "next/font/local";
+
+const serviceCards = [
+  {
+    id: 1,
+    accent: "event",
+    icon: "/images/Servies/Cup%20services.svg",
+  },
+  {
+    id: 2,
+    accent: "streaming",
+    icon: "/images/Servies/video%20serviese.svg",
+  },
+  {
+    id: 3,
+    accent: "social",
+    icon: "/images/Servies/Mobile%20servies.svg",
+  },
+  {
+    id: 4,
+    accent: "club",
+    icon: "/images/Servies/Club%20serviese.svg",
+  },
+] as const;
+
+type ServiceId = (typeof serviceCards)[number]["id"];
 
 const bebasNeue = localFont({
   src: "../app/fonts/BebasNeue-Regular.ttf",
@@ -19,6 +44,7 @@ const ubuntuLight = localFont({
 });
 
 export default function Services({ locale }: any) {
+  const [activeServiceId, setActiveServiceId] = useState<ServiceId>(2);
   const contentState = useContent(locale);
 
   if (contentState.status === "loading") {
@@ -38,13 +64,12 @@ export default function Services({ locale }: any) {
   }
 
   const { content } = contentState;
-  const items = _.map([1, 2, 3, 4], (n) => {
-    return {
-      num: _.padStart(String(n), 2, "0"),
-      title: t(content, "services." + n + ".title", locale),
-      text: t(content, "services." + n + ".text", locale),
-    };
-  });
+  const items = serviceCards.map((service) => ({
+    ...service,
+    num: String(service.id).padStart(2, "0"),
+    title: t(content, `services.${service.id}.title`, locale),
+    text: t(content, `services.${service.id}.text`, locale),
+  }));
 
   return (
     <div className="services container" id="services">
@@ -72,17 +97,67 @@ export default function Services({ locale }: any) {
         </p>
       </div>
       <div className="services-list">
-        {_.map(items, (item, index) => (
-          <div className="service" key={index}>
-            <div className="service-num">{item.num}</div>
-            <h2>{item.title}</h2>
-            <p>{item.text}</p>
-            {index == 1 && (
-              <img src="/images/service-live.png" width="300" height="300" />
-            )}
-            <a className="service-more">click here</a>
-          </div>
-        ))}
+        {items.map((item) => {
+          const isActive = activeServiceId === item.id;
+          const headingId = `service-heading-${item.id}`;
+          const descriptionId = `service-description-${item.id}`;
+          const expandedContentId = `service-expanded-content-${item.id}`;
+
+          return (
+            <article
+              className={`service-card service-card--${item.accent}${
+                isActive ? " is-active" : ""
+              }`}
+              key={item.id}
+            >
+              <button
+                className="service-card-trigger"
+                type="button"
+                aria-labelledby={headingId}
+                aria-describedby={descriptionId}
+                aria-expanded={isActive}
+                aria-controls={expandedContentId}
+                onClick={() => setActiveServiceId(item.id)}
+              >
+                <span className={`service-card-number ${bebasNeue.className}`}>
+                  {item.num}
+                </span>
+                <span className="service-card-header">
+                  <span className="service-icon" aria-hidden="true">
+                    <Image src={item.icon} alt="" width={44} height={44} />
+                  </span>
+                  <span className="service-card-heading">
+                    <span
+                      className={`service-card-title ${bebasNeue.className}`}
+                      id={headingId}
+                      role="heading"
+                      aria-level={3}
+                    >
+                      {item.title}
+                    </span>
+                    <span className="service-card-underline" aria-hidden="true" />
+                  </span>
+                  <span className="service-card-arrow" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" focusable="false">
+                      <path d="M3 8h9M8 4l4 4-4 4" />
+                    </svg>
+                  </span>
+                </span>
+                <span
+                  className={`service-card-description ${ubuntuLight.className}`}
+                  id={descriptionId}
+                >
+                  {item.text}
+                </span>
+              </button>
+              <div
+                className="service-card-expanded-content"
+                id={expandedContentId}
+                aria-hidden="true"
+              />
+            </article>
+          );
+        })}
       </div>
     </div>
   );
