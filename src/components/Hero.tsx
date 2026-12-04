@@ -27,7 +27,7 @@ export default function Hero({ locale }: any) {
 
     $(window).on("scroll", function () {
       const y: any = $(window).scrollTop();
-      $(".hero-scene").css("background-position", "center " + y * 0.4 + "px");
+      $(".hero").css("background-position", "center " + y * 0.4 + "px");
       if (y > 50) {
         $("#header").css("box-shadow", "0 2px 10px rgba(255,102,0,0.5)");
       } else {
@@ -69,11 +69,7 @@ export default function Hero({ locale }: any) {
             </a>
           </div>
         </div>
-        <div className="hero-right">
-          <img src="/images/hero-cards.png" />
-        </div>
       </div>
-      <div className="hero-scene" style={{ backgroundImage: "url(/images/hero-scene.png)" }}></div>
     </div>
   );
 }
