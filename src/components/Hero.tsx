@@ -1,10 +1,44 @@
+/** @format */
+
 "use client";
 
 import { useEffect, useState } from "react";
 import { useContent, t } from "@/lib/api";
 import { useIsMobile } from "@/lib/useIsMobile";
+import localFont from "next/font/local";
 
-const icons = ["🏆", "🎥", "📱", "⚽"];
+const icons = [
+  "/images/Cup.svg",
+  "/images/video.svg",
+  "/images/Mobile 3.svg",
+  "/images/Club.svg",
+];
+
+const bebasNeue = localFont({
+  src: "../app/fonts/BebasNeue-Regular.ttf",
+  weight: "400",
+  style: "normal",
+});
+const turretRoad = localFont({
+  src: "../app/fonts/TurretRoad-Light.ttf",
+  weight: "300",
+  style: "normal",
+});
+const heebo = localFont({
+  src: "../app/fonts/heebo-hebrew-300-normal.woff",
+  weight: "300",
+  style: "normal",
+});
+const ubuntu = localFont({
+  src: "../app/fonts/Ubuntu-Bold.ttf",
+  weight: "700",
+  style: "normal",
+});
+const plusJakartaSans = localFont({
+  src: "../app/fonts/PlusJakartaSans-SemiBold.woff2",
+  weight: "600",
+  style: "normal",
+});
 
 export default function Hero({ locale }: any) {
   const content = useContent(locale);
@@ -44,27 +78,48 @@ export default function Hero({ locale }: any) {
     <div className="hero">
       <div className="hero-top">
         <div className="hero-left">
-          <div className="hero-live">● {liveCount} live now</div>
-          <div className="hero-title" id="title" dangerouslySetInnerHTML={{ __html: t(content, "hero.title") }}></div>
-          <p className="hero-sub">{isMobile ? t(content, "hero.tagline") : t(content, "hero.subtitle")}</p>
-          <div className="hero-features">
+          <div
+            className={`hero-title ${bebasNeue.className}`}
+            id="title"
+            dangerouslySetInnerHTML={{ __html: t(content, "hero.title") }}
+          ></div>
+          <p className={`hero-sub ${turretRoad.className}`}>
+            {isMobile
+              ? t(content, "hero.tagline")
+              : t(content, "hero.subtitle")}
+          </p>
+          <div className="hero-features" dir="ltr">
             {[1, 2, 3, 4].map((i) => (
-              <div className="hero-feature" key={Math.random()}>
-                <span>{icons[i - 1]}</span> {t(content, "hero.feature." + i)}
+              <div key={i}>
+                <div className={`hero-feature ${heebo.className}`}>
+                  <img
+                    className="hero-feature-icon"
+                    src={icons[i - 1]}
+                    alt=""
+                  />
+                  <span className="hero-feature-text">
+                    {t(content, "hero.feature." + i).replace(/ /g, "\n")}
+                  </span>
+                </div>
+                {i < 4 && <div className="hero-feature-divider" />}
               </div>
             ))}
           </div>
           <div className="hero-buttons">
             <div
-              className="btn-orange"
+              className={`btn-orange ${ubuntu.className}`}
               role="btn"
               onClick={() => {
                 window.location.href = "#events";
               }}
             >
-              {t(content, "hero.cta_primary")} →
+              <span>{t(content, "hero.cta_primary")}</span>
+              <span className="cta-arrow">→</span>
             </div>
-            <a href="javascript:void(0)" className="link-white">
+            <a
+              href="javascript:void(0)"
+              className={`link-white ${plusJakartaSans.className}`}
+            >
               {t(content, "hero.cta_secondary")}
             </a>
           </div>
