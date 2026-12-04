@@ -1,29 +1,47 @@
 "use client";
 
 import _ from "lodash";
-import { useContent, t } from "@/lib/api";
+import { getContentStatusMessage, useContent, t } from "@/lib/api";
 
 export default function Services({ locale }: any) {
-  const content = useContent(locale);
+  const contentState = useContent(locale);
 
-  if (!content) {
-    return <div className="loading">Loading...</div>;
+  if (contentState.status === "loading") {
+    return (
+      <div className="loading">
+        {getContentStatusMessage(locale, "loading")}
+      </div>
+    );
   }
 
+  if (contentState.status === "error") {
+    return (
+      <div className="loading content-error" role="alert">
+        {getContentStatusMessage(locale, "error")}
+      </div>
+    );
+  }
+
+  const { content } = contentState;
   const items = _.map([1, 2, 3, 4], (n) => {
     return {
       num: _.padStart(String(n), 2, "0"),
-      title: t(content, "services." + n + ".title"),
-      text: t(content, "services." + n + ".text"),
+      title: t(content, "services." + n + ".title", locale),
+      text: t(content, "services." + n + ".text", locale),
     };
   });
 
   return (
     <div className="services" id="services">
       <h4 className="section-title" id="title">
-        {t(content, "services.title1")} <span className="orange">{t(content, "services.title2")}</span>
+        {t(content, "services.title1", locale)}{" "}
+        <span className="orange">
+          {t(content, "services.title2", locale)}
+        </span>
       </h4>
-      <p className="section-sub">{t(content, "services.subtitle")}</p>
+      <p className="section-sub">
+        {t(content, "services.subtitle", locale)}
+      </p>
       <div className="services-list">
         {_.map(items, (item, index) => (
           <div className="service" key={index}>

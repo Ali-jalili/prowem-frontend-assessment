@@ -40,6 +40,10 @@ p {
   text-align: center;
 }
 
+.content-error {
+  color: #ff6249;
+}
+
 /* ---------- header ---------- */
 
 #header {

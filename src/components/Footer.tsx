@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
-import { useContent, t } from "@/lib/api";
+import { getContentStatusMessage, useContent, t } from "@/lib/api";
 
 export default function Footer({ locale }: any) {
-  const content = useContent(locale);
+  const contentState = useContent(locale);
 
   useEffect(() => {
     // ask permission so we can send goal notifications later
@@ -53,8 +53,22 @@ export default function Footer({ locale }: any) {
             OK
           </div>
         </div>
-        <p className="footer-text">{content ? t(content, "footer.tagline") : "..."}</p>
-        <p className="footer-text">{content ? t(content, "footer.copyright") : "..."}</p>
+        <p className="footer-text">
+          {contentState.status === "success"
+            ? t(contentState.content, "footer.tagline", locale)
+            : getContentStatusMessage(
+                locale,
+                contentState.status === "loading" ? "loading" : "error",
+              )}
+        </p>
+        <p className="footer-text">
+          {contentState.status === "success"
+            ? t(contentState.content, "footer.copyright", locale)
+            : getContentStatusMessage(
+                locale,
+                contentState.status === "loading" ? "loading" : "error",
+              )}
+        </p>
         <p className="footer-time">Page loaded at: {new Date().toLocaleTimeString()}</p>
       </div>
       <button className="to-top" onClick={() => window.scrollTo(0, 0)}></button>

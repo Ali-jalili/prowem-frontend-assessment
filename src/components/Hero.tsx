@@ -3,7 +3,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useContent, t } from "@/lib/api";
+import { getContentStatusMessage, useContent, t } from "@/lib/api";
 import { useIsMobile } from "@/lib/useIsMobile";
 import localFont from "next/font/local";
 
@@ -41,7 +41,9 @@ const plusJakartaSans = localFont({
 });
 
 export default function Hero({ locale }: any) {
-  const content = useContent(locale);
+  const contentState = useContent(locale);
+  const content =
+    contentState.status === "success" ? contentState.content : null;
   const isMobile = useIsMobile();
 
   useEffect(() => {
@@ -73,12 +75,14 @@ export default function Hero({ locale }: any) {
               <div
                 className={`hero-title ${bebasNeue.className}`}
                 id="title"
-                dangerouslySetInnerHTML={{ __html: t(content, "hero.title") }}
+                dangerouslySetInnerHTML={{
+                  __html: t(content, "hero.title", locale),
+                }}
               ></div>
               <p className={`hero-sub ${turretRoad.className}`}>
                 {isMobile
-                  ? t(content, "hero.tagline")
-                  : t(content, "hero.subtitle")}
+                  ? t(content, "hero.tagline", locale)
+                  : t(content, "hero.subtitle", locale)}
               </p>
               <div className="hero-features" dir="ltr">
                 {[1, 2, 3, 4].map((i) => (
@@ -90,7 +94,10 @@ export default function Hero({ locale }: any) {
                         alt=""
                       />
                       <span className="hero-feature-text">
-                        {t(content, "hero.feature." + i).replace(/ /g, "\n")}
+                        {t(content, "hero.feature." + i, locale).replace(
+                          / /g,
+                          "\n",
+                        )}
                       </span>
                     </div>
                     {i < 4 && <div className="hero-feature-divider" />}
@@ -105,18 +112,18 @@ export default function Hero({ locale }: any) {
                     window.location.href = "#events";
                   }}
                 >
-                  <span>{t(content, "hero.cta_primary")}</span>
+                  <span>{t(content, "hero.cta_primary", locale)}</span>
                   <span className="cta-arrow">→</span>
                 </div>
                 <a
                   href="javascript:void(0)"
                   className={`link-white ${plusJakartaSans.className}`}
                 >
-                  {t(content, "hero.cta_secondary")}
+                  {t(content, "hero.cta_secondary", locale)}
                 </a>
               </div>
             </>
-          ) : (
+          ) : contentState.status === "loading" ? (
             <>
               <div
                 className={`hero-title hero-title-skeleton ${bebasNeue.className}`}
@@ -165,6 +172,10 @@ export default function Hero({ locale }: any) {
                 <span className="link-white hero-secondary-skeleton" />
               </div>
             </>
+          ) : (
+            <div className="hero-content-error content-error" role="alert">
+              {getContentStatusMessage(locale, "error")}
+            </div>
           )}
         </div>
       </div>

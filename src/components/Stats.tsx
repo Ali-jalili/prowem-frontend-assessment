@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useContent, t } from "@/lib/api";
+import { getContentStatusMessage, useContent, t } from "@/lib/api";
 
 export default function Stats({ locale }: any) {
-  const content = useContent(locale);
+  const contentState = useContent(locale);
   const [tick, setTick] = useState(0);
 
   // glow animation
@@ -14,10 +14,23 @@ export default function Stats({ locale }: any) {
     }, 40);
   }, []);
 
-  if (!content) {
-    return <div className="loading">Loading...</div>;
+  if (contentState.status === "loading") {
+    return (
+      <div className="loading">
+        {getContentStatusMessage(locale, "loading")}
+      </div>
+    );
   }
 
+  if (contentState.status === "error") {
+    return (
+      <div className="loading content-error" role="alert">
+        {getContentStatusMessage(locale, "error")}
+      </div>
+    );
+  }
+
+  const { content } = contentState;
   const glow = Math.abs(Math.sin(tick / 15));
 
   return (
@@ -28,8 +41,12 @@ export default function Stats({ locale }: any) {
           key={Math.random()}
           style={{ boxShadow: "0 0 " + (10 + glow * 25) + "px rgba(255, 102, 0, " + glow + ")" }}
         >
-          <div className="stat-value">{t(content, "stats." + n + ".value")}</div>
-          <div className="stat-label">{t(content, "stats." + n + ".label")}</div>
+          <div className="stat-value">
+            {t(content, "stats." + n + ".value", locale)}
+          </div>
+          <div className="stat-label">
+            {t(content, "stats." + n + ".label", locale)}
+          </div>
         </div>
       ))}
     </div>
