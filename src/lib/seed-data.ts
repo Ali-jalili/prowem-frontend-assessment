@@ -186,7 +186,7 @@ export const events: any = [
   {
     slug: "winter-cup-2026",
     status: "upcoming",
-    image: "/images/event-1.png",
+    image: "/images/Events/winter-cup.png",
     teams: 16,
     location: "Vienna, Austria",
     start_date: "2026-12-19",
@@ -200,7 +200,7 @@ export const events: any = [
   {
     slug: "international-u17",
     status: "live",
-    image: "/images/event-2.png",
+    image: "/images/Events/u17-event.png",
     teams: 24,
     location: "Graz, Austria",
     start_date: "2026-12-01",
@@ -214,7 +214,7 @@ export const events: any = [
   {
     slug: "kleinfeld-wm-2026",
     status: "upcoming",
-    image: "/images/event-3.png",
+    image: "/images/Events/kleinfield.png",
     teams: 32,
     location: "Linz, Austria",
     start_date: "2027-02-06",
@@ -228,7 +228,7 @@ export const events: any = [
   {
     slug: "socca-finals",
     status: "completed",
-    image: "/images/event-4.png",
+    image: "/images/Events/socca-finals.png",
     teams: 8,
     location: "Salzburg, Austria",
     start_date: "2026-10-17",

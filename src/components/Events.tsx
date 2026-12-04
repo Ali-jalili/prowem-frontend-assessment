@@ -1,5 +1,24 @@
 import EventCard from "./EventCard";
 import { openDb } from "@/lib/db";
+import localFont from "next/font/local";
+
+const bebasNeue = localFont({
+  src: "../app/fonts/BebasNeue-Regular.ttf",
+  weight: "400",
+  style: "normal",
+});
+
+const ubuntuLight = localFont({
+  src: "../app/fonts/Ubuntu-Light.ttf",
+  weight: "300",
+  style: "normal",
+});
+
+const ubuntuBold = localFont({
+  src: "../app/fonts/Ubuntu-Bold.ttf",
+  weight: "700",
+  style: "normal",
+});
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:" + (process.env.PORT || 3000);
 
@@ -29,37 +48,48 @@ export default async function Events({ locale, status }: any) {
     console.log("events error", e);
   }
 
+  const title1 = txt["events.title1"] || "Discover events";
+  const title2 = txt["events.title2"] || "running on Prowem";
+
   return (
-    <div className="events container" id="events">
-      <h5 className="section-title" id="title">
-        {txt["events.title1"] || "events.title1"}{" "}
-        <span className="orange">{txt["events.title2"] || "events.title2"}</span>
-      </h5>
-      <div className="events-bar">
-        <div className="tabs">
-          <a href="?status=all#events" className={current == "all" ? "tab tab-active" : "tab"}>
-            {txt["events.filter.all"] || "events.filter.all"}
-          </a>
-          <a href="?status=live#events" className={current == "live" ? "tab tab-active" : "tab"}>
-            {txt["events.filter.live"] || "events.filter.live"}
-          </a>
-          <a href="?status=upcoming#events" className={current == "upcoming" ? "tab tab-active" : "tab"}>
-            {txt["events.filter.upcoming"] || "events.filter.upcoming"}
-          </a>
-          <a href="?status=completed#events" className={current == "completed" ? "tab tab-active" : "tab"}>
-            {txt["events.filter.completed"] || "events.filter.completed"}
+    <section className={`events ${bebasNeue.className}`} id="events" aria-labelledby="events-heading">
+      <div className="events-inner">
+        <h2 className="events-heading" id="events-heading">
+          <span>{title1}</span>
+          <span className="events-heading-accent">{title2}</span>
+        </h2>
+        <div className={`events-controls ${ubuntuLight.className}`}>
+          <nav className="events-tabs" aria-label="Event filters">
+            <a href="?status=all#events" className={current == "all" ? "events-tab events-tab-active" : "events-tab"}>
+              {txt["events.filter.all"] || "All Events"}
+            </a>
+            <a href="?status=live#events" className={current == "live" ? "events-tab events-tab-active" : "events-tab"}>
+              {txt["events.filter.live"] || "Live"}
+            </a>
+            <a href="?status=upcoming#events" className={current == "upcoming" ? "events-tab events-tab-active" : "events-tab"}>
+              {txt["events.filter.upcoming"] || "Upcoming"}
+            </a>
+            <a href="?status=completed#events" className={current == "completed" ? "events-tab events-tab-active" : "events-tab"}>
+              {txt["events.filter.completed"] || "Completed"}
+            </a>
+          </nav>
+          <a href="?status=all#events" className={`events-view-all ${ubuntuBold.className}`}>
+            <span>{txt["events.view_all"] || "View All Events"}</span>
+            <img src="/images/Events/arrow-right.svg" alt="" width="24" height="24" />
           </a>
         </div>
-        <a href="#" className="view-all">
-          {txt["events.view_all"] || "events.view_all"} →
-        </a>
+        <div className="event-list" role="list">
+          {events.length == 0 && <p className="events-empty">{txt["events.empty"] || "No events found."}</p>}
+          {events.map((ev: any) => (
+            <EventCard
+              key={ev.id || ev.slug}
+              event={ev}
+              moreText={txt["events.more"] || "More detail"}
+              locale={locale}
+            />
+          ))}
+        </div>
       </div>
-      <div className="event-list">
-        {events.length == 0 && <p>{txt["events.empty"] || "events.empty"}</p>}
-        {events.map((ev: any, index: number) => (
-          <EventCard key={index} event={ev} moreText={txt["events.more"] || "events.more"} />
-        ))}
-      </div>
-    </div>
+    </section>
   );
 }
