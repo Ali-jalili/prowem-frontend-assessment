@@ -1,11 +1,10 @@
 /** @format */
 
 import { openDb } from "@/lib/db";
+import type { Locale } from "@/lib/api";
 import localFont from "next/font/local";
 import Link from "next/link";
 import MobileMenu from "./MobileMenu";
-
-type Locale = "en" | "de" | "ar";
 
 type HeaderProps = {
   locale: Locale;

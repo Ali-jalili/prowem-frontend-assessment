@@ -2,8 +2,9 @@
 
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { getContentStatusMessage, useContent, t } from "@/lib/api";
+import type { Locale } from "@/lib/api";
 import { useIsMobile } from "@/lib/useIsMobile";
 import localFont from "next/font/local";
 
@@ -40,7 +41,46 @@ const plusJakartaSans = localFont({
   style: "normal",
 });
 
-export default function Hero({ locale }: any) {
+type HeroProps = {
+  locale: Locale;
+};
+
+function renderHeroTitle(title: string): ReactNode[] {
+  let isOrange = false;
+
+  // Interpret only the formatting tags used by the seeded title; other markup stays text.
+  return title
+    .split(/(<br\s*\/?>|<span\s+class=(?:"orange"|'orange')>|<\/span>)/gi)
+    .map((part, index) => {
+      if (/^<br\s*\/?>$/i.test(part)) {
+        return <br key={index} />;
+      }
+
+      if (/^<span\s+class=(?:"orange"|'orange')>$/i.test(part)) {
+        isOrange = true;
+        return null;
+      }
+
+      if (/^<\/span>$/i.test(part)) {
+        isOrange = false;
+        return null;
+      }
+
+      if (!part) {
+        return null;
+      }
+
+      return isOrange ? (
+        <span className="orange" key={index}>
+          {part}
+        </span>
+      ) : (
+        part
+      );
+    });
+}
+
+export default function Hero({ locale }: HeroProps) {
   const contentState = useContent(locale);
   const content =
     contentState.status === "success" ? contentState.content : null;
@@ -75,10 +115,9 @@ export default function Hero({ locale }: any) {
               <div
                 className={`hero-title ${bebasNeue.className}`}
                 id="title"
-                dangerouslySetInnerHTML={{
-                  __html: t(content, "hero.title", locale),
-                }}
-              ></div>
+              >
+                {renderHeroTitle(t(content, "hero.title", locale))}
+              </div>
               <p className={`hero-sub ${turretRoad.className}`}>
                 {isMobile
                   ? t(content, "hero.tagline", locale)

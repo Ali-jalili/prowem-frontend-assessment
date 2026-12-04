@@ -3,6 +3,8 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 
+export type Locale = "en" | "de" | "ar";
+
 export type TranslationContent = Record<string, string>;
 
 type ContentApiResponse = {
@@ -12,20 +14,17 @@ type ContentApiResponse = {
 };
 
 export type ContentState =
-  | { status: "loading"; locale: string }
+  | { status: "loading"; locale: Locale }
   | {
       status: "success";
-      locale: string;
+      locale: Locale;
       content: TranslationContent;
     }
-  | { status: "error"; locale: string; error: Error };
+  | { status: "error"; locale: Locale; error: Error };
 
 type ContentMessageType = "loading" | "error" | "missing";
 
-const contentMessages: Record<
-  string,
-  Record<ContentMessageType, string>
-> = {
+const contentMessages: Record<Locale, Record<ContentMessageType, string>> = {
   en: {
     loading: "Loading...",
     error: "Content could not be loaded. Please try again.",
@@ -46,10 +45,10 @@ const contentMessages: Record<
 const reportedMissingTranslations = new Set<string>();
 
 export function getContentStatusMessage(
-  locale: string,
+  locale: Locale,
   type: ContentMessageType,
 ) {
-  return (contentMessages[locale] ?? contentMessages.en)[type];
+  return contentMessages[locale][type];
 }
 
 function isTranslationContent(value: unknown): value is TranslationContent {
@@ -62,7 +61,7 @@ function isTranslationContent(value: unknown): value is TranslationContent {
   );
 }
 
-export function useContent(locale: string): ContentState {
+export function useContent(locale: Locale): ContentState {
   const [state, setState] = useState<ContentState>({
     status: "loading",
     locale,
@@ -113,7 +112,7 @@ export function useContent(locale: string): ContentState {
   return state.locale === locale ? state : { status: "loading", locale };
 }
 
-export function t(content: TranslationContent, key: string, locale: string) {
+export function t(content: TranslationContent, key: string, locale: Locale) {
   const translation = content[key];
   if (typeof translation === "string" && translation.trim().length > 0) {
     return translation;
