@@ -26,7 +26,7 @@ export default function Footer({ locale }: any) {
   return (
     <div className="footer container">
       <div className="footer-inner">
-        <img src="/images/logo.png" className="footer-logo" />
+        <img src="/images/logo.svg" className="footer-logo" alt="Prowem" />
         <div className="footer-links">
           <a href="#">Lifecycle</a>
           <a href="#">Capabilities</a>

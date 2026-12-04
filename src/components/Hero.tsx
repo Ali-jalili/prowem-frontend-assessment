@@ -10,10 +10,10 @@ import localFont from "next/font/local";
 import Skeleton from "@/components/Skeleton";
 
 const icons = [
-  "/images/Cup.svg",
-  "/images/video.svg",
-  "/images/Mobile 3.svg",
-  "/images/Club.svg",
+  "/images/Hero/Cup.svg",
+  "/images/Hero/video.svg",
+  "/images/Hero/Mobile%203.svg",
+  "/images/Hero/Club.svg",
 ];
 
 const bebasNeue = localFont({
