@@ -493,6 +493,75 @@ p {
 
 /* ---------- services ---------- */
 
+.services-heading {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  margin-left: 0;
+  min-height: 300px;
+  padding: 28px 24px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.services-heading-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.services-heading-art img {
+  display: block;
+  width: min(849px, 100%);
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.services-heading .services-heading-title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  color: #E4E4E4;
+  font-size: 80px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 0.98;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.services-heading .services-heading-title > span {
+  display: block;
+}
+
+.services-heading .services-heading-title .services-heading-accent {
+  color: #FF6249;
+}
+
+.services-heading .services-heading-description {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin: 16px 0 0;
+  color: #E4E4E4;
+  font-size: 17px;
+  line-height: 24px;
+  text-align: center;
+}
+
 .service {
   border: 1px solid #333;
   background: #111;
@@ -938,6 +1007,25 @@ p {
 /* ---------- mobile ---------- */
 
 @media (min-width: 768px) and (max-width: 1199px) {
+  .services-heading {
+    box-sizing: border-box;
+    min-height: clamp(280px, 32vw, 340px);
+    padding: 24px;
+  }
+
+  .services-heading .services-heading-title {
+    font-size: clamp(56px, 7vw, 72px);
+  }
+
+  .services-heading-art img {
+    width: min(849px, 60vw);
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .services-heading .services-heading-title {
+    font-size: 80px;
+  }
 }
 
 @media (max-width: 767px) {
@@ -1137,6 +1225,26 @@ p {
 
   .section-title {
     font-size: 24px;
+  }
+
+  .services-heading {
+    min-height: 0;
+    width: auto;
+    margin-left: 0;
+    padding: 50px 0 20px;
+    overflow: visible;
+  }
+
+  .services-heading-art,
+  .services-heading-description {
+    display: none;
+  }
+
+  .services-heading .services-heading-title {
+    width: min(100%, 360px);
+    font-size: 48px;
+    font-style: normal;
+    line-height: 1;
   }
 
   .section-sub {
