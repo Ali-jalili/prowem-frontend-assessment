@@ -1,6 +1,9 @@
 "use client";
 
 import { getContentStatusMessage, useContent, t } from "@/lib/api";
+import type { Locale } from "@/lib/api";
+import Image from "next/image";
+import Link from "next/link";
 import localFont from "next/font/local";
 
 const bebasNeue = localFont({
@@ -15,11 +18,17 @@ const ubuntuLight = localFont({
   style: "normal",
 });
 
+const ubuntuBold = localFont({
+  src: "../app/fonts/Ubuntu-Bold.ttf",
+  weight: "700",
+  style: "normal",
+});
+
 function UnionGroup({ side }: { side: "left" | "right" }) {
   return (
     <span className={`organized-unions organized-unions-${side}`} aria-hidden="true">
       {Array.from({ length: 3 }, (_, index) => (
-        <img
+        <Image
           key={index}
           className="organized-union"
           src="/images/Organized/Union.svg"
@@ -32,7 +41,7 @@ function UnionGroup({ side }: { side: "left" | "right" }) {
   );
 }
 
-export default function Organized({ locale }: any) {
+export default function Organized({ locale }: { locale: Locale }) {
   const contentState = useContent(locale);
 
   if (contentState.status === "loading") {
@@ -73,6 +82,69 @@ export default function Organized({ locale }: any) {
             {t(content, "organized.subtitle", locale)}
           </p>
         </div>
+        <div className="organized-cards">
+          <article
+            className="organized-card"
+            style={{
+              backdropFilter: "blur(150px)",
+              WebkitBackdropFilter: "blur(150px)",
+            }}
+          >
+            <span className="organized-card-icon" aria-hidden="true">
+              <Image
+                src="/images/Organized/cpu-charge.svg"
+                alt=""
+                width={148}
+                height={148}
+              />
+            </span>
+            <div className="organized-card-copy">
+              <h3 className={`organized-card-title ${bebasNeue.className}`}>
+                {t(content, "organized.ops.title", locale)}
+              </h3>
+              <p className={`organized-card-description ${ubuntuLight.className}`}>
+                {t(content, "organized.ops.text", locale)}
+              </p>
+            </div>
+          </article>
+          <article
+            className="organized-card"
+            style={{
+              backdropFilter: "blur(150px)",
+              WebkitBackdropFilter: "blur(150px)",
+            }}
+          >
+            <span className="organized-card-icon" aria-hidden="true">
+              <Image
+                src="/images/Organized/users.svg"
+                alt=""
+                width={148}
+                height={148}
+              />
+            </span>
+            <div className="organized-card-copy">
+              <h3 className={`organized-card-title ${bebasNeue.className}`}>
+                {t(content, "organized.tech.title", locale)}
+              </h3>
+              <p className={`organized-card-description ${ubuntuLight.className}`}>
+                {t(content, "organized.tech.text", locale)}
+              </p>
+            </div>
+          </article>
+        </div>
+        <Link
+          className={`organized-cta ${ubuntuBold.className}`}
+          href="/dashboard"
+        >
+          <span>{t(content, "organized.cta", locale)}</span>
+          <Image
+            src="/images/arrow-right.svg"
+            alt=""
+            aria-hidden="true"
+            width={24}
+            height={24}
+          />
+        </Link>
       </div>
     </section>
   );
