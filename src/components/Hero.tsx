@@ -70,59 +70,108 @@ export default function Hero({ locale }: any) {
     });
   });
 
-  if (!content) {
-    return <div className="loading">Loading...</div>;
-  }
-
   return (
     <div className="hero">
       <div className="hero-top">
         <div className="hero-left">
-          <div
-            className={`hero-title ${bebasNeue.className}`}
-            id="title"
-            dangerouslySetInnerHTML={{ __html: t(content, "hero.title") }}
-          ></div>
-          <p className={`hero-sub ${turretRoad.className}`}>
-            {isMobile
-              ? t(content, "hero.tagline")
-              : t(content, "hero.subtitle")}
-          </p>
-          <div className="hero-features" dir="ltr">
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i}>
-                <div className={`hero-feature ${heebo.className}`}>
-                  <img
-                    className="hero-feature-icon"
-                    src={icons[i - 1]}
-                    alt=""
-                  />
-                  <span className="hero-feature-text">
-                    {t(content, "hero.feature." + i).replace(/ /g, "\n")}
-                  </span>
-                </div>
-                {i < 4 && <div className="hero-feature-divider" />}
+          {content ? (
+            <>
+              <div
+                className={`hero-title ${bebasNeue.className}`}
+                id="title"
+                dangerouslySetInnerHTML={{ __html: t(content, "hero.title") }}
+              ></div>
+              <p className={`hero-sub ${turretRoad.className}`}>
+                {isMobile
+                  ? t(content, "hero.tagline")
+                  : t(content, "hero.subtitle")}
+              </p>
+              <div className="hero-features" dir="ltr">
+                {[1, 2, 3, 4].map((i) => (
+                  <div key={i}>
+                    <div className={`hero-feature ${heebo.className}`}>
+                      <img
+                        className="hero-feature-icon"
+                        src={icons[i - 1]}
+                        alt=""
+                      />
+                      <span className="hero-feature-text">
+                        {t(content, "hero.feature." + i).replace(/ /g, "\n")}
+                      </span>
+                    </div>
+                    {i < 4 && <div className="hero-feature-divider" />}
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-          <div className="hero-buttons">
-            <div
-              className={`btn-orange ${ubuntu.className}`}
-              role="btn"
-              onClick={() => {
-                window.location.href = "#events";
-              }}
-            >
-              <span>{t(content, "hero.cta_primary")}</span>
-              <span className="cta-arrow">→</span>
-            </div>
-            <a
-              href="javascript:void(0)"
-              className={`link-white ${plusJakartaSans.className}`}
-            >
-              {t(content, "hero.cta_secondary")}
-            </a>
-          </div>
+              <div className="hero-buttons">
+                <div
+                  className={`btn-orange ${ubuntu.className}`}
+                  role="btn"
+                  onClick={() => {
+                    window.location.href = "#events";
+                  }}
+                >
+                  <span>{t(content, "hero.cta_primary")}</span>
+                  <span className="cta-arrow">→</span>
+                </div>
+                <a
+                  href="javascript:void(0)"
+                  className={`link-white ${plusJakartaSans.className}`}
+                >
+                  {t(content, "hero.cta_secondary")}
+                </a>
+              </div>
+            </>
+          ) : (
+            <>
+              <div
+                className={`hero-title hero-title-skeleton ${bebasNeue.className}`}
+                aria-hidden="true"
+              >
+                <span />
+                <span />
+              </div>
+              <p
+                className={`hero-sub hero-sub-skeleton ${turretRoad.className}`}
+                aria-hidden="true"
+              >
+                <span />
+                <span />
+                <span />
+              </p>
+              <div
+                className="hero-features hero-features-skeleton"
+                dir="ltr"
+                aria-hidden="true"
+              >
+                {icons.map((icon, index) => (
+                  <div key={icon}>
+                    <div className="hero-feature">
+                      <img
+                        className="hero-feature-icon"
+                        src={icon}
+                        alt=""
+                      />
+                      <span className="hero-feature-text hero-feature-text-skeleton">
+                        <span />
+                        <span />
+                      </span>
+                    </div>
+                    {index < icons.length - 1 && (
+                      <div className="hero-feature-divider" />
+                    )}
+                  </div>
+                ))}
+              </div>
+              <div className="hero-buttons" aria-hidden="true">
+                <div className="btn-orange hero-cta-skeleton">
+                  <span />
+                  <span className="cta-arrow-placeholder" />
+                </div>
+                <span className="link-white hero-secondary-skeleton" />
+              </div>
+            </>
+          )}
         </div>
       </div>
     </div>
