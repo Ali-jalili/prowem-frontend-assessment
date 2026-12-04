@@ -105,22 +105,16 @@ export default function Hero({ locale }: any) {
                 ))}
               </div>
               <div className="hero-buttons">
-                <div
+                <a
+                  href="#events"
                   className={`btn-orange ${ubuntu.className}`}
-                  role="btn"
-                  onClick={() => {
-                    window.location.href = "#events";
-                  }}
                 >
                   <span>{t(content, "hero.cta_primary", locale)}</span>
                   <span className="cta-arrow">→</span>
-                </div>
-                <a
-                  href="javascript:void(0)"
-                  className={`link-white ${plusJakartaSans.className}`}
-                >
-                  {t(content, "hero.cta_secondary", locale)}
                 </a>
+                <span className={`link-white ${plusJakartaSans.className}`}>
+                  {t(content, "hero.cta_secondary", locale)}
+                </span>
               </div>
             </>
           ) : contentState.status === "loading" ? (
