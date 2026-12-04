@@ -1616,40 +1616,136 @@ p {
 /* ---------- cta ---------- */
 
 .cta {
-  text-align: center;
-  padding: 80px 0;
-  background: linear-gradient(to right, #331400, #000, #002b0f);
   position: relative;
+  isolation: isolate;
+  display: flex;
+  width: 100%;
+  min-height: 610px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 48px 24px;
+  background: #090f17;
+  text-align: center;
 }
 
-.cta-ball {
+.cta::before {
   position: absolute;
-  right: 40px;
-  top: 20px;
-  width: 80px;
-  height: 80px;
+  z-index: -1;
+  top: -48.8px;
+  left: 50%;
+  width: 1921px;
+  height: 708px;
+  transform: translateX(-50%);
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(9, 15, 23, 0) 0%,
+      rgba(9, 15, 23, 0.63) 16%,
+      rgba(9, 15, 23, 0.63) 76%,
+      rgba(9, 15, 23, 0) 100%
+    ),
+    linear-gradient(
+      90deg,
+      #090f17 0%,
+      rgba(9, 15, 23, 0) 24%,
+      rgba(9, 15, 23, 0) 76%,
+      #090f17 100%
+    ),
+    url("/images/Cta/BG-Cta.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%, 100% 100%, cover;
+  content: "";
+  pointer-events: none;
 }
 
-.cta-eyebrow {
-  font-size: 12px;
-  color: #ff6600;
-  text-transform: uppercase;
-  font-weight: normal;
+.cta-content {
+  position: relative;
+  display: flex;
+  width: min(748px, 100%);
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto;
+}
+
+.cta .cta-eyebrow {
+  display: grid;
+  width: 266px;
+  height: 48px;
+  box-sizing: border-box;
+  place-items: center;
   margin: 0;
+  color: #ff6249;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 48px;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin-bottom: 12px;
 }
 
-.cta-title {
-  font-size: 40px;
+.cta .cta-title {
+  width: min(780px, calc(100vw - 48px));
+  flex-shrink: 0;
+  margin: 8px 0 0;
+  color: #e4e4e4;
+  font-size: clamp(48px, 5.263vw, 80px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-align: center;
   text-transform: uppercase;
   font-style: italic;
-  margin: 10px 0;
+}
+
+.cta-title span {
+  display: block;
+}
+
+.cta-title-lines span {
   white-space: nowrap;
 }
 
+.cta-mobile-break {
+  display: none;
+}
+
 .cta-text {
-  font-size: 11px;
-  width: min(420px, 100%);
-  margin: 0 auto 20px auto;
+  width: 100%;
+  height: 48px;
+  box-sizing: border-box;
+  margin: 12px 0 0;
+  color: #e4e4e4;
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 24px;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+.cta-button {
+  display: flex;
+  width: 186px;
+  height: 48px;
+  flex: 0 0 48px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  margin: 24px auto 0;
+  padding: 13px 16px;
+  border: 1px solid #ef6f37;
+  border-radius: 50px;
+  background: #ff6249;
+  color: #090f17;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
 }
 
 /* ---------- faq ---------- */
@@ -2196,14 +2292,6 @@ p {
     margin-bottom: 10px;
   }
 
-  .cta-title {
-    font-size: 30px;
-  }
-
-  .cta-text {
-    width: 100%;
-  }
-
   .faq-list {
     width: 100%;
   }
@@ -2211,6 +2299,86 @@ p {
   .dashboard input,
   .dashboard textarea {
     width: 200px;
+  }
+}
+
+@media (max-width: 767px) {
+  .cta {
+    min-height: 659px;
+    padding: 0 16px;
+  }
+
+  .cta::before {
+    top: 0;
+    width: 400px;
+    height: 676px;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(9, 15, 23, 0.26) 0%,
+        rgba(9, 15, 23, 0.08) 42%,
+        rgba(9, 15, 23, 0.2) 76%,
+        rgba(9, 15, 23, 0.94) 100%
+      ),
+      linear-gradient(
+        90deg,
+        rgba(9, 15, 23, 0.5) 0%,
+        rgba(9, 15, 23, 0) 24%,
+        rgba(9, 15, 23, 0) 76%,
+        rgba(9, 15, 23, 0.5) 100%
+      ),
+      url("/images/Cta/BG-Mobile - Cta.png");
+    background-position: center;
+    background-size: 400px 676px, 400px 676px, 400px 676px;
+  }
+
+  .cta-content {
+    width: min(282px, 100%);
+    min-height: 659px;
+    justify-content: flex-start;
+    gap: 20px;
+    padding-top: 40px;
+    box-sizing: border-box;
+  }
+
+  .cta-eyebrow {
+    width: 191px;
+    height: 16px;
+    flex: 0 0 16px;
+    margin-bottom: 0;
+    font-size: 23px;
+    line-height: 16px;
+  }
+
+  .cta .cta-title {
+    display: flex;
+    width: 100%;
+    height: 192px;
+    flex: 0 0 192px;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0;
+    font-size: clamp(36px, calc((100vw - 48px) * 0.207), 58px);
+    font-style: normal;
+    line-height: 1.1;
+  }
+
+  .cta-mobile-break {
+    display: initial;
+  }
+
+  .cta-text {
+    height: 120px;
+    flex: 0 0 120px;
+    margin: 0;
+    font-size: 17px;
+    line-height: 24px;
+    letter-spacing: 0.03em;
+  }
+
+  .cta-button {
+    flex: 0 0 48px;
+    margin: 0 auto;
   }
 }
 
