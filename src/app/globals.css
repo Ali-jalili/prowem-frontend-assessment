@@ -757,30 +757,170 @@ p {
 
 /* ---------- paperwork ---------- */
 
-.paperwork-row {
-  justify-content: center;
+.paperwork {
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(72px, 6vw, 104px) 0;
+  background-color: #091017;
+  background-image: url("/images/Prowem/bg-Prowem.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.paperwork-inner {
+  min-width: 0;
+}
+
+.paperwork-heading {
+  margin: 0 auto clamp(32px, 3.2vw, 48px);
+  text-align: center;
+}
+
+.paperwork .paperwork-title {
+  margin: 0;
+  color: #e4e4e4;
+  font-size: 80px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 0.96;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) and (max-width: 1519px) {
+  .paperwork .paperwork-title {
+    font-size: clamp(48px, 5.26vw, 80px);
+  }
+}
+
+.paperwork-title-line {
+  display: block;
+}
+
+.paperwork-title-accent {
+  color: #ff6249;
+}
+
+.paperwork-title-quote {
+  display: inline-block;
+  padding-inline: 0.08em;
+}
+
+.paperwork-description {
+  width: min(860px, 100%);
+  margin: 18px auto 0;
+  color: #e4e4e4;
+  font-size: 17px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.paperwork-comparison {
+  display: grid;
+  grid-template-columns: minmax(0, 660px) clamp(48px, 6.6vw, 100px) minmax(
+      0,
+      660px
+    );
   align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 1420px;
+  margin: 0 auto;
 }
 
 .paperwork-item {
-  width: min(520px, 100%);
-}
-
-.paperwork-item b {
-  display: block;
-  font-size: 12px;
-  margin-bottom: 6px;
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: rgba(9, 16, 23, 0.5);
+  box-shadow:
+    0 0 0 1px rgba(228, 228, 228, 0.24),
+    0 16px 40px rgba(0, 0, 0, 0.32);
 }
 
 .paperwork-item img {
+  display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 660 / 445;
+  object-fit: cover;
+}
+
+.paperwork-label {
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  max-width: calc(100% - 32px);
+  color: #fff;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.paperwork-label-without {
+  width: 258px;
+  height: 59px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(9, 16, 23, 0.84);
+  backdrop-filter: blur(12px);
+  font-size: 34px;
+  line-height: 1;
+}
+
+.paperwork-label-with {
+  width: max-content;
+  min-width: 174px;
+  max-width: calc(100% - 32px);
+  height: 44px;
+  padding: 0 10px;
+  background: #ff6249;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 36px;
 }
 
 .paperwork-arrow {
-  font-size: 40px;
-  color: #ff6600;
-  margin: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff6249;
+}
+
+.paperwork-arrow svg {
+  display: block;
+  width: 72px;
+  height: 36px;
+  overflow: visible;
+  filter: drop-shadow(0 0 5px rgba(255, 98, 73, 0.95))
+    drop-shadow(0 0 14px rgba(255, 98, 73, 0.55));
+}
+
+.paperwork-arrow path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.paperwork--status {
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+}
+
+.paperwork-status {
+  margin: 0;
+  color: #e4e4e4;
+  text-align: center;
 }
 
 /* ---------- events ---------- */
@@ -1462,17 +1602,65 @@ p {
     display: none !important;
   }
 
-  .paperwork-item {
-    width: 100%;
+  .paperwork {
+    padding: 56px 0 64px;
+    background-image: none;
   }
 
-  .paperwork-item img {
+  .paperwork-heading {
+    margin-bottom: 28px;
+  }
+
+  .paperwork .paperwork-title {
+    font-size: clamp(34px, 11vw, 48px);
+    line-height: 1;
+  }
+
+  .paperwork-description {
+    margin-top: 12px;
+    font-size: clamp(14px, 4vw, 16px);
+  }
+
+  .paperwork-comparison {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .paperwork-item {
     width: 100%;
-    height: 180px;
+    max-width: 660px;
+  }
+
+  .paperwork-label {
+    top: 8px;
+    left: 8px;
+    max-width: calc(100% - 16px);
+  }
+
+  .paperwork-label-without {
+    width: min(258px, calc(100% - 16px));
+    padding: 0 12px;
+    font-size: clamp(22px, 8vw, 30px);
+  }
+
+  .paperwork-label-with {
+    width: max-content;
+    min-width: 174px;
+    max-width: calc(100% - 16px);
+    font-size: clamp(20px, 7vw, 26px);
+    line-height: 1.2;
   }
 
   .paperwork-arrow {
-    text-align: center;
+    padding: 14px 0;
+    transform: rotate(90deg);
+  }
+
+  .paperwork--status {
+    min-height: 144px;
+    padding: 0 24px;
+    background-image: none;
   }
 
   .event-img {
