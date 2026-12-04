@@ -2,7 +2,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useContent, t } from "@/lib/api";
 import { useIsMobile } from "@/lib/useIsMobile";
 import localFont from "next/font/local";
@@ -43,32 +43,26 @@ const plusJakartaSans = localFont({
 export default function Hero({ locale }: any) {
   const content = useContent(locale);
   const isMobile = useIsMobile();
-  const [liveCount, setLiveCount] = useState(0);
 
-  // parallax effect for the picture
   useEffect(() => {
-    // jquery crashes on the server so it has to be loaded here
-    const $ = require("jquery");
+    const hero = document.querySelector<HTMLElement>(".hero");
+    const header = document.getElementById("header");
 
-    // how many events are live right now
-    $.ajax({
-      url: "/api/events?locale=" + locale + "&status=live",
-      async: false,
-      success: function (res: any) {
-        setLiveCount(res.data.length);
-      },
-    });
+    if (!hero || !header) {
+      return;
+    }
 
-    $(window).on("scroll", function () {
-      const y: any = $(window).scrollTop();
-      $(".hero").css("background-position", "center " + y * 0.4 + "px");
-      if (y > 50) {
-        $("#header").css("box-shadow", "0 2px 10px rgba(255,102,0,0.5)");
-      } else {
-        $("#header").css("box-shadow", "none");
-      }
-    });
-  });
+    const handleScroll = () => {
+      const y = window.scrollY;
+      hero.style.backgroundPosition = `center ${y * 0.4}px`;
+      header.style.boxShadow =
+        y > 50 ? "0 2px 10px rgba(255,102,0,0.5)" : "none";
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <div className="hero">
