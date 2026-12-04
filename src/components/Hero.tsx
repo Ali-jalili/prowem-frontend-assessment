@@ -7,6 +7,7 @@ import { getContentStatusMessage, useContent, t } from "@/lib/api";
 import type { Locale } from "@/lib/api";
 import { useIsMobile } from "@/lib/useIsMobile";
 import localFont from "next/font/local";
+import Skeleton from "@/components/Skeleton";
 
 const icons = [
   "/images/Cup.svg",
@@ -162,16 +163,16 @@ export default function Hero({ locale }: HeroProps) {
                 className={`hero-title hero-title-skeleton ${bebasNeue.className}`}
                 aria-hidden="true"
               >
-                <span />
-                <span />
+                <Skeleton />
+                <Skeleton />
               </div>
               <p
                 className={`hero-sub hero-sub-skeleton ${turretRoad.className}`}
                 aria-hidden="true"
               >
-                <span />
-                <span />
-                <span />
+                <Skeleton />
+                <Skeleton />
+                <Skeleton />
               </p>
               <div
                 className="hero-features hero-features-skeleton"
@@ -187,8 +188,8 @@ export default function Hero({ locale }: HeroProps) {
                         alt=""
                       />
                       <span className="hero-feature-text hero-feature-text-skeleton">
-                        <span />
-                        <span />
+                        <Skeleton />
+                        <Skeleton />
                       </span>
                     </div>
                     {index < icons.length - 1 && (
@@ -199,10 +200,10 @@ export default function Hero({ locale }: HeroProps) {
               </div>
               <div className="hero-buttons" aria-hidden="true">
                 <div className="btn-orange hero-cta-skeleton">
-                  <span />
-                  <span className="cta-arrow-placeholder" />
+                  <Skeleton />
+                  <Skeleton className="cta-arrow-placeholder" />
                 </div>
-                <span className="link-white hero-secondary-skeleton" />
+                <Skeleton className="link-white hero-secondary-skeleton" />
               </div>
             </>
           ) : (

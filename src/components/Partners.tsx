@@ -1,17 +1,79 @@
 "use client";
 
 import { getContentStatusMessage, useContent, t } from "@/lib/api";
+import type { Locale } from "@/lib/api";
+import Image from "next/image";
+import localFont from "next/font/local";
+import Skeleton from "@/components/Skeleton";
 
-const partners = ["WINTER CUP", "SOCCA AUSTRIA", "FOOTBAO", "SUMMER CUP"];
+const bebasNeue = localFont({
+  src: "../app/fonts/BebasNeue-Regular.ttf",
+  weight: "400",
+  style: "normal",
+});
 
-export default function Partners({ locale }: any) {
+const partners = [
+  {
+    name: "Winter Cup",
+    src: "/images/winter-cup.svg",
+    width: 172,
+    height: 84,
+  },
+  {
+    name: "Socca Austria",
+    src: "/images/socca-austria.svg",
+    width: 205,
+    height: 103,
+  },
+  {
+    name: "FOOTBAO",
+    src: "/images/footbao.svg",
+    width: 292,
+    height: 48,
+  },
+  {
+    name: "Summer Cup",
+    src: "/images/summer-cup.svg",
+    width: 176,
+    height: 84,
+  },
+] as const;
+
+type PartnersProps = {
+  locale: Locale;
+};
+
+export default function Partners({ locale }: PartnersProps) {
   const contentState = useContent(locale);
 
   if (contentState.status === "loading") {
     return (
-      <div className="loading">
-        {getContentStatusMessage(locale, "loading")}
-      </div>
+      <section
+        className="partners partners-loading"
+        aria-label={getContentStatusMessage(locale, "loading")}
+        aria-busy="true"
+      >
+        <h2 className={`partners-title ${bebasNeue.className}`}>
+          <Skeleton className="partners-title-placeholder" />
+        </h2>
+        <ul className="partners-list" aria-hidden="true">
+          {partners.map(({ name, width, height }) => {
+            const scale = Math.min(56 / height, 220 / width);
+
+            return (
+              <li className="partner" key={name}>
+                <Skeleton
+                  className="partner-logo-placeholder"
+                  style={{
+                    width: width * scale,
+                    aspectRatio: `${width} / ${height}`,
+                  }}
+                />
+              </li>
+            );
+          })}
+        </ul>
+      </section>
     );
   }
 
@@ -26,17 +88,26 @@ export default function Partners({ locale }: any) {
   const { content } = contentState;
 
   return (
-    <div className="partners">
-      <h1 className="partners-title">
+    <section className="partners" aria-labelledby="partners-title">
+      <h2
+        className={`partners-title ${bebasNeue.className}`}
+        id="partners-title"
+      >
         {t(content, "partners.title", locale)}
-      </h1>
-      <div className="partners-list">
-        {partners.map((p) => (
-          <div className="partner" key={Math.random()}>
-            {p}
-          </div>
+      </h2>
+      <ul className="partners-list">
+        {partners.map(({ name, src, width, height }) => (
+          <li className="partner" key={name}>
+            <Image
+              className="partner-logo"
+              src={src}
+              alt={name}
+              width={width}
+              height={height}
+            />
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </section>
   );
 }
