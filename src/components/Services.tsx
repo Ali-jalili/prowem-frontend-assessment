@@ -8,7 +8,7 @@ export default function Services({ locale }: any) {
 
   if (contentState.status === "loading") {
     return (
-      <div className="loading">
+      <div className="loading container">
         {getContentStatusMessage(locale, "loading")}
       </div>
     );
@@ -16,7 +16,7 @@ export default function Services({ locale }: any) {
 
   if (contentState.status === "error") {
     return (
-      <div className="loading content-error" role="alert">
+      <div className="loading content-error container" role="alert">
         {getContentStatusMessage(locale, "error")}
       </div>
     );
@@ -32,7 +32,7 @@ export default function Services({ locale }: any) {
   });
 
   return (
-    <div className="services" id="services">
+    <div className="services container" id="services">
       <h4 className="section-title" id="title">
         {t(content, "services.title1", locale)}{" "}
         <span className="orange">

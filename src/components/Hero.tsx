@@ -109,7 +109,7 @@ export default function Hero({ locale }: HeroProps) {
 
   return (
     <div className="hero">
-      <div className="hero-top">
+      <div className="hero-top container">
         <div className="hero-left">
           {content ? (
             <>

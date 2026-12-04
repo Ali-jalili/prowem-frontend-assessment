@@ -24,7 +24,7 @@ export default function Footer({ locale }: any) {
   }, []);
 
   return (
-    <div className="footer">
+    <div className="footer container">
       <div className="footer-inner">
         <img src="/images/logo.png" className="footer-logo" />
         <div className="footer-links">

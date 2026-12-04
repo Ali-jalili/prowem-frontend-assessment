@@ -6,7 +6,7 @@ export default function Paperwork() {
   const isMobile = useIsMobile();
 
   return (
-    <div className="paperwork" id="lifecycle">
+    <div className="paperwork container" id="lifecycle">
       <h1 className="section-title" id="title">
         NO MORE PAPERWORK <span className="orange">TIME FOR PROWEM</span>
       </h1>

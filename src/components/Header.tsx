@@ -76,7 +76,7 @@ export default async function Header({ locale }: HeaderProps) {
 
   return (
     <div id="header">
-      <div className="header-inner">
+      <div className="header-inner container">
         <Link href={"/" + locale} className="logo">
           <img src="/images/logo.svg" alt="Prowem" />
         </Link>

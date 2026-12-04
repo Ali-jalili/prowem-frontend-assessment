@@ -13,7 +13,7 @@ export default async function Faq({ locale, open }: any) {
   }
 
   return (
-    <div className="faq" id="faq">
+    <div className="faq container" id="faq">
       <h6 className="faq-eyebrow">{txt["faq.eyebrow"] || "faq.eyebrow"}</h6>
       <h1 className="section-title" id="title">
         {txt["faq.title"] || "faq.title"}

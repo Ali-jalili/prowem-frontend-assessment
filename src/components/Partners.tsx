@@ -49,7 +49,7 @@ export default function Partners({ locale }: PartnersProps) {
   if (contentState.status === "loading") {
     return (
       <section
-        className="partners partners-loading"
+        className="partners partners-loading container"
         aria-label={getContentStatusMessage(locale, "loading")}
         aria-busy="true"
       >
@@ -79,7 +79,7 @@ export default function Partners({ locale }: PartnersProps) {
 
   if (contentState.status === "error") {
     return (
-      <div className="loading content-error" role="alert">
+      <div className="loading content-error container" role="alert">
         {getContentStatusMessage(locale, "error")}
       </div>
     );
@@ -88,7 +88,10 @@ export default function Partners({ locale }: PartnersProps) {
   const { content } = contentState;
 
   return (
-    <section className="partners" aria-labelledby="partners-title">
+    <section
+      className="partners container"
+      aria-labelledby="partners-title"
+    >
       <h2
         className={`partners-title ${bebasNeue.className}`}
         id="partners-title"

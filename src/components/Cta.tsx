@@ -7,7 +7,7 @@ export default function Cta({ locale }: any) {
 
   if (contentState.status === "loading") {
     return (
-      <div className="loading">
+      <div className="loading container">
         {getContentStatusMessage(locale, "loading")}
       </div>
     );
@@ -15,7 +15,7 @@ export default function Cta({ locale }: any) {
 
   if (contentState.status === "error") {
     return (
-      <div className="loading content-error" role="alert">
+      <div className="loading content-error container" role="alert">
         {getContentStatusMessage(locale, "error")}
       </div>
     );
@@ -24,7 +24,7 @@ export default function Cta({ locale }: any) {
   const { content } = contentState;
 
   return (
-    <div className="cta">
+    <div className="cta container">
       <img src="/images/cta-ball.png" className="cta-ball" />
       <h3 className="cta-eyebrow">{t(content, "cta.eyebrow", locale)}</h3>
       <h1 className="cta-title">{t(content, "cta.title", locale)}</h1>

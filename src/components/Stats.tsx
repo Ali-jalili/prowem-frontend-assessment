@@ -16,7 +16,7 @@ export default function Stats({ locale }: any) {
 
   if (contentState.status === "loading") {
     return (
-      <div className="loading">
+      <div className="loading container">
         {getContentStatusMessage(locale, "loading")}
       </div>
     );
@@ -24,7 +24,7 @@ export default function Stats({ locale }: any) {
 
   if (contentState.status === "error") {
     return (
-      <div className="loading content-error" role="alert">
+      <div className="loading content-error container" role="alert">
         {getContentStatusMessage(locale, "error")}
       </div>
     );
@@ -34,7 +34,7 @@ export default function Stats({ locale }: any) {
   const glow = Math.abs(Math.sin(tick / 15));
 
   return (
-    <div className="stats">
+    <div className="stats container">
       {[1, 2, 3, 4].map((n) => (
         <div
           className="stat"
