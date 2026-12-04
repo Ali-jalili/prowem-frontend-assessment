@@ -1231,12 +1231,125 @@ p {
 /* ---------- organized ---------- */
 
 .organized {
+  position: relative;
+  isolation: isolate;
   width: 100%;
-  background-size: cover;
+  box-sizing: border-box;
   background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
   padding-bottom: 50px;
   text-align: center;
   margin-top: 60px;
+}
+
+.organized-unions {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .organized {
+    min-height: 958px;
+    margin-top: 200px;
+    background-size: 100% 100%, 100% auto;
+    background-position: center, center top;
+    background-image:
+      linear-gradient(
+        180deg,
+        #090f17 0%,
+        rgba(9, 15, 23, 0) 50%,
+        #090f17 100%
+      ),
+      url("/images/Organized/BG-desktop.png");
+  }
+
+  .organized-inner {
+    padding-top: 32px;
+  }
+
+  .organized-heading {
+    display: flex;
+    width: 966px;
+    height: 262px;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto;
+    flex-direction: column;
+    align-items: center;
+    transform: translateY(-120px);
+  }
+
+  .organized-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    color: #e4e4e4;
+    font-size: inherit;
+    font-style: italic;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: uppercase;
+    font-synthesis: style weight;
+  }
+
+  .organized-title-primary,
+  .organized-title-secondary {
+    font-style: italic;
+  }
+
+  .organized-title-primary {
+    display: block;
+    color: #e4e4e4;
+    font-size: 80px;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .organized-title-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    color: #ff6249;
+    font-size: 100px;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .organized-title-accent {
+    color: #ff6249;
+  }
+
+  .organized-unions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .organized-union {
+    display: block;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    object-fit: contain;
+  }
+
+  .organized-subtitle {
+    width: 640px;
+    max-width: 100%;
+    margin: 48px 0 0;
+    color: #e4e4e4;
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 24px;
+    letter-spacing: 0.03em;
+    text-align: center;
+  }
 }
 
 .organized-cards {
@@ -1917,6 +2030,25 @@ p {
 }
 
 @media (min-width: 768px) and (max-width: 1199px) {
+  .organized-title-primary {
+    font-size: 64px;
+  }
+
+  .organized-title-secondary {
+    gap: 12px;
+    font-size: 80px;
+  }
+
+  .organized-unions {
+    gap: 6px;
+  }
+
+  .organized-union {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
+  }
+
   .events {
     min-height: auto;
     padding-top: 56px;

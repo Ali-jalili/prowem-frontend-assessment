@@ -1,6 +1,36 @@
 "use client";
 
 import { getContentStatusMessage, useContent, t } from "@/lib/api";
+import localFont from "next/font/local";
+
+const bebasNeue = localFont({
+  src: "../app/fonts/BebasNeue-Regular.ttf",
+  weight: "400",
+  style: "normal",
+});
+
+const ubuntuLight = localFont({
+  src: "../app/fonts/Ubuntu-Light.ttf",
+  weight: "300",
+  style: "normal",
+});
+
+function UnionGroup({ side }: { side: "left" | "right" }) {
+  return (
+    <span className={`organized-unions organized-unions-${side}`} aria-hidden="true">
+      {Array.from({ length: 3 }, (_, index) => (
+        <img
+          key={index}
+          className="organized-union"
+          src="/images/Organized/Union.svg"
+          alt=""
+          width="36"
+          height="36"
+        />
+      ))}
+    </span>
+  );
+}
 
 export default function Organized({ locale }: any) {
   const contentState = useContent(locale);
@@ -24,31 +54,26 @@ export default function Organized({ locale }: any) {
   const { content } = contentState;
 
   return (
-    <div className="organized" style={{ backgroundImage: "url(/images/organized-bg.png)" }}>
+    <section className="organized" aria-labelledby="organized-title">
       <div className="organized-inner container">
-        <h1 className="section-title" id="title">
-          {t(content, "organized.title1", locale)}{" "}
-          <span className="orange">
-            {t(content, "organized.title2", locale)}
-          </span>
-        </h1>
-        <p className="section-sub">
-          {t(content, "organized.subtitle", locale)}
-        </p>
-        <div className="organized-cards">
-          <div className="organized-card">
-            <h2>{t(content, "organized.ops.title", locale)}</h2>
-            <p>{t(content, "organized.ops.text", locale)}</p>
-          </div>
-          <div className="organized-card">
-            <h2>{t(content, "organized.tech.title", locale)}</h2>
-            <p>{t(content, "organized.tech.text", locale)}</p>
-          </div>
+        <div className="organized-heading">
+          <h2 className={`section-title organized-title ${bebasNeue.className}`} id="organized-title">
+            <span className="organized-title-primary">
+              {t(content, "organized.title1", locale)}
+            </span>
+            <span className="organized-title-secondary">
+              <UnionGroup side="left" />
+              <span className="organized-title-accent">
+                {t(content, "organized.title2", locale)}
+              </span>
+              <UnionGroup side="right" />
+            </span>
+          </h2>
+          <p className={`section-sub organized-subtitle ${ubuntuLight.className}`}>
+            {t(content, "organized.subtitle", locale)}
+          </p>
         </div>
-        <a className="btn-orange" onClick={() => alert("Thank you! We will contact you.")}>
-          {t(content, "organized.cta", locale)} →
-        </a>
       </div>
-    </div>
+    </section>
   );
 }
