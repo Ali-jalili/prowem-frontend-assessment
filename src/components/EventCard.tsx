@@ -88,7 +88,7 @@ export default function EventCard({ event, moreText, locale }: any) {
           onClick={() => alert("Coming soon")}
         >
           <span>{moreText}</span>
-          <img src="/images/Events/arrow-right.svg" alt="" width="24" height="24" />
+          <img src="/images/arrow-right.svg" alt="" width="24" height="24" />
         </button>
       </div>
     </article>

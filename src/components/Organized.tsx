@@ -61,21 +61,33 @@ export default function Organized({ locale }: { locale: Locale }) {
   }
 
   const { content } = contentState;
+  const title1 = t(content, "organized.title1", locale);
+  const title2 = t(content, "organized.title2", locale);
+  const mobileTitleWords = title1.trim().split(/\s+/);
+  const mobileTitleLastWord = mobileTitleWords.pop() ?? title1;
+  const mobileTitle1 = mobileTitleWords.join(" ");
 
   return (
     <section className="organized" aria-labelledby="organized-title">
       <div className="organized-inner container">
         <div className="organized-heading">
           <h2 className={`section-title organized-title ${bebasNeue.className}`} id="organized-title">
-            <span className="organized-title-primary">
-              {t(content, "organized.title1", locale)}
+            <span className="organized-title-primary organized-title-desktop">
+              {title1}
             </span>
-            <span className="organized-title-secondary">
+            <span className="organized-title-secondary organized-title-desktop">
               <UnionGroup side="left" />
               <span className="organized-title-accent">
-                {t(content, "organized.title2", locale)}
+                {title2}
               </span>
               <UnionGroup side="right" />
+            </span>
+            <span className="organized-title-mobile" dir="auto">
+              <span>{mobileTitle1}</span>
+              <span>
+                {mobileTitleLastWord}{" "}
+                <span className="organized-title-accent">{title2}</span>
+              </span>
             </span>
           </h2>
           <p className={`section-sub organized-subtitle ${ubuntuLight.className}`}>
@@ -90,7 +102,7 @@ export default function Organized({ locale }: { locale: Locale }) {
               WebkitBackdropFilter: "blur(150px)",
             }}
           >
-            <span className="organized-card-icon" aria-hidden="true">
+            <span className="organized-card-icon organized-card-icon-users" aria-hidden="true">
               <Image
                 src="/images/Organized/cpu-charge.svg"
                 alt=""
@@ -114,7 +126,7 @@ export default function Organized({ locale }: { locale: Locale }) {
               WebkitBackdropFilter: "blur(150px)",
             }}
           >
-            <span className="organized-card-icon" aria-hidden="true">
+            <span className="organized-card-icon organized-card-icon-cpu" aria-hidden="true">
               <Image
                 src="/images/Organized/users.svg"
                 alt=""
@@ -132,20 +144,20 @@ export default function Organized({ locale }: { locale: Locale }) {
             </div>
           </article>
         </div>
-        <Link
-          className={`organized-cta ${ubuntuBold.className}`}
-          href="/dashboard"
-        >
-          <span>{t(content, "organized.cta", locale)}</span>
-          <Image
-            src="/images/arrow-right.svg"
-            alt=""
-            aria-hidden="true"
-            width={24}
-            height={24}
-          />
-        </Link>
       </div>
+      <Link
+        className={`organized-cta ${ubuntuBold.className}`}
+        href="/dashboard"
+      >
+        <span>{t(content, "organized.cta", locale)}</span>
+        <Image
+          src="/images/arrow-right.svg"
+          alt=""
+          aria-hidden="true"
+          width={24}
+          height={24}
+        />
+      </Link>
     </section>
   );
 }

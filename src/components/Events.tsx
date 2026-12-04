@@ -75,7 +75,7 @@ export default async function Events({ locale, status }: any) {
           </nav>
           <a href="?status=all#events" className={`events-view-all ${ubuntuBold.className}`}>
             <span>{txt["events.view_all"] || "View All Events"}</span>
-            <img src="/images/Events/arrow-right.svg" alt="" width="24" height="24" />
+            <img src="/images/arrow-right.svg" alt="" width="24" height="24" />
           </a>
         </div>
         <div className="event-list" role="list">
