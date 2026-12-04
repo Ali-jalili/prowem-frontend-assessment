@@ -1,18 +1,50 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { getContentStatusMessage, useContent, t } from "@/lib/api";
+import type { CSSProperties } from "react";
+import { getContentStatusMessage, t, useContent } from "@/lib/api";
+import type { Locale } from "@/lib/api";
+import localFont from "next/font/local";
 
-export default function Stats({ locale }: any) {
+const bebasNeue = localFont({
+  src: "../app/fonts/BebasNeue-Regular.ttf",
+  weight: "400",
+  style: "normal",
+});
+
+type StatCard = {
+  id: 1 | 2 | 3 | 4;
+  color: string;
+  numberWidth: number;
+};
+
+type StatCardStyle = CSSProperties & {
+  "--stat-accent": string;
+  "--stat-number-width": string;
+};
+
+const statCards: StatCard[] = [
+  { id: 1, color: "#FF6249", numberWidth: 95 },
+  {
+    id: 2,
+    color: "#18D96B",
+    numberWidth: 95,
+  },
+  {
+    id: 3,
+    color: "#9F46FF",
+    numberWidth: 212,
+  },
+  {
+    id: 4,
+    color: "#02ABFF",
+    numberWidth: 189,
+  },
+];
+
+const ellipses = [1, 2, 3, 4];
+
+export default function Stats({ locale }: { locale: Locale }) {
   const contentState = useContent(locale);
-  const [tick, setTick] = useState(0);
-
-  // glow animation
-  useEffect(() => {
-    setInterval(() => {
-      setTick((v) => v + 1);
-    }, 40);
-  }, []);
 
   if (contentState.status === "loading") {
     return (
@@ -31,24 +63,40 @@ export default function Stats({ locale }: any) {
   }
 
   const { content } = contentState;
-  const glow = Math.abs(Math.sin(tick / 15));
 
   return (
-    <div className="stats container">
-      {[1, 2, 3, 4].map((n) => (
-        <div
+    <section className="stats">
+      {statCards.map((card) => (
+        <article
           className="stat"
-          key={Math.random()}
-          style={{ boxShadow: "0 0 " + (10 + glow * 25) + "px rgba(255, 102, 0, " + glow + ")" }}
+          key={card.id}
+          style={
+            {
+              "--stat-accent": card.color,
+              "--stat-number-width": `${(card.numberWidth / 365) * 100}cqi`,
+            } as StatCardStyle
+          }
         >
-          <div className="stat-value">
-            {t(content, "stats." + n + ".value", locale)}
+          <div className="stat-decoration" aria-hidden="true">
+            <span className="stat-ring" />
+            {ellipses.map((ellipse) => (
+              <span
+                className={`stat-ellipse stat-ellipse-${ellipse}`}
+                key={`ellipse-${ellipse}`}
+              />
+            ))}
+            <span className="stat-dot" />
           </div>
-          <div className="stat-label">
-            {t(content, "stats." + n + ".label", locale)}
+          <div className="stat-content">
+            <div className={`stat-value ${bebasNeue.className}`}>
+              {t(content, `stats.${card.id}.value`, locale)}
+            </div>
+            <h3 className={`stat-label ${bebasNeue.className}`}>
+              {t(content, `stats.${card.id}.label`, locale)}
+            </h3>
           </div>
-        </div>
+        </article>
       ))}
-    </div>
+    </section>
   );
 }
