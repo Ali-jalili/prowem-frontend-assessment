@@ -14,21 +14,25 @@ const serviceCards = [
     id: 1,
     accent: "event",
     icon: "/images/Servies/Cup%20services.svg",
+    media: "/images/Events/kleinfield.png",
   },
   {
     id: 2,
     accent: "streaming",
     icon: "/images/Servies/video%20serviese.svg",
+    media: "/images/Events/socca-finals.png",
   },
   {
     id: 3,
     accent: "social",
     icon: "/images/Servies/Mobile%20servies.svg",
+    media: "/images/Prowem/with-prowem.png",
   },
   {
     id: 4,
     accent: "club",
     icon: "/images/Servies/Club%20serviese.svg",
+    media: "/images/Organized/BG-desktop.png",
   },
 ] as const;
 
@@ -268,10 +272,16 @@ export default function Services({ locale }: ServicesProps) {
                   {item.text}
                 </span>
               </button>
-              <div
-                className="service-card-expanded-content"
-                aria-hidden="true"
-              />
+              <div className="service-card-expanded-content" aria-hidden="true">
+                <div className="service-card-media">
+                  <Image
+                    src={item.media}
+                    alt=""
+                    fill
+                    sizes="(max-width: 1023px) 100vw, 50vw"
+                  />
+                </div>
+              </div>
             </article>
           );
         })}
