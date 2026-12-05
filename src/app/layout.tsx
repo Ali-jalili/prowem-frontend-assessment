@@ -1,3 +1,6 @@
+/** @format */
+
+import type { ReactNode } from "react";
 import "animate.css";
 import "./globals.css";
 import ContentFailureToast from "@/components/ContentFailureToast";
@@ -14,7 +17,7 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function RootLayout({ children }: any) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
