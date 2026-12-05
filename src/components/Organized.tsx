@@ -1,7 +1,10 @@
+/** @format */
+
 "use client";
 
 import { getContentStatusMessage, useContent, t } from "@/lib/api";
 import type { Locale } from "@/lib/api";
+import Skeleton from "@/components/Skeleton";
 import Image from "next/image";
 import Link from "next/link";
 import localFont from "next/font/local";
@@ -26,7 +29,10 @@ const ubuntuBold = localFont({
 
 function UnionGroup({ side }: { side: "left" | "right" }) {
   return (
-    <span className={`organized-unions organized-unions-${side}`} aria-hidden="true">
+    <span
+      className={`organized-unions organized-unions-${side}`}
+      aria-hidden="true"
+    >
       {Array.from({ length: 3 }, (_, index) => (
         <Image
           key={index}
@@ -46,9 +52,61 @@ export default function Organized({ locale }: { locale: Locale }) {
 
   if (contentState.status === "loading") {
     return (
-      <div className="loading container">
-        {getContentStatusMessage(locale, "loading")}
-      </div>
+      <section
+        className="organized organized-skeleton"
+        aria-busy="true"
+        aria-label={getContentStatusMessage(locale, "loading")}
+      >
+        <div className="organized-inner container">
+          <div className="organized-heading">
+            <div className="organized-skeleton-title" aria-hidden="true">
+              <Skeleton style={{ height: "88px", width: "90%" }} />
+              <Skeleton style={{ height: "88px", width: "55%" }} />
+            </div>
+            <Skeleton className="organized-skeleton-subtitle" />
+          </div>
+          <div
+            className="organized-cards organized-skeleton-cards"
+            aria-hidden="true"
+          >
+            <div className="organized-card">
+              <div className="organized-card-icon organized-skeleton-icon">
+                <Skeleton
+                  style={{
+                    height: "148px",
+                    width: "148px",
+                    borderRadius: "50%",
+                  }}
+                />
+              </div>
+              <div className="organized-card-copy">
+                <Skeleton className="organized-skeleton-card-title" />
+                <Skeleton className="organized-skeleton-card-desc" />
+                <Skeleton className="organized-skeleton-card-desc" />
+              </div>
+            </div>
+            <div className="organized-card">
+              <div className="organized-card-icon organized-skeleton-icon">
+                <Skeleton
+                  style={{
+                    height: "148px",
+                    width: "148px",
+                    borderRadius: "50%",
+                  }}
+                />
+              </div>
+              <div className="organized-card-copy">
+                <Skeleton className="organized-skeleton-card-title" />
+                <Skeleton className="organized-skeleton-card-desc" />
+                <Skeleton className="organized-skeleton-card-desc" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="organized-skeleton-cta" aria-hidden="true">
+          <Skeleton />
+        </div>
+      </section>
     );
   }
 
@@ -71,15 +129,16 @@ export default function Organized({ locale }: { locale: Locale }) {
     <section className="organized" aria-labelledby="organized-title">
       <div className="organized-inner container">
         <div className="organized-heading">
-          <h2 className={`section-title organized-title ${bebasNeue.className}`} id="organized-title">
+          <h2
+            className={`section-title organized-title ${bebasNeue.className}`}
+            id="organized-title"
+          >
             <span className="organized-title-primary organized-title-desktop">
               {title1}
             </span>
             <span className="organized-title-secondary organized-title-desktop">
               <UnionGroup side="left" />
-              <span className="organized-title-accent">
-                {title2}
-              </span>
+              <span className="organized-title-accent">{title2}</span>
               <UnionGroup side="right" />
             </span>
             <span className="organized-title-mobile" dir="auto">
@@ -90,7 +149,9 @@ export default function Organized({ locale }: { locale: Locale }) {
               </span>
             </span>
           </h2>
-          <p className={`section-sub organized-subtitle ${ubuntuLight.className}`}>
+          <p
+            className={`section-sub organized-subtitle ${ubuntuLight.className}`}
+          >
             {t(content, "organized.subtitle", locale)}
           </p>
         </div>
@@ -102,7 +163,10 @@ export default function Organized({ locale }: { locale: Locale }) {
               WebkitBackdropFilter: "blur(150px)",
             }}
           >
-            <span className="organized-card-icon organized-card-icon-users" aria-hidden="true">
+            <span
+              className="organized-card-icon organized-card-icon-users"
+              aria-hidden="true"
+            >
               <Image
                 src="/images/Organized/cpu-charge.svg"
                 alt=""
@@ -114,7 +178,9 @@ export default function Organized({ locale }: { locale: Locale }) {
               <h3 className={`organized-card-title ${bebasNeue.className}`}>
                 {t(content, "organized.ops.title", locale)}
               </h3>
-              <p className={`organized-card-description ${ubuntuLight.className}`}>
+              <p
+                className={`organized-card-description ${ubuntuLight.className}`}
+              >
                 {t(content, "organized.ops.text", locale)}
               </p>
             </div>
@@ -126,7 +192,10 @@ export default function Organized({ locale }: { locale: Locale }) {
               WebkitBackdropFilter: "blur(150px)",
             }}
           >
-            <span className="organized-card-icon organized-card-icon-cpu" aria-hidden="true">
+            <span
+              className="organized-card-icon organized-card-icon-cpu"
+              aria-hidden="true"
+            >
               <Image
                 src="/images/Organized/users.svg"
                 alt=""
@@ -138,7 +207,9 @@ export default function Organized({ locale }: { locale: Locale }) {
               <h3 className={`organized-card-title ${bebasNeue.className}`}>
                 {t(content, "organized.tech.title", locale)}
               </h3>
-              <p className={`organized-card-description ${ubuntuLight.className}`}>
+              <p
+                className={`organized-card-description ${ubuntuLight.className}`}
+              >
                 {t(content, "organized.tech.text", locale)}
               </p>
             </div>

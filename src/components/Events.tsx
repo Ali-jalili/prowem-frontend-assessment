@@ -1,6 +1,7 @@
 /** @format */
 
 import EventCard from "./EventCard";
+import Skeleton from "@/components/Skeleton";
 import { openDb } from "@/lib/db";
 import localFont from "next/font/local";
 import Image from "next/image";
@@ -51,6 +52,101 @@ type EventItem = {
   description: string;
   start_date: string;
 };
+
+export function EventsSkeleton() {
+  return (
+    <section
+      className={`events events-skeleton ${bebasNeue.className}`}
+      aria-busy="true"
+      aria-label="Loading events"
+    >
+      <div className="events-inner">
+        <div className="events-skeleton-heading" aria-hidden="true">
+          <Skeleton style={{ height: "34px", width: "60%" }} />
+        </div>
+        <div className="events-skeleton-controls" aria-hidden="true">
+          <div className="events-skeleton-tabs">
+            <Skeleton style={{ height: "36px", width: "90px" }} />
+            <Skeleton style={{ height: "36px", width: "90px" }} />
+            <Skeleton style={{ height: "36px", width: "90px" }} />
+            <Skeleton style={{ height: "36px", width: "90px" }} />
+          </div>
+          <div className="events-skeleton-view-all">
+            <Skeleton
+              style={{ height: "36px", width: "180px", borderRadius: "70px" }}
+            />
+          </div>
+        </div>
+        <div className="event-list events-skeleton-list" aria-hidden="true">
+          {[1, 2, 3, 4].map((i) => (
+            <div key={i} className="event-card" style={{ display: "contents" }}>
+              <div
+                className="event-image-wrap"
+                style={{ position: "relative" }}
+              >
+                <Skeleton
+                  style={{
+                    width: "100%",
+                    height: "200px",
+                    borderRadius: "8px",
+                    display: "block",
+                  }}
+                />
+              </div>
+              <div className="event-body">
+                <Skeleton className="events-skeleton-title" />
+                <Skeleton className="events-skeleton-desc" />
+                <Skeleton className="events-skeleton-desc" />
+                <div className="event-meta" style={{ marginTop: "16px" }}>
+                  <div className="event-meta-item">
+                    <Skeleton
+                      style={{
+                        width: "20px",
+                        height: "20px",
+                        borderRadius: "50%",
+                      }}
+                    />
+                    <Skeleton style={{ width: "80px", height: "16px" }} />
+                  </div>
+                  <div className="event-meta-item">
+                    <Skeleton
+                      style={{
+                        width: "20px",
+                        height: "20px",
+                        borderRadius: "50%",
+                      }}
+                    />
+                    <Skeleton style={{ width: "100px", height: "16px" }} />
+                  </div>
+                  <div className="event-meta-item">
+                    <Skeleton
+                      style={{
+                        width: "20px",
+                        height: "20px",
+                        borderRadius: "50%",
+                      }}
+                    />
+                    <Skeleton style={{ width: "80px", height: "16px" }} />
+                  </div>
+                </div>
+                <div className="event-divider" />
+                <div className="events-skeleton-cta">
+                  <Skeleton
+                    style={{
+                      height: "44px",
+                      width: "100%",
+                      borderRadius: "70px",
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default async function Events({ locale, status }: EventsProps) {
   const db = openDb();

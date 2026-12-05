@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import localFont from "next/font/local";
+import Skeleton from "@/components/Skeleton";
 import {
   getContentStatusMessage,
   t,
@@ -33,6 +34,98 @@ type PaperworkProps = {
 
 export default function Paperwork({ locale }: PaperworkProps) {
   const contentState = useContent(locale);
+
+  if (contentState.status === "loading") {
+    return (
+      <section
+        className="paperwork paperwork-skeleton"
+        id="lifecycle"
+        aria-busy="true"
+      >
+        <div className="paperwork-inner container">
+          <header className="paperwork-heading">
+            <div
+              className={`paperwork-title paperwork-skeleton-title ${bebasNeue.className}`}
+              aria-hidden="true"
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                minHeight: "1.92em",
+              }}
+            >
+              <Skeleton
+                className="paperwork-skeleton-title-line paperwork-skeleton-title-line-primary"
+                style={{ width: "82%", height: "0.6em", marginBottom: "0.18em" }}
+              />
+              <Skeleton
+                className="paperwork-skeleton-title-line paperwork-skeleton-title-line-accent"
+                style={{ width: "68%", height: "0.6em" }}
+              />
+            </div>
+            <div
+              className={`paperwork-description paperwork-skeleton-description ${ubuntuLight.className}`}
+              aria-hidden="true"
+              style={{ display: "flex", flexDirection: "column", gap: 6 }}
+            >
+              <Skeleton
+                className="paperwork-skeleton-description-line"
+                style={{ width: "100%", height: "1em" }}
+              />
+              <Skeleton
+                className="paperwork-skeleton-description-line"
+                style={{ width: "76%", height: "1em", margin: "0 auto" }}
+              />
+            </div>
+          </header>
+
+          <div
+            className="paperwork-comparison paperwork-skeleton-comparison"
+            dir="ltr"
+            aria-hidden="true"
+          >
+            <figure className="paperwork-item paperwork-skeleton-item">
+              <Skeleton
+                className="paperwork-label paperwork-label-without paperwork-skeleton-label paperwork-skeleton-label-without"
+                style={{ background: "rgba(228, 228, 228, 0.2)" }}
+              />
+              <Skeleton
+                className="paperwork-skeleton-image"
+                style={{
+                  width: "100%",
+                  aspectRatio: "660 / 445",
+                  borderRadius: 0,
+                }}
+              />
+            </figure>
+
+            <div className="paperwork-arrow paperwork-skeleton-arrow">
+              <Skeleton
+                className="paperwork-skeleton-arrow-line"
+                style={{ width: 72, height: 6 }}
+              />
+            </div>
+
+            <figure className="paperwork-item paperwork-skeleton-item">
+              <Skeleton
+                className="paperwork-label paperwork-label-with paperwork-skeleton-label paperwork-skeleton-label-with"
+                style={{ background: "rgba(228, 228, 228, 0.2)" }}
+              />
+              <Skeleton
+                className="paperwork-skeleton-image"
+                style={{
+                  width: "100%",
+                  aspectRatio: "660 / 445",
+                  borderRadius: 0,
+                }}
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   if (contentState.status !== "success") {
     const isError = contentState.status === "error";

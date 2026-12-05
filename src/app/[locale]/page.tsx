@@ -5,12 +5,13 @@ import Hero from "@/components/Hero";
 import Partners from "@/components/Partners";
 import Services from "@/components/Services";
 import Paperwork from "@/components/Paperwork";
-import Events from "@/components/Events";
+import Events, { EventsSkeleton } from "@/components/Events";
 import Organized from "@/components/Organized";
 import Stats from "@/components/Stats";
 import Cta from "@/components/Cta";
 import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import type { Locale } from "@/lib/api";
 
@@ -80,7 +81,9 @@ export default async function Page(props: LocalePageProps) {
       <Partners locale={locale} />
       <Services locale={locale} />
       <Paperwork locale={locale} />
-      <Events locale={locale} status={status} />
+      <Suspense fallback={<EventsSkeleton />}>
+        <Events locale={locale} status={status} />
+      </Suspense>
       <Organized locale={locale} />
       <Stats locale={locale} />
       <Cta locale={locale} />

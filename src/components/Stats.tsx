@@ -1,8 +1,11 @@
+/** @format */
+
 "use client";
 
 import type { CSSProperties } from "react";
 import { getContentStatusMessage, t, useContent } from "@/lib/api";
 import type { Locale } from "@/lib/api";
+import Skeleton from "@/components/Skeleton";
 import localFont from "next/font/local";
 
 const bebasNeue = localFont({
@@ -48,9 +51,42 @@ export default function Stats({ locale }: { locale: Locale }) {
 
   if (contentState.status === "loading") {
     return (
-      <div className="loading container">
-        {getContentStatusMessage(locale, "loading")}
-      </div>
+      <section
+        className="stats stats-skeleton"
+        aria-busy="true"
+        aria-label={getContentStatusMessage(locale, "loading")}
+      >
+        {statCards.map((card) => (
+          <article key={card.id} className="stat" aria-hidden="true">
+            <div className="stats-skeleton-value">
+              <Skeleton
+                style={{
+                  width: "60%",
+                  height: "50px",
+                  borderRadius: "4px",
+                }}
+              />
+            </div>
+            <div className="stats-skeleton-label">
+              <Skeleton
+                style={{
+                  width: "80%",
+                  height: "16px",
+                  borderRadius: "4px",
+                }}
+              />
+              <Skeleton
+                style={{
+                  width: "60%",
+                  height: "16px",
+                  borderRadius: "4px",
+                  marginTop: "8px",
+                }}
+              />
+            </div>
+          </article>
+        ))}
+      </section>
     );
   }
 

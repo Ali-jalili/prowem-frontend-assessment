@@ -5,6 +5,7 @@
 import { useState } from "react";
 import { getContentStatusMessage, useContent, t } from "@/lib/api";
 import type { Locale } from "@/lib/api";
+import Skeleton from "@/components/Skeleton";
 import Image from "next/image";
 import localFont from "next/font/local";
 
@@ -54,9 +55,125 @@ export default function Services({ locale }: ServicesProps) {
 
   if (contentState.status === "loading") {
     return (
-      <div className="loading container" aria-busy="true">
-        {getContentStatusMessage(locale, "loading")}
-      </div>
+      <section
+        className="services container services-skeleton"
+        id="services"
+        aria-busy="true"
+      >
+        <div className="services-heading">
+          <div className="services-heading-art" aria-hidden="true">
+            <Image
+              src="/images/group%20logo.svg"
+              alt=""
+              width={849}
+              height={569}
+            />
+          </div>
+          <div
+            className={`services-heading-title services-skeleton-title ${bebasNeue.className}`}
+            aria-hidden="true"
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "0.2em",
+              width: "100%",
+              minHeight: "1.96em",
+            }}
+          >
+            <Skeleton
+              className="services-skeleton-title-line services-skeleton-title-line-primary"
+              style={{ width: "58%", height: "0.6em" }}
+            />
+            <Skeleton
+              className="services-skeleton-title-line services-skeleton-title-line-accent"
+              style={{ width: "76%", height: "0.6em" }}
+            />
+          </div>
+          <div
+            className="services-heading-description services-skeleton-description"
+            aria-hidden="true"
+          >
+            <Skeleton
+              className="services-skeleton-description-line"
+              style={{ width: "100%", height: 17 }}
+            />
+          </div>
+        </div>
+        <div
+          className="services-list services-skeleton-list"
+          aria-hidden="true"
+        >
+          {serviceCards.map((service) => {
+            const isActive = service.id === 2;
+
+            return (
+              <article
+                className={`service-card service-card--${service.accent}${
+                  isActive ? " is-active" : ""
+                } services-skeleton-card`}
+                key={service.id}
+              >
+                <div className="service-card-trigger services-skeleton-card-trigger">
+                  <Skeleton
+                    className="service-card-number services-skeleton-number"
+                    style={{ width: "58%", height: "0.85em" }}
+                  />
+                  <div
+                    className="service-card-header services-skeleton-card-header"
+                  >
+                    <span className="service-icon services-skeleton-icon-wrap">
+                      <Skeleton
+                        className="services-skeleton-icon"
+                        style={{ width: 44, height: 44 }}
+                      />
+                    </span>
+                    <span
+                      className="service-card-heading services-skeleton-card-heading"
+                    >
+                      <Skeleton
+                        className="service-card-title services-skeleton-card-title"
+                        style={{ width: "88%", height: "0.95em" }}
+                      />
+                      <Skeleton
+                        className="services-skeleton-underline"
+                        style={{ width: 24, height: 1, marginTop: 8 }}
+                      />
+                    </span>
+                    <span className="service-card-arrow services-skeleton-arrow">
+                      <Skeleton
+                        className="services-skeleton-arrow-line"
+                        style={{ width: 10, height: 1 }}
+                      />
+                    </span>
+                  </div>
+                  <div
+                    className="service-card-description services-skeleton-card-description"
+                  >
+                    <Skeleton
+                      className="services-skeleton-description-line"
+                      style={{ width: "100%", height: "1.35em" }}
+                    />
+                    <Skeleton
+                      className="services-skeleton-description-line"
+                      style={{ width: "86%", height: "1.35em", marginTop: 6 }}
+                    />
+                    <Skeleton
+                      className="services-skeleton-description-line"
+                      style={{ width: "72%", height: "1.35em", marginTop: 6 }}
+                    />
+                  </div>
+                </div>
+                <div
+                  className="service-card-expanded-content services-skeleton-expanded"
+                  aria-hidden="true"
+                />
+              </article>
+            );
+          })}
+        </div>
+      </section>
     );
   }
 
