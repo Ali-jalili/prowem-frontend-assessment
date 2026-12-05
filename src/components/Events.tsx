@@ -3,10 +3,7 @@
 import Skeleton from "@/components/Skeleton";
 import { openDb } from "@/lib/db";
 import localFont from "next/font/local";
-import Image from "next/image";
 import type { Locale } from "@/lib/api";
-import EventCard from "./EventCard";
-import EventListNextBtn from "./EventListNextBtn";
 import EventsInteractive, {
   type EventItem,
   type EventMessages,
@@ -16,18 +13,6 @@ import EventsInteractive, {
 const bebasNeue = localFont({
   src: "../app/fonts/BebasNeue-Regular.ttf",
   weight: "400",
-  style: "normal",
-});
-
-const ubuntuLight = localFont({
-  src: "../app/fonts/Ubuntu-Light.ttf",
-  weight: "300",
-  style: "normal",
-});
-
-const ubuntuBold = localFont({
-  src: "../app/fonts/Ubuntu-Bold.ttf",
-  weight: "700",
   style: "normal",
 });
 
@@ -267,49 +252,6 @@ export default async function Events({ locale, status }: EventsProps) {
           <span>{title1}</span>
           <span className="events-heading-accent">{title2}</span>
         </h2>
-        {false && (
-          <>
-        <div className={`events-controls ${ubuntuLight.className}`}>
-          <nav className="events-tabs" aria-label={eventFiltersLabel}>
-          </nav>
-          <a
-            href="?status=all#events"
-            className={`events-view-all ${ubuntuBold.className}`}
-          >
-            <span>
-              {txt["events.view_all"] ||
-                (locale === "de"
-                  ? "Alle Events anzeigen"
-                  : locale === "ar"
-                    ? "عرض كل الفعاليات"
-                    : "View All Events")}
-            </span>
-            <Image
-              src="/images/arrow-right.svg"
-              alt="View all events"
-              width={24}
-              height={24}
-            />
-          </a>
-        </div>
-        <div className="event-list" role="list" id="event-list">
-          {events.length == 0 && (
-            <p className="events-empty">
-              {txt["events.empty"] || "No events found."}
-            </p>
-          )}
-          {events.map((ev) => (
-            <EventCard
-              key={ev.id || ev.slug}
-              event={ev}
-              moreText={txt["events.more"] || "More detail"}
-              locale={locale}
-            />
-          ))}
-        </div>
-        {events.length > 0 && <EventListNextBtn locale={locale} />}
-          </>
-        )}
         <EventsInteractive
           locale={locale}
           initialStatus={current}

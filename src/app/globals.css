@@ -884,7 +884,14 @@ p {
   width: 100%;
   padding: clamp(72px, 6vw, 104px) 0;
   background-color: #091017;
-  background-image: url("/images/Prowem/bg-Prowem.png");
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(9, 16, 23, 0.72) 0%,
+      rgba(13, 31, 39, 0.48) 48%,
+      rgba(9, 16, 23, 0.9) 100%
+    ),
+    url("/images/Prowem/bg-Prowem.png");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -914,6 +921,16 @@ p {
   .paperwork .paperwork-title {
     font-size: clamp(48px, 5.26vw, 80px);
   }
+
+  .paperwork-comparison {
+    grid-template-columns: minmax(0, 1fr) clamp(52px, 8vw, 80px) minmax(0, 1fr);
+    column-gap: clamp(8px, 2vw, 20px);
+  }
+
+  .paperwork-arrow svg {
+    width: clamp(56px, 6vw, 72px);
+    height: auto;
+  }
 }
 
 .paperwork-title-line {
@@ -921,12 +938,34 @@ p {
 }
 
 .paperwork-title-accent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 0.8vw, 14px);
   color: #ff6249;
 }
 
 .paperwork-title-quote {
   display: inline-block;
-  padding-inline: 0.08em;
+  width: clamp(22px, 2.1vw, 30px);
+  height: clamp(15px, 1.4vw, 20px);
+  flex: 0 0 auto;
+  padding: 0;
+  background: url("/images/Prowem/icon-L.svg") center / contain no-repeat;
+  font-size: 0;
+  line-height: 0;
+}
+
+.paperwork-title-accent .paperwork-title-quote:last-child {
+  background-image: url("/images/Prowem/icon-R.svg");
+}
+
+html[dir="rtl"] .paperwork-title-accent .paperwork-title-quote:first-child {
+  background-image: url("/images/Prowem/icon-R.svg");
+}
+
+html[dir="rtl"] .paperwork-title-accent .paperwork-title-quote:last-child {
+  background-image: url("/images/Prowem/icon-L.svg");
 }
 
 .paperwork-description {
@@ -1161,6 +1200,8 @@ p {
   border: 0;
   background: transparent;
   font: inherit;
+  padding: 0;
+  appearance: none;
   cursor: pointer;
 }
 
@@ -1393,9 +1434,8 @@ p {
 .event-details-notice {
   position: absolute;
   z-index: 2;
-  right: 12px;
+  inset-inline: 12px;
   bottom: 12px;
-  left: 12px;
   display: flex;
   align-items: flex-start;
   gap: 12px;
@@ -1420,7 +1460,8 @@ p {
   height: 24px;
   flex: 0 0 24px;
   place-items: center;
-  margin: -4px -6px 0 0;
+  margin-block-start: -4px;
+  margin-inline-end: -6px;
   border: 0;
   background: transparent;
   color: #ff6249;
@@ -3189,7 +3230,16 @@ p {
 
   .paperwork {
     padding: 56px 0 64px;
-    background-image: none;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(9, 16, 23, 0.62) 0%,
+        rgba(13, 31, 39, 0.42) 48%,
+        rgba(9, 16, 23, 0.88) 100%
+      ),
+      url("/images/Prowem/bg-Prowem.png");
+    background-position: center;
+    background-size: cover;
   }
 
   .paperwork-heading {
@@ -3209,7 +3259,7 @@ p {
   .paperwork-comparison {
     display: flex;
     flex-direction: column;
-    gap: 0;
+    gap: clamp(18px, 5vw, 30px);
   }
 
   .paperwork-item {
@@ -3238,8 +3288,15 @@ p {
   }
 
   .paperwork-arrow {
-    padding: 14px 0;
+    min-height: 56px;
+    margin: 0;
+    padding: 0;
     transform: rotate(90deg);
+  }
+
+  .paperwork-arrow svg {
+    width: clamp(52px, 16vw, 64px);
+    height: auto;
   }
 
   .paperwork--status {

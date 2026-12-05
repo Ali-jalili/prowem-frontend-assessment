@@ -182,7 +182,7 @@ export default function EventCard({
             aria-label={dismissText}
             onClick={() => setShowDetailsNotice(false)}
           >
-            ×
+            {"\u00d7"}
           </button>
         </div>
       )}

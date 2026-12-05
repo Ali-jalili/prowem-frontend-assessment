@@ -24,7 +24,7 @@ export type EventStatus = "all" | "live" | "upcoming" | "completed";
 export type EventItem = {
   id: number;
   slug: string;
-  status: string;
+  status: "upcoming" | "live" | "completed";
   image: string;
   teams: number;
   location: string;
@@ -57,11 +57,6 @@ type EventsInteractiveProps = {
   eventFiltersLabel: string;
 };
 
-type EventsApiResponse = {
-  success?: unknown;
-  data?: unknown;
-};
-
 const filters: Array<{ status: EventStatus; messageKey: keyof EventMessages }> = [
   { status: "all", messageKey: "filterAll" },
   { status: "live", messageKey: "filterLive" },
@@ -69,8 +64,32 @@ const filters: Array<{ status: EventStatus; messageKey: keyof EventMessages }> =
   { status: "completed", messageKey: "filterCompleted" },
 ];
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isEventItem(value: unknown): value is EventItem {
+  return (
+    isRecord(value) &&
+    typeof value.id === "number" &&
+    Number.isInteger(value.id) &&
+    value.id > 0 &&
+    typeof value.slug === "string" &&
+    (value.status === "upcoming" ||
+      value.status === "live" ||
+      value.status === "completed") &&
+    typeof value.image === "string" &&
+    typeof value.teams === "number" &&
+    Number.isFinite(value.teams) &&
+    typeof value.location === "string" &&
+    typeof value.title === "string" &&
+    typeof value.description === "string" &&
+    typeof value.start_date === "string"
+  );
+}
+
 function isEventList(value: unknown): value is EventItem[] {
-  return Array.isArray(value);
+  return Array.isArray(value) && value.every(isEventItem);
 }
 
 export default function EventsInteractive({
@@ -109,9 +128,14 @@ export default function EventsInteractive({
           signal: controller.signal,
           cache: "no-store",
         });
-        const payload = (await response.json()) as EventsApiResponse;
+        const payload: unknown = await response.json();
 
-        if (!response.ok || payload.success !== true || !isEventList(payload.data)) {
+        if (
+          !response.ok ||
+          !isRecord(payload) ||
+          payload.success !== true ||
+          !isEventList(payload.data)
+        ) {
           throw new Error("Event request failed.");
         }
 
