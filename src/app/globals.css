@@ -3095,7 +3095,7 @@ p {
 
   .cta::before {
     top: 0;
-    width: 400px;
+    width: 100vw;
     height: 676px;
     background-image:
       linear-gradient(
@@ -3114,7 +3114,7 @@ p {
       ),
       url("/images/Cta/BG-Mobile - Cta.png");
     background-position: center;
-    background-size: 400px 676px, 400px 676px, 400px 676px;
+    background-size: 100% 100%, 100% 100%, cover;
   }
 
   .cta-content {
@@ -3498,7 +3498,7 @@ p {
     z-index: -1;
     top: 2.55px;
     left: 50%;
-    width: 400px;
+    width: 100vw;
     height: 711px;
     transform: translateX(-50%);
     background-image:
@@ -3512,7 +3512,7 @@ p {
       url("/images/Organized/BG-Mobile.png");
     background-position: center;
     background-repeat: no-repeat;
-    background-size: 400px 711px;
+    background-size: 100% 100%, cover;
     content: "";
     pointer-events: none;
   }
