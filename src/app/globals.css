@@ -2504,46 +2504,210 @@ p {
 /* ---------- dashboard ---------- */
 
 .dashboard {
-  background: #fff;
-  color: #000;
-  padding: 20px;
   min-height: 100vh;
-  font-size: 13px;
+  padding: 24px 16px 64px;
+  background: #091017;
+  color: #e4e4e4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.dashboard a {
-  color: blue;
+.dashboard-header {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.dashboard-back {
+  color: #ff6249;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 6px 0;
+}
+
+.dashboard-back:hover {
+  text-decoration: underline;
 }
 
 .dashboard-title {
-  font-size: 24px;
-  margin: 10px 0;
+  margin: 0;
+  color: #e4e4e4;
+  font-size: 28px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
-.dashboard-box {
-  border: 1px solid #ccc;
-  padding: 10px;
-  margin-bottom: 10px;
+.dashboard-card {
+  width: 100%;
+  max-width: 720px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  margin-bottom: 16px;
 }
 
-.dashboard input,
-.dashboard textarea {
-  width: 400px;
-  margin: 4px 0;
+.dashboard-card-header {
+  color: #ff6249;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
 }
 
-.dashboard-btn {
-  display: inline-block;
-  background: #ddd;
-  padding: 2px 10px;
-  margin-left: 6px;
+.dashboard-field {
+  margin-bottom: 16px;
+}
+
+.dashboard-label {
+  display: block;
+  color: #e4e4e4;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.dashboard-input,
+.dashboard-textarea,
+.dashboard-select {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: #091017;
+  color: #e4e4e4;
+  font-size: 14px;
+  line-height: 1.4;
+  resize: vertical;
+}
+
+.dashboard-input:focus,
+.dashboard-textarea:focus,
+.dashboard-select:focus {
+  outline: none;
+  border-color: #ff6249;
+}
+
+.dashboard-select-sm {
+  width: 140px;
+  flex: 0 0 140px;
+}
+
+.dashboard-save-btn {
+  margin-top: 8px;
+  min-width: 96px;
+  height: 40px;
+  padding: 0 20px;
+  border: 1px solid #ef6f37;
+  border-radius: 50px;
+  background: #ff6249;
+  color: #091017;
+  font-size: 14px;
+  font-weight: 700;
   cursor: pointer;
-  border: 1px solid #999;
+  transition: opacity 0.15s, background 0.15s;
 }
 
-.dashboard-row {
-  margin: 4px 0;
+.dashboard-save-btn:hover:not(:disabled) {
+  background: #ff7a66;
 }
+
+.dashboard-save-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dashboard-event-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+}
+
+.dashboard-event-row + .dashboard-event-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.dashboard-event-row .dashboard-input {
+  flex: 1 1 200px;
+  margin-top: 0;
+}
+
+.dashboard-event-row .dashboard-select {
+  margin-top: 0;
+}
+
+.dashboard-event-row .dashboard-save-btn {
+  margin-top: 0;
+  min-width: 72px;
+}
+
+.dashboard-empty {
+  margin: 0;
+  color: #999;
+  font-size: 14px;
+}
+
+.dashboard-error {
+  width: 100%;
+  max-width: 720px;
+  color: #ff6249;
+  font-size: 14px;
+  padding: 16px;
+  border: 1px solid rgba(255, 98, 73, 0.4);
+  border-radius: 8px;
+  background: rgba(255, 98, 73, 0.08);
+  margin-bottom: 16px;
+}
+
+.dashboard-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 160px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  background: #18d96b;
+  color: #091017;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  z-index: 99999;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.dashboard-toast-error {
+  background: #ff6249;
+  color: #091017;
+}
+
+@media (max-width: 767px) {
+  .dashboard-event-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dashboard-event-row .dashboard-select {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .dashboard-event-row .dashboard-save-btn {
+    align-self: flex-start;
+  }
+}
+
 
 /* ---------- mobile ---------- */
 
@@ -2920,11 +3084,6 @@ p {
 
   .faq-list {
     width: 100%;
-  }
-
-  .dashboard input,
-  .dashboard textarea {
-    width: 200px;
   }
 }
 
