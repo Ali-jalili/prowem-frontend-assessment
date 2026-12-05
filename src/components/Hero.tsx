@@ -102,6 +102,7 @@ export default function Hero({ locale }: HeroProps) {
         y > 50 ? "0 2px 10px rgba(255,102,0,0.5)" : "none";
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => window.removeEventListener("scroll", handleScroll);
@@ -113,12 +114,9 @@ export default function Hero({ locale }: HeroProps) {
         <div className="hero-left">
           {content ? (
             <>
-              <div
-                className={`hero-title ${bebasNeue.className}`}
-                id="title"
-              >
+              <h1 className={`hero-title ${bebasNeue.className}`} id="title">
                 {renderHeroTitle(t(content, "hero.title", locale))}
-              </div>
+              </h1>
               <p className={`hero-sub ${turretRoad.className}`}>
                 {isMobile
                   ? t(content, "hero.tagline", locale)
@@ -145,16 +143,16 @@ export default function Hero({ locale }: HeroProps) {
                 ))}
               </div>
               <div className="hero-buttons">
-                <a
-                  href="#events"
-                  className={`btn-orange ${ubuntu.className}`}
-                >
+                <a href="#events" className={`btn-orange ${ubuntu.className}`}>
                   <span>{t(content, "hero.cta_primary", locale)}</span>
                   <span className="cta-arrow">→</span>
                 </a>
-                <span className={`link-white ${plusJakartaSans.className}`}>
+                <a
+                  href="mailto:hello@logoipsum.com"
+                  className={`link-white ${plusJakartaSans.className}`}
+                >
                   {t(content, "hero.cta_secondary", locale)}
-                </span>
+                </a>
               </div>
             </>
           ) : contentState.status === "loading" ? (
@@ -182,11 +180,7 @@ export default function Hero({ locale }: HeroProps) {
                 {icons.map((icon, index) => (
                   <div key={icon}>
                     <div className="hero-feature">
-                      <img
-                        className="hero-feature-icon"
-                        src={icon}
-                        alt=""
-                      />
+                      <img className="hero-feature-icon" src={icon} alt="" />
                       <span className="hero-feature-text hero-feature-text-skeleton">
                         <Skeleton />
                         <Skeleton />
