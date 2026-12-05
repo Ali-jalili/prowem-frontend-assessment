@@ -14,6 +14,14 @@ type TranslationData = Record<string, Record<string, string>>;
 
 const VALID_LOCALES = new Set(["en", "de", "ar"]);
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isLocale(value: unknown): value is "en" | "de" | "ar" {
+  return typeof value === "string" && VALID_LOCALES.has(value);
+}
+
 function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -81,9 +89,9 @@ export async function GET(request: Request) {
 // PUT /api/content   body: { key, locale, value }
 export async function PUT(request: Request) {
   try {
-    let body: { key?: string; locale?: string; value?: string };
+    let parsedBody: unknown;
     try {
-      body = await request.json();
+      parsedBody = await request.json();
     } catch {
       return NextResponse.json(
         { success: false, error: "Invalid JSON body." },
@@ -91,7 +99,21 @@ export async function PUT(request: Request) {
       );
     }
 
-    if (!body.key || !body.locale || typeof body.value !== "string") {
+    if (!isRecord(parsedBody)) {
+      return NextResponse.json(
+        { success: false, error: "Invalid JSON body." },
+        { status: 400 },
+      );
+    }
+
+    const { key, locale, value } = parsedBody;
+    if (
+      typeof key !== "string" ||
+      !key ||
+      typeof locale !== "string" ||
+      !locale ||
+      typeof value !== "string"
+    ) {
       return NextResponse.json(
         {
           success: false,
@@ -101,7 +123,7 @@ export async function PUT(request: Request) {
       );
     }
 
-    if (!VALID_LOCALES.has(body.locale)) {
+    if (!isLocale(locale)) {
       return NextResponse.json(
         { success: false, error: "Invalid locale. Expected: en, de, or ar." },
         { status: 400 },
@@ -109,15 +131,24 @@ export async function PUT(request: Request) {
     }
 
     const db = openDb();
+    let changes: number;
     try {
-      db.prepare(
+      const result = db.prepare(
         "UPDATE translations SET value = ? WHERE key = ? AND locale = ?",
-      ).run(body.value, body.key, body.locale);
+      ).run(value, key, locale);
+      changes = result.changes;
     } finally {
       db.close();
     }
 
-    audit("content.update", body.key + "@" + body.locale);
+    if (changes === 0) {
+      return NextResponse.json(
+        { success: false, error: "Translation not found." },
+        { status: 404 },
+      );
+    }
+
+    audit("content.update", key + "@" + locale);
     return NextResponse.json({ success: true });
   } catch (e) {
     console.log("[api] PUT /api/content error", e);

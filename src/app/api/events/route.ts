@@ -7,6 +7,14 @@ import { audit } from "@/lib/telemetry/audit";
 const VALID_LOCALES = new Set(["en", "de", "ar"]);
 const VALID_STATUSES = new Set(["all", "live", "upcoming", "completed"]);
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isLocale(value: unknown): value is "en" | "de" | "ar" {
+  return typeof value === "string" && VALID_LOCALES.has(value);
+}
+
 type EventRow = {
   id: number;
   slug: string;
@@ -99,9 +107,9 @@ export async function GET(request: Request) {
 // PUT /api/events   body: { id, locale, title, status }
 export async function PUT(request: Request) {
   try {
-    let body: { id?: number; locale?: string; title?: string; status?: string };
+    let parsedBody: unknown;
     try {
-      body = await request.json();
+      parsedBody = await request.json();
     } catch {
       return NextResponse.json(
         { success: false, error: "Invalid JSON body." },
@@ -109,21 +117,33 @@ export async function PUT(request: Request) {
       );
     }
 
-    if (typeof body.id !== "number" || !Number.isInteger(body.id)) {
+    if (!isRecord(parsedBody)) {
+      return NextResponse.json(
+        { success: false, error: "Invalid JSON body." },
+        { status: 400 },
+      );
+    }
+
+    const { id, locale: requestedLocale, title, status } = parsedBody;
+    if (
+      typeof id !== "number" ||
+      !Number.isInteger(id) ||
+      id <= 0
+    ) {
       return NextResponse.json(
         { success: false, error: "Invalid or missing id." },
         { status: 400 },
       );
     }
 
-    if (!body.locale || !VALID_LOCALES.has(body.locale)) {
+    if (!isLocale(requestedLocale)) {
       return NextResponse.json(
         { success: false, error: "Invalid locale. Expected: en, de, or ar." },
         { status: 400 },
       );
     }
 
-    if (typeof body.title !== "string" || body.title.length === 0) {
+    if (typeof title !== "string" || title.length === 0) {
       return NextResponse.json(
         { success: false, error: "Invalid or missing title." },
         { status: 400 },
@@ -131,9 +151,10 @@ export async function PUT(request: Request) {
     }
 
     if (
-      !body.status ||
-      !VALID_STATUSES.has(body.status) ||
-      body.status === "all"
+      typeof status !== "string" ||
+      !status ||
+      !VALID_STATUSES.has(status) ||
+      status === "all"
     ) {
       return NextResponse.json(
         {
@@ -144,18 +165,27 @@ export async function PUT(request: Request) {
       );
     }
 
-    const locale = body.locale as "en" | "de" | "ar";
+    const locale = requestedLocale;
     const titleCol = `title_${locale}`;
     const db = openDb();
+    let changes: number;
     try {
-      db.prepare(
+      const result = db.prepare(
         `UPDATE events SET status = ?, ${titleCol} = ? WHERE id = ?`,
-      ).run(body.status, body.title, body.id);
+      ).run(status, title, id);
+      changes = result.changes;
     } finally {
       db.close();
     }
 
-    audit("event.update", "#" + body.id);
+    if (changes === 0) {
+      return NextResponse.json(
+        { success: false, error: "Event not found." },
+        { status: 404 },
+      );
+    }
+
+    audit("event.update", "#" + id);
     return NextResponse.json({ success: true });
   } catch (e) {
     console.log("[api] PUT /api/events error", e);
