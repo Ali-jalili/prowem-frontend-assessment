@@ -4,6 +4,7 @@
 
 import { useState } from "react";
 import { getContentStatusMessage, useContent, t } from "@/lib/api";
+import type { Locale } from "@/lib/api";
 import Image from "next/image";
 import localFont from "next/font/local";
 
@@ -32,6 +33,10 @@ const serviceCards = [
 
 type ServiceId = (typeof serviceCards)[number]["id"];
 
+type ServicesProps = {
+  locale: Locale;
+};
+
 const bebasNeue = localFont({
   src: "../app/fonts/BebasNeue-Regular.ttf",
   weight: "400",
@@ -43,13 +48,13 @@ const ubuntuLight = localFont({
   style: "normal",
 });
 
-export default function Services({ locale }: any) {
+export default function Services({ locale }: ServicesProps) {
   const [activeServiceId, setActiveServiceId] = useState<ServiceId>(2);
   const contentState = useContent(locale);
 
   if (contentState.status === "loading") {
     return (
-      <div className="loading container">
+      <div className="loading container" aria-busy="true">
         {getContentStatusMessage(locale, "loading")}
       </div>
     );
@@ -72,7 +77,11 @@ export default function Services({ locale }: any) {
   }));
 
   return (
-    <div className="services container" id="services">
+    <section
+      className="services container"
+      id="services"
+      aria-labelledby="services-title"
+    >
       <div className="services-heading">
         <div className="services-heading-art" aria-hidden="true">
           <Image
@@ -82,16 +91,16 @@ export default function Services({ locale }: any) {
             height={569}
           />
         </div>
-        <h4
+        <h2
           className={`services-heading-title ${bebasNeue.className}`}
-          id="title"
+          id="services-title"
         >
           <span>{t(content, "services.title1", locale)}</span>
 
           <span className="services-heading-accent">
             {t(content, "services.title2", locale)}
           </span>
-        </h4>
+        </h2>
         <p className={`services-heading-description ${ubuntuLight.className}`}>
           {t(content, "services.subtitle", locale)}
         </p>
@@ -101,7 +110,6 @@ export default function Services({ locale }: any) {
           const isActive = activeServiceId === item.id;
           const headingId = `service-heading-${item.id}`;
           const descriptionId = `service-description-${item.id}`;
-          const expandedContentId = `service-expanded-content-${item.id}`;
 
           return (
             <article
@@ -115,8 +123,7 @@ export default function Services({ locale }: any) {
                 type="button"
                 aria-labelledby={headingId}
                 aria-describedby={descriptionId}
-                aria-expanded={isActive}
-                aria-controls={expandedContentId}
+                aria-pressed={isActive}
                 onClick={() => setActiveServiceId(item.id)}
               >
                 <span className={`service-card-number ${bebasNeue.className}`}>
@@ -127,15 +134,17 @@ export default function Services({ locale }: any) {
                     <Image src={item.icon} alt="" width={44} height={44} />
                   </span>
                   <span className="service-card-heading">
-                    <span
+                    <h3
                       className={`service-card-title ${bebasNeue.className}`}
                       id={headingId}
-                      role="heading"
-                      aria-level={3}
+                      style={{ margin: 0 }}
                     >
                       {item.title}
-                    </span>
-                    <span className="service-card-underline" aria-hidden="true" />
+                    </h3>
+                    <span
+                      className="service-card-underline"
+                      aria-hidden="true"
+                    />
                   </span>
                   <span className="service-card-arrow" aria-hidden="true">
                     <svg viewBox="0 0 16 16" focusable="false">
@@ -152,13 +161,12 @@ export default function Services({ locale }: any) {
               </button>
               <div
                 className="service-card-expanded-content"
-                id={expandedContentId}
                 aria-hidden="true"
               />
             </article>
           );
         })}
       </div>
-    </div>
+    </section>
   );
 }
