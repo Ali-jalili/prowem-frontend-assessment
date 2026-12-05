@@ -24,12 +24,15 @@ export function seed(db: Database.Database) {
       .get();
     if (translationsCount?.c === 0) {
       const insertText = db.prepare("INSERT INTO translations (key, locale, value) VALUES (?, ?, ?)");
-      for (const key in texts) {
-        for (const locale in texts[key]) {
-          let value = texts[key][locale];
+      const translationKeys = Object.keys(texts) as Array<keyof typeof texts>;
+      for (const key of translationKeys) {
+        const translations = texts[key];
+        for (const locale of ["en", "de", "ar"] as const) {
+          let value = translations[locale];
+          if (value === undefined) continue;
           for (const extra of extras) {
-            if (extra[0] == key && extra[1] == locale) {
-              value = value + " " + tag(extra[2]);
+            if (extra[0] === key && extra[1] === locale) {
+              value += " " + tag(extra[2]);
             }
           }
           insertText.run(key, locale, value);
