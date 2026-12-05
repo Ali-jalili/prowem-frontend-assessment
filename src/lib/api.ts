@@ -8,9 +8,10 @@ export type Locale = "en" | "de" | "ar";
 export type TranslationContent = Record<string, string>;
 
 type ContentApiResponse = {
-  success: boolean;
-  data?: Record<string, unknown>;
-  error?: string;
+  success: unknown;
+  locale?: unknown;
+  data?: unknown;
+  error?: unknown;
 };
 
 export type ContentState =
@@ -61,6 +62,52 @@ function isTranslationContent(value: unknown): value is TranslationContent {
   );
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isContentApiResponse(value: unknown): value is ContentApiResponse {
+  return isRecord(value) && "success" in value;
+}
+
+function getTranslationContent(value: unknown, locale: Locale): TranslationContent {
+  if (!isContentApiResponse(value)) {
+    throw new Error("Invalid translation response.");
+  }
+
+  if (value.success !== true) {
+    throw new Error(
+      typeof value.error === "string"
+        ? value.error
+        : `Content request failed for locale "${locale}".`,
+    );
+  }
+
+  if (value.locale !== undefined && value.locale !== locale) {
+    throw new Error(`Unexpected locale in translation response for "${locale}".`);
+  }
+
+  if (!isRecord(value.data)) {
+    throw new Error(`Missing translation data for locale "${locale}".`);
+  }
+
+  const content = value.data[locale];
+  if (!isTranslationContent(content)) {
+    throw new Error(`Invalid translation data for locale "${locale}".`);
+  }
+
+  return content;
+}
+
+function shouldRetryRequest(error: unknown): boolean {
+  if (!axios.isAxiosError(error)) {
+    return false;
+  }
+
+  const status = error.response?.status;
+  return status === undefined || status === 408 || status === 429 || status >= 500;
+}
+
 export function useContent(locale: Locale): ContentState {
   const [state, setState] = useState<ContentState>({
     status: "loading",
@@ -70,42 +117,59 @@ export function useContent(locale: Locale): ContentState {
   useEffect(() => {
     const controller = new AbortController();
     let active = true;
+    let retryTimer: ReturnType<typeof setTimeout> | undefined;
 
-    axios
-      .get<ContentApiResponse>(
-        "/api/content?locale=" + encodeURIComponent(locale) + "&t=" + Date.now(),
-        { signal: controller.signal },
-      )
-      .then((response) => {
-        const content = response.data.data?.[locale];
+    const loadContent = async () => {
+      let lastError = new Error(`Content request failed for locale "${locale}".`);
 
-        if (response.data.success !== true || !isTranslationContent(content)) {
-          throw new Error(
-            response.data.error || `Invalid translation response for "${locale}".`,
-          );
-        }
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const response = await axios.get<unknown>("/api/content", {
+            params: { locale },
+            signal: controller.signal,
+          });
+          const content = getTranslationContent(response.data, locale);
 
-        if (active) {
-          setState({ status: "success", locale, content });
-        }
-      })
-      .catch((requestError: unknown) => {
-        if (!active || axios.isCancel(requestError)) {
+          if (active) {
+            setState({ status: "success", locale, content });
+          }
           return;
+        } catch (requestError: unknown) {
+          if (!active || controller.signal.aborted || axios.isCancel(requestError)) {
+            return;
+          }
+
+          lastError =
+            requestError instanceof Error
+              ? requestError
+              : new Error(String(requestError));
+
+          if (attempt === 0 && shouldRetryRequest(requestError)) {
+            await new Promise<void>((resolve) => {
+              retryTimer = setTimeout(resolve, 250);
+            });
+          } else {
+            break;
+          }
         }
+      }
 
-        const error =
-          requestError instanceof Error
-            ? requestError
-            : new Error(String(requestError));
+      if (!active) {
+        return;
+      }
 
-        console.error(`Failed to load content for locale "${locale}".`, error);
-        setState({ status: "error", locale, error });
-      });
+      console.error(`Failed to load content for locale "${locale}".`, lastError);
+      setState({ status: "error", locale, error: lastError });
+    };
+
+    void loadContent();
 
     return () => {
       active = false;
       controller.abort();
+      if (retryTimer !== undefined) {
+        clearTimeout(retryTimer);
+      }
     };
   }, [locale]);
 
