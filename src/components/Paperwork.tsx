@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import localFont from "next/font/local";
 import {
   getContentStatusMessage,
@@ -27,11 +28,14 @@ const plusJakartaSans = localFont({
   style: "normal",
 });
 
-type PaperworkProps = {
-  locale: Locale;
-};
+function isLocale(value: string): value is Locale {
+  return value === "en" || value === "de" || value === "ar";
+}
 
-export default function Paperwork({ locale }: PaperworkProps) {
+export default function Paperwork() {
+  const pathname = usePathname();
+  const routeLocale = pathname.split("/")[1];
+  const locale: Locale = isLocale(routeLocale) ? routeLocale : "en";
   const contentState = useContent(locale);
 
   if (contentState.status !== "success") {
