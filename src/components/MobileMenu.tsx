@@ -1,8 +1,14 @@
+/** @format */
+
 "use client";
 
-import { useEffect, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
 
-export default function MobileMenu({ children }: any) {
+type MobileMenuProps = {
+  children: ReactNode;
+};
+
+export default function MobileMenu({ children }: MobileMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
