@@ -1,8 +1,11 @@
+/** @format */
+
 "use client";
 
 import { getContentStatusMessage, useContent, t } from "@/lib/api";
 import type { Locale } from "@/lib/api";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
+import Skeleton from "@/components/Skeleton";
 import localFont from "next/font/local";
 
 const bebasNeue = localFont({
@@ -30,14 +33,46 @@ const ubuntuBold = localFont({
 });
 
 export default function Cta({ locale }: { locale: Locale }) {
-  const router = useRouter();
   const contentState = useContent(locale);
 
   if (contentState.status === "loading") {
     return (
-      <div className="loading container">
-        {getContentStatusMessage(locale, "loading")}
-      </div>
+      <section
+        className="cta cta-skeleton"
+        aria-busy="true"
+        aria-label={getContentStatusMessage(locale, "loading")}
+      >
+        <div className="cta-content" aria-hidden="true">
+          <div className="cta-skeleton-eyebrow">
+            <Skeleton
+              style={{ height: "48px", width: "266px", borderRadius: "4px" }}
+            />
+          </div>
+          <div className="cta-skeleton-title">
+            <Skeleton
+              style={{ height: "80px", width: "100%", borderRadius: "4px" }}
+            />
+          </div>
+          <div className="cta-skeleton-text">
+            <Skeleton
+              style={{ height: "24px", width: "90%", borderRadius: "4px" }}
+            />
+            <Skeleton
+              style={{
+                height: "24px",
+                width: "70%",
+                borderRadius: "4px",
+                marginTop: "4px",
+              }}
+            />
+          </div>
+          <div className="cta-skeleton-button">
+            <Skeleton
+              style={{ height: "48px", width: "186px", borderRadius: "50px" }}
+            />
+          </div>
+        </div>
+      </section>
     );
   }
 
@@ -64,16 +99,15 @@ export default function Cta({ locale }: { locale: Locale }) {
     locale === "en" && titleLines.length > 1
       ? titleLines[1].lastIndexOf(" ")
       : -1;
-  const buttonText =
-    locale === "en" ? "Get started Now" : t(content, "cta.button", locale);
+  const buttonText = t(content, "cta.button", locale);
 
   return (
     <section className="cta" aria-labelledby="cta-title">
       <div className="cta-content">
-        <h3 className={`cta-eyebrow ${heeboLight.className}`}>
+        <span className={`cta-eyebrow ${heeboLight.className}`}>
           {t(content, "cta.eyebrow", locale)}
-        </h3>
-        <h1
+        </span>
+        <h2
           id="cta-title"
           className={`cta-title ${bebasNeue.className}${titleLines.length > 1 ? " cta-title-lines" : ""}`}
         >
@@ -90,17 +124,16 @@ export default function Cta({ locale }: { locale: Locale }) {
               )}
             </span>
           ))}
-        </h1>
+        </h2>
         <p className={`cta-text ${ubuntuLight.className}`}>
           {t(content, "cta.text", locale)}
         </p>
-        <button
+        <Link
           className={`btn-orange cta-button ${ubuntuBold.className}`}
-          tabIndex={5}
-          onClick={() => router.push("/dashboard")}
+          href="/dashboard"
         >
           {buttonText}
-        </button>
+        </Link>
       </div>
     </section>
   );

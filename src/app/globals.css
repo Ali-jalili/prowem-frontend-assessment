@@ -1918,6 +1918,58 @@ p {
   letter-spacing: -0.02em;
   text-align: center;
   white-space: nowrap;
+  text-decoration: none;
+}
+
+/* cta skeleton */
+
+.cta-skeleton .cta-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 0;
+}
+
+.cta-skeleton-eyebrow {
+  display: flex;
+  justify-content: center;
+}
+
+.cta-skeleton-title {
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  justify-content: center;
+}
+
+.cta-skeleton-text {
+  width: 90%;
+  max-width: 748px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cta-skeleton-text .skeleton:first-child {
+  margin-bottom: 4px;
+}
+
+.cta-skeleton-button {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+@media (max-width: 767px) {
+  .cta-skeleton .cta-content {
+    padding: 32px 0;
+    gap: 8px;
+  }
+
+  .cta-skeleton-title .skeleton {
+    height: 48px;
+  }
 }
 
 /* ---------- faq ---------- */

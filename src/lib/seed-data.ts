@@ -1,3 +1,5 @@
+/** @format */
+
 // initial data for the database
 
 export const texts: any = {
@@ -25,81 +27,177 @@ export const texts: any = {
     de: "Vereinsseite, Turnier, TV-Overlay & Social Media in einem Ablauf.",
     ar: "صفحة النادي، البطولة، واجهة البث التلفزيوني ووسائل التواصل في مسار واحد.",
   },
-  "hero.feature.1": { en: "Event management", de: "Eventmanagement", ar: "إدارة الفعاليات" },
-  "hero.feature.2": { en: "Live streaming", de: "Livestreaming", ar: "البث المباشر" },
-  "hero.feature.3": { en: "Social content", de: "Social Content", ar: "محتوى التواصل" },
-  "hero.feature.4": { en: "Club digitalization", de: "Vereinsdigitalisierung", ar: "رقمنة النادي" },
-  "hero.cta_primary": { en: "Start your journey", de: "Starte deine Reise", ar: "ابدأ رحلتك" },
-  "hero.cta_secondary": { en: "Talk to Our Team", de: "Sprich mit unserem Team", ar: "تحدث مع فريقنا" },
+  "hero.feature.1": {
+    en: "Event management",
+    de: "Eventmanagement",
+    ar: "إدارة الفعاليات",
+  },
+  "hero.feature.2": {
+    en: "Live streaming",
+    de: "Livestreaming",
+    ar: "البث المباشر",
+  },
+  "hero.feature.3": {
+    en: "Social content",
+    de: "Social Content",
+    ar: "محتوى التواصل",
+  },
+  "hero.feature.4": {
+    en: "Club digitalization",
+    de: "Vereinsdigitalisierung",
+    ar: "رقمنة النادي",
+  },
+  "hero.cta_primary": {
+    en: "Start your journey",
+    de: "Starte deine Reise",
+    ar: "ابدأ رحلتك",
+  },
+  "hero.cta_secondary": {
+    en: "Talk to Our Team",
+    de: "Sprich mit unserem Team",
+    ar: "تحدث مع فريقنا",
+  },
 
-  "partners.title": { en: "Working with", de: "Wir arbeiten mit", ar: "نعمل مع" },
+  "partners.title": {
+    en: "Working with",
+    de: "Wir arbeiten mit",
+    ar: "نعمل مع",
+  },
 
-  "services.title1": { en: "Explore Prowem's", de: "Entdecke Prowems", ar: "اكتشف خدمات Prowem" },
-  "services.title2": { en: "core services up close", de: "Kernleistungen aus der Nähe", ar: "الأساسية عن قرب" },
+  "services.title1": {
+    en: "Explore Prowem's",
+    de: "Entdecke Prowems",
+    ar: "اكتشف خدمات Prowem",
+  },
+  "services.title2": {
+    en: "core services up close",
+    de: "Kernleistungen aus der Nähe",
+    ar: "الأساسية عن قرب",
+  },
   "services.subtitle": {
     en: "Get a fast, visual overview of Prowem's core services. From event management and live streaming to social content automation and club digitalization, each tool is designed to help organizers run better football events and create a stronger experience for teams, players and fans.",
     de: "Verschaffe dir einen schnellen, visuellen Überblick über die Kernleistungen von Prowem. Von Eventmanagement und Livestreaming bis zu automatisiertem Social Content und Vereinsdigitalisierung – jedes Tool hilft Veranstaltern, bessere Fußballevents durchzuführen und ein stärkeres Erlebnis für Teams, Spieler und Fans zu schaffen.",
     ar: "احصل على نظرة سريعة ومرئية على خدمات Prowem الأساسية. من إدارة الفعاليات والبث المباشر إلى أتمتة محتوى التواصل الاجتماعي ورقمنة الأندية، صُممت كل أداة لمساعدة المنظمين على إقامة فعاليات كروية أفضل وتقديم تجربة أقوى للفرق واللاعبين والجماهير.",
   },
-  "services.1.title": { en: "Event Management", de: "Eventmanagement", ar: "إدارة الفعاليات" },
+  "services.1.title": {
+    en: "Event Management",
+    de: "Eventmanagement",
+    ar: "إدارة الفعاليات",
+  },
   "services.1.text": {
     en: "Create events, teams, venues and fixtures, then manage results and standings from one organized system.",
     de: "Erstelle Events, Teams, Spielorte und Spielpläne und verwalte Ergebnisse und Tabellen in einem übersichtlichen System.",
     ar: "أنشئ الفعاليات والفرق والملاعب وجداول المباريات، ثم أدِر النتائج والترتيب من نظام واحد منظم.",
   },
-  "services.2.title": { en: "Live Streaming", de: "Livestreaming", ar: "البث المباشر" },
+  "services.2.title": {
+    en: "Live Streaming",
+    de: "Livestreaming",
+    ar: "البث المباشر",
+  },
   "services.2.text": {
     en: "Broadcast matches with live overlays, scoreboards and highlight-ready video moments.",
     de: "Übertrage Spiele mit Live-Overlays, Anzeigetafeln und Videomomenten, die sofort als Highlights nutzbar sind.",
     ar: "انقل المباريات مع واجهات حية ولوحات نتائج ولقطات فيديو جاهزة للملخصات.",
   },
-  "services.3.title": { en: "Social Content", de: "Social Content", ar: "محتوى التواصل الاجتماعي" },
+  "services.3.title": {
+    en: "Social Content",
+    de: "Social Content",
+    ar: "محتوى التواصل الاجتماعي",
+  },
   "services.3.text": {
     en: "Automatically generate match graphics, stories and social posts from real event data.",
     de: "Erzeuge automatisch Spielgrafiken, Stories und Social-Media-Posts aus echten Eventdaten.",
     ar: "أنشئ تلقائيًا تصاميم المباريات والقصص والمنشورات من بيانات الفعالية الحقيقية.",
   },
-  "services.4.title": { en: "Club Digitalization", de: "Vereinsdigitalisierung", ar: "رقمنة النادي" },
+  "services.4.title": {
+    en: "Club Digitalization",
+    de: "Vereinsdigitalisierung",
+    ar: "رقمنة النادي",
+  },
   "services.4.text": {
     en: "Manage your club profile, players, matches, news and media in one digital home.",
     de: "Verwalte Vereinsprofil, Spieler, Spiele, News und Medien in einem digitalen Zuhause.",
     ar: "أدِر ملف ناديك ولاعبيه ومبارياته وأخباره ووسائطه في بيت رقمي واحد.",
   },
 
-  "paperwork.title1": { en: "No more paperwork", de: "Schluss mit Papierkram", ar: "لا مزيد من الأعمال الورقية" },
-  "paperwork.title2": { en: "Time for Prowem", de: "Zeit für Prowem", ar: "حان وقت Prowem" },
+  "paperwork.title1": {
+    en: "No more paperwork",
+    de: "Schluss mit Papierkram",
+    ar: "لا مزيد من الأعمال الورقية",
+  },
+  "paperwork.title2": {
+    en: "Time for Prowem",
+    de: "Zeit für Prowem",
+    ar: "حان وقت Prowem",
+  },
   "paperwork.subtitle": {
     en: "From late-night Excel chaos to a fully automated matchday with one click.",
     de: "Vom nächtlichen Excel-Chaos zum vollautomatisierten Spieltag mit nur einem Klick.",
     ar: "من فوضى جداول Excel في ساعات الليل المتأخرة إلى يوم مباراة مؤتمت بالكامل بنقرة واحدة.",
   },
-  "paperwork.without": { en: "Without Prowem", de: "Ohne Prowem", ar: "بدون Prowem" },
+  "paperwork.without": {
+    en: "Without Prowem",
+    de: "Ohne Prowem",
+    ar: "بدون Prowem",
+  },
   "paperwork.with": { en: "With Prowem", de: "Mit Prowem", ar: "مع Prowem" },
 
-  "events.title1": { en: "Discover events", de: "Entdecke Events", ar: "اكتشف الفعاليات" },
-  "events.title2": { en: "running on Prowem", de: "die auf Prowem laufen", ar: "التي تعمل على Prowem" },
-  "events.filter.all": { en: "All events", de: "Alle Events", ar: "كل الفعاليات" },
+  "events.title1": {
+    en: "Discover events",
+    de: "Entdecke Events",
+    ar: "اكتشف الفعاليات",
+  },
+  "events.title2": {
+    en: "running on Prowem",
+    de: "die auf Prowem laufen",
+    ar: "التي تعمل على Prowem",
+  },
+  "events.filter.all": {
+    en: "All events",
+    de: "Alle Events",
+    ar: "كل الفعاليات",
+  },
   "events.filter.live": { en: "Live", de: "Live", ar: "مباشر" },
   "events.filter.upcoming": { en: "Upcoming", de: "Demnächst", ar: "قادمة" },
-  "events.filter.completed": { en: "Completed", de: "Abgeschlossen", ar: "منتهية" },
+  "events.filter.completed": {
+    en: "Completed",
+    de: "Abgeschlossen",
+    ar: "منتهية",
+  },
   "events.view_all": { en: "View All Events", ar: "عرض كل الفعاليات" },
   "events.more": { en: "More detail", de: "Mehr Details", ar: "تفاصيل أكثر" },
-  "events.empty": { en: "No events found.", de: "Keine Events gefunden.", ar: "لا توجد فعاليات." },
+  "events.empty": {
+    en: "No events found.",
+    de: "Keine Events gefunden.",
+    ar: "لا توجد فعاليات.",
+  },
 
-  "organized.title1": { en: "Your event, fully organized", de: "Dein Event, komplett organisiert", ar: "فعاليتك منظمة بالكامل" },
+  "organized.title1": {
+    en: "Your event, fully organized",
+    de: "Dein Event, komplett organisiert",
+    ar: "فعاليتك منظمة بالكامل",
+  },
   "organized.title2": { en: "by Prowem", de: "von Prowem", ar: "من Prowem" },
   "organized.subtitle": {
     en: "For those who need more than just software: our on-site team takes care of planning, live streaming and flawless event execution.",
     de: "Für alle, die mehr als nur Software brauchen: Unser Team vor Ort kümmert sich um Planung, Livestreaming und eine reibungslose Durchführung.",
     ar: "لمن يحتاج أكثر من مجرد برنامج: فريقنا الميداني يتولى التخطيط والبث المباشر وتنفيذ الفعالية بلا أخطاء.",
   },
-  "organized.ops.title": { en: "Operational Services", de: "Operative Leistungen", ar: "الخدمات التشغيلية" },
+  "organized.ops.title": {
+    en: "Operational Services",
+    de: "Operative Leistungen",
+    ar: "الخدمات التشغيلية",
+  },
   "organized.ops.text": {
     en: "Planning, coordination, matchday management and on-ground event execution from start to finish.",
     de: "Planung, Koordination, Spieltagsmanagement und Durchführung vor Ort – von Anfang bis Ende.",
     ar: "التخطيط والتنسيق وإدارة يوم المباراة والتنفيذ الميداني للفعالية من البداية إلى النهاية.",
   },
-  "organized.tech.title": { en: "Technology Services", de: "Technologie-Leistungen", ar: "الخدمات التقنية" },
+  "organized.tech.title": {
+    en: "Technology Services",
+    de: "Technologie-Leistungen",
+    ar: "الخدمات التقنية",
+  },
   "organized.tech.text": {
     en: "Event systems, live streaming, digital pages and media tools to run and deliver the event professionally.",
     de: "Eventsysteme, Livestreaming, digitale Seiten und Medientools, um das Event professionell umzusetzen.",
@@ -108,15 +206,35 @@ export const texts: any = {
   "organized.cta": { en: "Request a quote", de: "Angebot anfordern" },
 
   "stats.1.value": { en: "04", de: "04", ar: "04" },
-  "stats.1.label": { en: "Core Services", de: "Kernleistungen", ar: "خدمات أساسية" },
+  "stats.1.label": {
+    en: "Core Services",
+    de: "Kernleistungen",
+    ar: "خدمات أساسية",
+  },
   "stats.2.value": { en: "01", de: "01", ar: "01" },
-  "stats.2.label": { en: "Connected Sports Ecosystem", de: "Vernetztes Sport-Ökosystem", ar: "منظومة رياضية مترابطة" },
+  "stats.2.label": {
+    en: "Connected Sports Ecosystem",
+    de: "Vernetztes Sport-Ökosystem",
+    ar: "منظومة رياضية مترابطة",
+  },
   "stats.3.value": { en: "100%", de: "100%", ar: "100%" },
-  "stats.3.label": { en: "Free During Beta", de: "Kostenlos in der Beta", ar: "مجاني خلال النسخة التجريبية" },
+  "stats.3.label": {
+    en: "Free During Beta",
+    de: "Kostenlos in der Beta",
+    ar: "مجاني خلال النسخة التجريبية",
+  },
   "stats.4.value": { en: "360°", de: "360°", ar: "360°" },
-  "stats.4.label": { en: "From Setup to Showcase", de: "Vom Setup bis zur Präsentation", ar: "من الإعداد إلى العرض" },
+  "stats.4.label": {
+    en: "From Setup to Showcase",
+    de: "Vom Setup bis zur Präsentation",
+    ar: "من الإعداد إلى العرض",
+  },
 
-  "cta.eyebrow": { en: "Ready to start?", de: "Bereit loszulegen?", ar: "جاهز للبدء؟" },
+  "cta.eyebrow": {
+    en: "Ready to start?",
+    de: "Bereit loszulegen?",
+    ar: "جاهز للبدء؟",
+  },
   "cta.title": {
     en: "Build, stream and grow with Prowem",
     de: "Erstellen, streamen und wachsen mit Prowem",
@@ -127,9 +245,17 @@ export const texts: any = {
     de: "Erstelle, streame, veröffentliche und steigere deine Sportpräsenz über eine vernetzte Plattform für moderne Teams, Vereine und Veranstalter.",
     ar: "أنشئ وبُثّ وانشر ووسّع حضورك الرياضي عبر منصة واحدة مترابطة صُممت للفرق والأندية والمنظمين العصريين.",
   },
-  "cta.button": { en: "Get started free", ar: "ابدأ مجانًا" },
+  "cta.button": {
+    en: "Get started free",
+    de: "Kostenlos loslegen",
+    ar: "ابدأ مجانًا",
+  },
 
-  "faq.eyebrow": { en: "Frequently asked questions", de: "Häufig gestellte Fragen", ar: "الأسئلة الشائعة" },
+  "faq.eyebrow": {
+    en: "Frequently asked questions",
+    de: "Häufig gestellte Fragen",
+    ar: "الأسئلة الشائعة",
+  },
   "faq.title": {
     en: "Common questions about using Prowem",
     de: "Häufige Fragen zur Nutzung von Prowem",
@@ -193,8 +319,10 @@ export const events: any = [
     title_en: "Winter Cup 2026",
     title_de: "Winter Cup 2026",
     title_ar: "كأس الشتاء 2026",
-    desc_en: "Indoor winter tournament for amateur clubs with live results and streaming.",
-    desc_de: "Hallen-Winterturnier für Amateurvereine mit Live-Ergebnissen und Streaming.",
+    desc_en:
+      "Indoor winter tournament for amateur clubs with live results and streaming.",
+    desc_de:
+      "Hallen-Winterturnier für Amateurvereine mit Live-Ergebnissen und Streaming.",
     desc_ar: "بطولة شتوية داخل الصالات لأندية الهواة مع نتائج وبث مباشر.",
   },
   {
@@ -208,7 +336,8 @@ export const events: any = [
     title_de: "Internationales U17-Event",
     title_ar: "الفعالية الدولية تحت 17 سنة",
     desc_en: "Youth teams from twelve countries compete over one week.",
-    desc_de: "Jugendteams aus zwölf Ländern treten eine Woche lang gegeneinander an.",
+    desc_de:
+      "Jugendteams aus zwölf Ländern treten eine Woche lang gegeneinander an.",
     desc_ar: "فرق شبابية من اثني عشر بلدًا تتنافس على مدار أسبوع.",
   },
   {
