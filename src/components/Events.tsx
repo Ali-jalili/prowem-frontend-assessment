@@ -2,6 +2,7 @@
 
 import EventCard from "./EventCard";
 import Skeleton from "@/components/Skeleton";
+import EventListNextBtn from "./EventListNextBtn";
 import { openDb } from "@/lib/db";
 import localFont from "next/font/local";
 import Image from "next/image";
@@ -266,7 +267,7 @@ export default async function Events({ locale, status }: EventsProps) {
             />
           </a>
         </div>
-        <div className="event-list" role="list">
+        <div className="event-list" role="list" id="event-list">
           {events.length == 0 && (
             <p className="events-empty">
               {txt["events.empty"] || "No events found."}
@@ -281,6 +282,7 @@ export default async function Events({ locale, status }: EventsProps) {
             />
           ))}
         </div>
+        {events.length > 0 && <EventListNextBtn />}
       </div>
     </section>
   );
