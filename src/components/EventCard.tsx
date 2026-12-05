@@ -1,6 +1,26 @@
 "use client";
 
+import Image from "next/image";
 import localFont from "next/font/local";
+import type { Locale } from "@/lib/api";
+
+type EventCardEvent = {
+  id?: number | string;
+  slug: string;
+  status: string;
+  image?: string | null;
+  teams: number;
+  location: string;
+  title: string;
+  description: string;
+  start_date: string;
+};
+
+type EventCardProps = {
+  event: EventCardEvent;
+  moreText: string;
+  locale: Locale;
+};
 
 const bebasNeue = localFont({
   src: "../app/fonts/BebasNeue-Regular.ttf",
@@ -11,12 +31,6 @@ const bebasNeue = localFont({
 const ubuntuLight = localFont({
   src: "../app/fonts/Ubuntu-Light.ttf",
   weight: "300",
-  style: "normal",
-});
-
-const ubuntuRegular = localFont({
-  src: "../app/fonts/Ubuntu-Light.ttf",
-  weight: "400",
   style: "normal",
 });
 
@@ -33,23 +47,71 @@ const eventImageBySlug: Record<string, string> = {
   "socca-finals": "/images/Events/socca-finals.png",
 };
 
-function formatDate(date: string) {
+const intlLocale: Record<Locale, string> = {
+  en: "en-GB",
+  de: "de-DE",
+  ar: "ar",
+};
+
+function formatDate(date: string, locale: Locale) {
   const value = new Date(date + "T12:00:00");
   if (Number.isNaN(value.getTime())) return date;
-  return value.toLocaleDateString("en-GB", {
+  return value.toLocaleDateString(intlLocale[locale], {
     day: "2-digit",
     month: "short",
     year: "numeric",
-  }).replace(/ /g, " ");
+  });
 }
 
-function formatTeams(teams: number) {
-  return `${teams} Teams`;
+function formatTeams(teams: number, locale: Locale) {
+  const formattedCount = new Intl.NumberFormat(intlLocale[locale]).format(teams);
+  const pluralCategory = new Intl.PluralRules(intlLocale[locale]).select(teams);
+  const label = {
+    en: pluralCategory === "one" ? "Team" : "Teams",
+    de: pluralCategory === "one" ? "Team" : "Teams",
+    ar:
+      pluralCategory === "zero"
+        ? "فرق"
+        : pluralCategory === "one"
+        ? "فريق"
+        : pluralCategory === "two"
+          ? "فريقان"
+          : pluralCategory === "few"
+            ? "فرق"
+            : pluralCategory === "many"
+              ? "فريقًا"
+              : "فريق",
+  }[locale];
+
+  return `${formattedCount} ${label}`;
 }
 
-export default function EventCard({ event, moreText, locale }: any) {
+const fallbackEventImage = "/images/Events/image%2046.svg";
+
+function getSafeImagePath(image: string | null | undefined) {
+  if (!image || !image.startsWith("/images/") || image.startsWith("//")) {
+    return fallbackEventImage;
+  }
+
+  try {
+    const parsedImage = new URL(image, "https://local.invalid");
+    if (
+      parsedImage.origin !== "https://local.invalid" ||
+      !parsedImage.pathname.startsWith("/images/") ||
+      parsedImage.pathname.split("/").some((segment) => segment === "." || segment === "..")
+    ) {
+      return fallbackEventImage;
+    }
+
+    return `${parsedImage.pathname}${parsedImage.search}${parsedImage.hash}`;
+  } catch {
+    return fallbackEventImage;
+  }
+}
+
+export default function EventCard({ event, moreText, locale }: EventCardProps) {
   const status = String(event.status || "upcoming").toLowerCase();
-  const image = eventImageBySlug[event.slug] || event.image;
+  const image = getSafeImagePath(eventImageBySlug[event.slug] || event.image);
   const statusLabel = {
     upcoming: locale === "de" ? "Demnächst" : locale === "ar" ? "قادمة" : "Upcoming",
     live: locale === "de" ? "Live" : locale === "ar" ? "مباشر" : "Live",
@@ -59,8 +121,14 @@ export default function EventCard({ event, moreText, locale }: any) {
   return (
     <article className="event-card" role="listitem">
       <div className="event-image-wrap">
-        <img src={image} className="event-img" alt="" />
-        <span className={`event-status event-status-${status} ${ubuntuRegular.className}`}>
+        <Image
+          src={image}
+          className="event-img"
+          alt=""
+          fill
+          sizes="(max-width: 700px) 316px, 33vw"
+        />
+        <span className={`event-status event-status-${status} ${ubuntuLight.className}`}>
           {statusLabel}
         </span>
       </div>
@@ -69,16 +137,16 @@ export default function EventCard({ event, moreText, locale }: any) {
         <p className={`event-desc ${ubuntuLight.className}`}>{event.description}</p>
         <div className="event-meta">
           <div className="event-meta-item">
-            <img src="/images/Events/club.svg" alt="" width="20" height="20" />
-            <span className={ubuntuLight.className}>{formatTeams(event.teams)}</span>
+            <Image src="/images/Events/club.svg" alt="" width={20} height={20} />
+            <span className={ubuntuLight.className}>{formatTeams(event.teams, locale)}</span>
           </div>
           <div className="event-meta-item">
-            <img src="/images/Events/Location.svg" alt="" width="20" height="20" />
+            <Image src="/images/Events/Location.svg" alt="" width={20} height={20} />
             <span className={ubuntuLight.className}>{event.location}</span>
           </div>
           <div className="event-meta-item">
-            <img src="/images/Events/Calendar 2.svg" alt="" width="20" height="20" />
-            <span className={ubuntuLight.className}>{formatDate(event.start_date)}</span>
+            <Image src="/images/Events/Calendar 2.svg" alt="" width={20} height={20} />
+            <span className={ubuntuLight.className}>{formatDate(event.start_date, locale)}</span>
           </div>
         </div>
         <div className="event-divider" />
@@ -88,7 +156,7 @@ export default function EventCard({ event, moreText, locale }: any) {
           onClick={() => alert("Coming soon")}
         >
           <span>{moreText}</span>
-          <img src="/images/arrow-right.svg" alt="" width="24" height="24" />
+          <Image src="/images/arrow-right.svg" alt="" width={24} height={24} />
         </button>
       </div>
     </article>
