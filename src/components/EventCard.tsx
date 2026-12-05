@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import localFont from "next/font/local";
 import type { Locale } from "@/lib/api";
@@ -19,6 +20,8 @@ type EventCardEvent = {
 type EventCardProps = {
   event: EventCardEvent;
   moreText: string;
+  detailsMessage: string;
+  dismissText: string;
   locale: Locale;
 };
 
@@ -109,7 +112,14 @@ function getSafeImagePath(image: string | null | undefined) {
   }
 }
 
-export default function EventCard({ event, moreText, locale }: EventCardProps) {
+export default function EventCard({
+  event,
+  moreText,
+  detailsMessage,
+  dismissText,
+  locale,
+}: EventCardProps) {
+  const [showDetailsNotice, setShowDetailsNotice] = useState(false);
   const status = String(event.status || "upcoming").toLowerCase();
   const image = getSafeImagePath(eventImageBySlug[event.slug] || event.image);
   const statusLabel = {
@@ -153,12 +163,29 @@ export default function EventCard({ event, moreText, locale }: EventCardProps) {
         <button
           type="button"
           className={`event-cta ${ubuntuBold.className}`}
-          onClick={() => alert("Coming soon")}
+          onClick={() => setShowDetailsNotice(true)}
         >
           <span>{moreText}</span>
           <Image src="/images/arrow-right.svg" alt="" width={24} height={24} />
         </button>
       </div>
+      {showDetailsNotice && (
+        <div
+          className="event-details-notice"
+          role="status"
+          aria-live="polite"
+        >
+          <p>{detailsMessage}</p>
+          <button
+            type="button"
+            className="event-details-notice-dismiss"
+            aria-label={dismissText}
+            onClick={() => setShowDetailsNotice(false)}
+          >
+            ×
+          </button>
+        </div>
+      )}
     </article>
   );
 }

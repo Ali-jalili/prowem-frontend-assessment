@@ -1,6 +1,7 @@
 /** @format */
 
 import type { ReactNode } from "react";
+import { headers } from "next/headers";
 import "animate.css";
 import "./globals.css";
 import ContentFailureToast from "@/components/ContentFailureToast";
@@ -17,9 +18,15 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const requestHeaders = await headers();
+  const requestLocale = requestHeaders.get("x-app-locale");
+  const locale =
+    requestLocale === "ar" || requestLocale === "de"
+      ? requestLocale
+      : "en";
   return (
-    <html lang="en">
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
       <body>
         {children}
         <ContentFailureToast />

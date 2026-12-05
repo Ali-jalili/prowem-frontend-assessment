@@ -2,6 +2,14 @@ import { texts, events, settings, extras } from "./seed-data";
 import { tag } from "./telemetry/tag";
 import type Database from "better-sqlite3";
 
+const eventInteractionTranslationKeys = [
+  "events.loading",
+  "events.error",
+  "events.retry",
+  "events.details_unavailable",
+  "events.dismiss",
+] as const;
+
 // creates the tables and fills them if they are empty
 export function seed(db: Database.Database) {
   db.exec(
@@ -41,6 +49,21 @@ export function seed(db: Database.Database) {
         "nav.organizers",
         locale,
       );
+    }
+
+    const insertEventInteractionTranslationIfMissing = db.prepare(
+      "INSERT INTO translations (key, locale, value) SELECT ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM translations WHERE key = ? AND locale = ?)",
+    );
+    for (const key of eventInteractionTranslationKeys) {
+      for (const locale of ["en", "de", "ar"] as const) {
+        insertEventInteractionTranslationIfMissing.run(
+          key,
+          locale,
+          texts[key][locale],
+          key,
+          locale,
+        );
+      }
     }
 
     const eventsCount = db

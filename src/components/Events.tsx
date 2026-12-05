@@ -1,12 +1,17 @@
 /** @format */
 
-import EventCard from "./EventCard";
 import Skeleton from "@/components/Skeleton";
-import EventListNextBtn from "./EventListNextBtn";
 import { openDb } from "@/lib/db";
 import localFont from "next/font/local";
 import Image from "next/image";
 import type { Locale } from "@/lib/api";
+import EventCard from "./EventCard";
+import EventListNextBtn from "./EventListNextBtn";
+import EventsInteractive, {
+  type EventItem,
+  type EventMessages,
+  type EventStatus,
+} from "./EventsInteractive";
 
 const bebasNeue = localFont({
   src: "../app/fonts/BebasNeue-Regular.ttf",
@@ -30,8 +35,6 @@ const API =
   process.env.NEXT_PUBLIC_API_URL ||
   "http://localhost:" + (process.env.PORT || 3000);
 
-type EventStatus = "all" | "live" | "upcoming" | "completed";
-
 type EventsProps = {
   locale: Locale;
   status?: EventStatus | undefined;
@@ -40,18 +43,6 @@ type EventsProps = {
 type TranslationRow = {
   key: string;
   value: string;
-};
-
-type EventItem = {
-  id: number;
-  slug: string;
-  status: string;
-  image: string;
-  teams: number;
-  location: string;
-  title: string;
-  description: string;
-  start_date: string;
 };
 
 export function EventsSkeleton() {
@@ -171,6 +162,7 @@ export default async function Events({ locale, status }: EventsProps) {
   const current = status || "all";
 
   let events: EventItem[] = [];
+  let initialError = false;
   try {
     const res = await fetch(
       API + "/api/events?locale=" + locale + "&status=" + current,
@@ -182,19 +174,87 @@ export default async function Events({ locale, status }: EventsProps) {
       const json = (await res.json()) as { success?: boolean; data?: unknown };
       if (json.success && Array.isArray(json.data)) {
         events = json.data as EventItem[];
+      } else {
+        initialError = true;
       }
+    } else {
+      initialError = true;
     }
   } catch {
-    // ignore and fall back to empty list
+    initialError = true;
   }
 
   const title1 = txt["events.title1"] || "Discover events";
   const title2 = txt["events.title2"] || "running on Prowem";
-  const eventFiltersLabel = {
-    en: "Event filters",
-    de: "Veranstaltungsfilter",
-    ar: "\u0645\u0631\u0634\u062d\u0627\u062a \u0627\u0644\u0641\u0639\u0627\u0644\u064a\u0627\u062a",
-  }[locale];
+  const fallbackMessages: Record<Locale, EventMessages> = {
+    en: {
+      filterAll: "All events",
+      filterLive: "Live",
+      filterUpcoming: "Upcoming",
+      filterCompleted: "Completed",
+      viewAll: "View All Events",
+      empty: "No events found.",
+      loading: "Loading events...",
+      error: "Events could not be loaded. Please try again.",
+      retry: "Retry",
+      more: "More detail",
+      detailsUnavailable:
+        "Full event details are not available yet. You can still review the event date, location, participating teams, and status here. Please check back soon for updates.",
+      dismiss: "Dismiss notification",
+    },
+    de: {
+      filterAll: "Alle Events",
+      filterLive: "Live",
+      filterUpcoming: "Demnächst",
+      filterCompleted: "Abgeschlossen",
+      viewAll: "Alle Events anzeigen",
+      empty: "Keine Events gefunden.",
+      loading: "Events werden geladen...",
+      error: "Events konnten nicht geladen werden. Bitte versuche es erneut.",
+      retry: "Erneut versuchen",
+      more: "Mehr Details",
+      detailsUnavailable:
+        "Vollständige Eventdetails sind noch nicht verfügbar. Du kannst hier weiterhin Datum, Ort, teilnehmende Teams und Status prüfen. Bitte schau bald wieder vorbei.",
+      dismiss: "Benachrichtigung schließen",
+    },
+    ar: {
+      filterAll: "كل الفعاليات",
+      filterLive: "مباشر",
+      filterUpcoming: "قادمة",
+      filterCompleted: "منتهية",
+      viewAll: "عرض كل الفعاليات",
+      empty: "لا توجد فعاليات.",
+      loading: "جارٍ تحميل الفعاليات...",
+      error: "تعذر تحميل الفعاليات. يرجى المحاولة مرة أخرى.",
+      retry: "إعادة المحاولة",
+      more: "تفاصيل أكثر",
+      detailsUnavailable:
+        "تفاصيل الفعالية الكاملة غير متاحة بعد. يمكنك هنا مراجعة تاريخ الفعالية وموقعها والفرق المشاركة وحالتها. يرجى العودة قريبًا للاطلاع على التحديثات.",
+      dismiss: "إغلاق الإشعار",
+    },
+  };
+  const fallback = fallbackMessages[locale];
+  const messages: EventMessages = {
+    filterAll: txt["events.filter.all"] || fallback.filterAll,
+    filterLive: txt["events.filter.live"] || fallback.filterLive,
+    filterUpcoming: txt["events.filter.upcoming"] || fallback.filterUpcoming,
+    filterCompleted: txt["events.filter.completed"] || fallback.filterCompleted,
+    viewAll: txt["events.view_all"] || fallback.viewAll,
+    empty: txt["events.empty"] || fallback.empty,
+    loading: txt["events.loading"] || fallback.loading,
+    error: txt["events.error"] || fallback.error,
+    retry: txt["events.retry"] || fallback.retry,
+    more: txt["events.more"] || fallback.more,
+    detailsUnavailable:
+      txt["events.details_unavailable"] || fallback.detailsUnavailable,
+    dismiss: txt["events.dismiss"] || fallback.dismiss,
+  };
+  const eventFiltersLabel =
+    locale === "de"
+      ? "Veranstaltungsfilter"
+      : locale === "ar"
+        ? "مرشحات الفعاليات"
+        : "Event filters";
 
   return (
     <section
@@ -207,46 +267,10 @@ export default async function Events({ locale, status }: EventsProps) {
           <span>{title1}</span>
           <span className="events-heading-accent">{title2}</span>
         </h2>
+        {false && (
+          <>
         <div className={`events-controls ${ubuntuLight.className}`}>
           <nav className="events-tabs" aria-label={eventFiltersLabel}>
-            <a
-              href="?status=all#events"
-              className={
-                current == "all" ? "events-tab events-tab-active" : "events-tab"
-              }
-            >
-              {txt["events.filter.all"] || "All Events"}
-            </a>
-            <a
-              href="?status=live#events"
-              className={
-                current == "live"
-                  ? "events-tab events-tab-active"
-                  : "events-tab"
-              }
-            >
-              {txt["events.filter.live"] || "Live"}
-            </a>
-            <a
-              href="?status=upcoming#events"
-              className={
-                current == "upcoming"
-                  ? "events-tab events-tab-active"
-                  : "events-tab"
-              }
-            >
-              {txt["events.filter.upcoming"] || "Upcoming"}
-            </a>
-            <a
-              href="?status=completed#events"
-              className={
-                current == "completed"
-                  ? "events-tab events-tab-active"
-                  : "events-tab"
-              }
-            >
-              {txt["events.filter.completed"] || "Completed"}
-            </a>
           </nav>
           <a
             href="?status=all#events"
@@ -283,7 +307,17 @@ export default async function Events({ locale, status }: EventsProps) {
             />
           ))}
         </div>
-        {events.length > 0 && <EventListNextBtn />}
+        {events.length > 0 && <EventListNextBtn locale={locale} />}
+          </>
+        )}
+        <EventsInteractive
+          locale={locale}
+          initialStatus={current}
+          initialEvents={events}
+          initialError={initialError}
+          messages={messages}
+          eventFiltersLabel={eventFiltersLabel}
+        />
       </div>
     </section>
   );

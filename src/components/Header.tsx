@@ -50,7 +50,7 @@ export default async function Header({ locale }: HeaderProps) {
               </a>
             ))}
             <div className="header-actions">
-              <div className="langs" aria-label="Language selector">
+              <div className="langs" aria-label="Language selector" dir="ltr">
                 <Link
                   scroll={false}
                   href="/en"

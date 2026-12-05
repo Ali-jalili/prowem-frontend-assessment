@@ -54,7 +54,7 @@ p {
 #header {
   position: fixed;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
   width: 100%;
   height: 60px;
   background: #000;
@@ -79,7 +79,7 @@ p {
 .logo {
   display: flex;
   align-items: center;
-  margin-right: 60px;
+  margin-inline-end: 60px;
   flex: 0 0 auto;
 }
 
@@ -131,7 +131,7 @@ p {
   display: flex;
   align-items: center;
   gap: 22px;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .langs {
@@ -391,7 +391,7 @@ p {
 }
 
 .link-white {
-  margin-left: 30px;
+  margin-inline-start: 30px;
   font-size: 11px;
   text-decoration: underline;
 }
@@ -432,7 +432,7 @@ p {
   display: inline-block;
   width: 12px;
   height: 7px;
-  margin-left: 8px;
+  margin-inline-start: 8px;
   border-radius: 4px;
   background: rgba(9, 16, 23, 0.2);
   vertical-align: middle;
@@ -540,7 +540,7 @@ p {
   justify-content: center;
   box-sizing: border-box;
   width: 100%;
-  margin-left: 0;
+  margin-inline-start: 0;
   min-height: 300px;
   padding: 28px 24px;
   overflow: hidden;
@@ -975,7 +975,7 @@ p {
   position: absolute;
   z-index: 1;
   top: 16px;
-  left: 16px;
+  inset-inline-start: 16px;
   display: flex;
   box-sizing: border-box;
   align-items: center;
@@ -1156,6 +1156,14 @@ p {
   white-space: nowrap;
 }
 
+.events-tab,
+.events-view-all {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
 .events-tab-active {
   background: #e16449;
   color: #fff;
@@ -1189,6 +1197,36 @@ p {
   margin-top: 48px;
 }
 
+.events-feedback {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #e4e4e4;
+  text-align: center;
+}
+
+.events-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.events-error p {
+  margin: 0;
+}
+
+.events-error button {
+  min-height: 36px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 98, 73, 0.6);
+  border-radius: 50px;
+  background: rgba(255, 98, 73, 0.15);
+  color: #ff6249;
+  font: inherit;
+  cursor: pointer;
+}
+
 .events-empty {
   grid-column: 1 / -1;
   margin: 0;
@@ -1197,6 +1235,7 @@ p {
 }
 
 .event-card {
+  position: relative;
   min-width: 0;
   height: 536px;
   box-sizing: border-box;
@@ -1224,7 +1263,7 @@ p {
 .event-status {
   position: absolute;
   top: 12px;
-  left: 12px;
+  inset-inline-start: 12px;
   display: flex;
   height: 24px;
   box-sizing: border-box;
@@ -1349,6 +1388,45 @@ p {
   width: 24px;
   height: 24px;
   filter: brightness(0) saturate(100%) invert(5%) sepia(12%) saturate(1777%) hue-rotate(168deg) brightness(94%) contrast(95%);
+}
+
+.event-details-notice {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 98, 73, 0.65);
+  border-radius: 10px;
+  background: rgba(9, 16, 23, 0.96);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  color: #e4e4e4;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.event-details-notice p {
+  flex: 1 1 auto;
+  margin: 0;
+}
+
+.event-details-notice-dismiss {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  place-items: center;
+  margin: -4px -6px 0 0;
+  border: 0;
+  background: transparent;
+  color: #ff6249;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
 }
 
 /* events skeleton */
@@ -1584,7 +1662,7 @@ p {
     background: rgba(255, 255, 255, 0.05);
     backdrop-filter: blur(150px);
     -webkit-backdrop-filter: blur(150px);
-    text-align: left;
+    text-align: start;
   }
 
   .organized-card-icon {
@@ -1598,7 +1676,7 @@ p {
   .organized-card-icon img {
     position: absolute;
     top: -22px;
-    left: -30px;
+    inset-inline-start: -30px;
     display: block;
     width: 148px;
     height: 148px;
@@ -1782,7 +1860,7 @@ p {
 .stat-ring {
   position: absolute;
   top: -8cqi;
-  left: -2cqi;
+  inset-inline-start: -2cqi;
   width: 98cqi;
   aspect-ratio: 1;
   border: 1px dashed rgba(255, 255, 255, 0.1);
@@ -1805,7 +1883,7 @@ p {
 
 .stat-ellipse-1 {
   top: 11.83cqi;
-  left: 10.14cqi;
+  inset-inline-start: 10.14cqi;
   width: 52.6cqi;
   height: 27.4cqi;
   opacity: 0.6;
@@ -1813,7 +1891,7 @@ p {
 
 .stat-ellipse-2 {
   top: 78.36cqi;
-  left: 12.88cqi;
+  inset-inline-start: 12.88cqi;
   width: 52.6cqi;
   height: 21.1cqi;
   opacity: 0.6;
@@ -1821,7 +1899,7 @@ p {
 
 .stat-ellipse-3 {
   top: 33.7cqi;
-  left: 76.16cqi;
+  inset-inline-start: 76.16cqi;
   width: 35.89cqi;
   height: 23.29cqi;
   opacity: 0.56;
@@ -1829,7 +1907,7 @@ p {
 
 .stat-ellipse-4 {
   top: 78.68cqi;
-  left: 89.04cqi;
+  inset-inline-start: 89.04cqi;
   width: 14.79cqi;
   height: 19.18cqi;
   opacity: 0.56;
@@ -1838,7 +1916,7 @@ p {
 .stat-dot {
   position: absolute;
   top: 82.74cqi;
-  left: 78.9cqi;
+  inset-inline-start: 78.9cqi;
   width: 4.93cqi;
   aspect-ratio: 1;
   border-radius: 50%;
@@ -1849,7 +1927,7 @@ p {
   position: absolute;
   z-index: 2;
   top: 13.15cqi;
-  left: 13.15cqi;
+  inset-inline-start: 13.15cqi;
   display: flex;
   width: 74.52cqi;
   height: 65.48cqi;
@@ -1865,7 +1943,7 @@ p {
   font-weight: 400;
   line-height: 39.45cqi;
   letter-spacing: -0.01em;
-  text-align: left;
+  text-align: start;
 }
 
 .stat-label {
@@ -1877,7 +1955,7 @@ p {
   font-weight: 400;
   line-height: 12.88cqi;
   letter-spacing: 0.03em;
-  text-align: left;
+  text-align: start;
   white-space: pre-line;
 }
 
@@ -2144,7 +2222,7 @@ p {
   position: absolute;
   z-index: -1;
   top: 14.015625px;
-  left: -19.5px;
+  inset-inline-start: -19.5px;
   width: 576px;
   height: 160px;
   border-radius: 50%;
@@ -2164,7 +2242,7 @@ p {
   font-size: 16px;
   font-weight: 400;
   line-height: 28px;
-  text-align: left;
+  text-align: start;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -2181,7 +2259,7 @@ p {
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: 0;
-  text-align: left;
+  text-align: start;
   text-transform: uppercase;
 }
 
@@ -2267,7 +2345,7 @@ p {
   width: 26px;
   flex: 0 0 26px;
   color: #ff6249;
-  text-align: left;
+  text-align: start;
 }
 
 .faq-question {
@@ -2283,7 +2361,7 @@ p {
   width: 24px;
   height: 24px;
   flex: 0 0 24px;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .faq-arrow::before {
@@ -2892,8 +2970,8 @@ p {
   }
 
   .logo {
-    margin-left: 10px;
-    margin-right: auto;
+    margin-inline-start: 10px;
+    margin-inline-end: auto;
   }
 
   .logo img {
@@ -2903,7 +2981,8 @@ p {
   .burger {
     display: block;
     flex: 0 0 auto;
-    margin: 0 10px 0 0;
+    margin-block: 0;
+    margin-inline-end: 10px;
     padding: 8px;
     border: 0;
     background: transparent;
@@ -2927,7 +3006,7 @@ p {
     display: block;
     position: absolute;
     top: 60px;
-    left: 0;
+    inset-inline-start: 0;
     background: #000;
     width: 100%;
     max-height: calc(100dvh - 60px);
@@ -3087,7 +3166,7 @@ p {
   .services-heading {
     min-height: 0;
     width: auto;
-    margin-left: 0;
+    margin-inline-start: 0;
     padding: 50px 0 20px;
     overflow: visible;
   }
@@ -3140,7 +3219,7 @@ p {
 
   .paperwork-label {
     top: 8px;
-    left: 8px;
+    inset-inline-start: 8px;
     max-width: calc(100% - 16px);
   }
 
@@ -3305,7 +3384,7 @@ p {
     border: 1px solid #ff6249;
     border-radius: 20px;
     background: rgba(255, 255, 255, 0.05);
-    text-align: left;
+    text-align: start;
   }
 
   .organized-card-icon {
@@ -3319,7 +3398,7 @@ p {
   .organized-card-icon img {
     position: absolute;
     top: -24px;
-    left: -24px;
+    inset-inline-start: -24px;
     display: block;
     width: 120px;
     height: 120px;
@@ -3492,7 +3571,7 @@ p {
     position: static;
     z-index: auto;
     top: auto;
-    left: auto;
+    inset-inline-start: auto;
     height: auto;
     transform: none;
     font-size: 16px;
@@ -3593,6 +3672,17 @@ p {
     flex: 0 0 auto;
     width: 100%;
     padding: 0 16px;
+  }
+
+  .events-feedback {
+    flex: 0 0 100%;
+    width: 100%;
+    padding: 0 16px;
+  }
+
+  .events-error {
+    flex-direction: column;
+    gap: 12px;
   }
 
   .events-next-btn {
@@ -3770,7 +3860,7 @@ p {
     border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: 12px;
     background: rgba(0, 0, 0, 0.05);
-    text-align: left;
+    text-align: start;
   }
 
   .organized-card-icon {
@@ -3804,7 +3894,7 @@ p {
     position: absolute;
     z-index: 0;
     top: 53px;
-    left: 13px;
+    inset-inline-start: 13px;
     width: 39px;
     height: 16px;
     border-radius: 50%;
@@ -3933,5 +4023,309 @@ p {
 
   #wrapper > .events + .organized .organized-heading {
     transform: translateY(-28px);
+  }
+}
+/* ---------- Arabic homepage RTL refinements ---------- */
+html[lang="ar"] .hero-title {
+  line-height: 1.16;
+}
+
+html[lang="ar"] .hero-sub,
+html[lang="ar"] .event-desc,
+html[lang="ar"] .organized-subtitle,
+html[lang="ar"] .organized-card-description,
+html[lang="ar"] .stat-label,
+html[lang="ar"] .cta-text,
+html[lang="ar"] .faq-description,
+html[lang="ar"] .faq-a {
+  letter-spacing: normal;
+}
+
+html[lang="ar"] .hero-sub {
+  line-height: 1.7;
+}
+
+html[lang="ar"] .hero .btn-orange,
+html[lang="ar"] .organized-cta,
+html[lang="ar"] .cta-button {
+  letter-spacing: normal;
+}
+
+html[lang="ar"] .services-heading .services-heading-title {
+  width: min(100%, 1000px);
+  font-size: clamp(42px, 6.6vw, 80px);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+html[lang="ar"] .services-heading .services-heading-description {
+  line-height: 1.65;
+}
+
+html[lang="ar"] .events-heading {
+  height: auto;
+  min-height: 144px;
+  padding-block: 16px;
+  font-size: clamp(40px, 6vw, 80px);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+html[lang="ar"] .event-title {
+  height: auto;
+  min-height: 38px;
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+html[lang="ar"] .event-desc {
+  height: auto;
+  min-height: 48px;
+  line-height: 1.5;
+}
+
+html[lang="ar"] .event-card {
+  height: auto;
+  min-height: 536px;
+}
+
+html[lang="ar"] .event-body {
+  height: auto;
+  min-height: 271px;
+}
+
+html[lang="ar"] .organized-heading {
+  height: auto;
+  min-height: 262px;
+}
+
+html[lang="ar"] .organized-title-primary,
+html[lang="ar"] .organized-title-secondary {
+  font-size: clamp(44px, 7vw, 80px);
+  line-height: 1.16;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+html[lang="ar"] .organized-title-secondary {
+  flex-wrap: wrap;
+}
+
+html[lang="ar"] .organized-card-title {
+  line-height: 1.2;
+}
+
+html[lang="ar"] .organized-cta {
+  width: auto;
+  min-width: 216px;
+  max-width: 100%;
+  height: auto;
+  min-height: 48px;
+  white-space: normal;
+}
+
+html[lang="ar"] .stat-value,
+html[lang="ar"] .stat-label {
+  text-align: start;
+}
+
+html[lang="ar"] .cta .cta-title {
+  height: auto;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+html[lang="ar"] .cta-text {
+  height: auto;
+  line-height: 1.65;
+}
+
+html[lang="ar"] .faq-heading-block {
+  width: min(430px, 100%);
+  height: auto;
+}
+
+html[lang="ar"] .faq-eyebrow {
+  width: auto;
+  height: auto;
+  flex-basis: auto;
+  line-height: 1.5;
+  white-space: normal;
+}
+
+html[lang="ar"] .faq .faq-title {
+  width: 100%;
+  height: auto;
+  flex: 0 1 auto;
+  line-height: 1.2;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+html[lang="ar"] .faq-item {
+  height: auto;
+  min-height: 80px;
+  flex-basis: auto;
+}
+
+html[lang="ar"] .faq-q {
+  height: auto;
+  min-height: 24px;
+  flex-basis: auto;
+  line-height: 1.4;
+}
+
+html[lang="ar"] .faq-question-group {
+  width: auto;
+  min-width: 0;
+  flex: 1 1 0;
+}
+
+html[lang="ar"] .faq-question {
+  width: auto;
+  min-width: 0;
+  flex: 1 1 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+html[lang="ar"] .events-view-all img,
+html[lang="ar"] .event-cta img,
+html[lang="ar"] .organized-cta img,
+html[lang="ar"] .services .service-card-arrow svg,
+html[lang="ar"] .hero .btn-orange .cta-arrow,
+html[lang="ar"] .events-next-btn span {
+  transform: scaleX(-1);
+}
+
+html[lang="ar"] .hero .btn-orange .cta-arrow,
+html[lang="ar"] .events-next-btn span {
+  display: inline-block;
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  html[lang="ar"] .faq-eyebrow,
+  html[lang="ar"] .faq .faq-title {
+    text-align: center;
+  }
+}
+
+@media (max-width: 767px) {
+  html[lang="ar"] .hero-left[dir="rtl"] {
+    transform: none;
+  }
+
+  html[lang="ar"] .hero-title {
+    font-size: clamp(2.5rem, 10vw, 3.75rem);
+  }
+
+  html[lang="ar"] .hero-sub {
+    line-height: 1.7;
+  }
+
+  html[lang="ar"] .services-heading .services-heading-title {
+    font-size: clamp(34px, 10vw, 48px);
+  }
+
+  html[lang="ar"] .events-heading {
+    min-height: 0;
+    font-size: clamp(30px, 10vw, 42px);
+  }
+
+  html[lang="ar"] .organized {
+    height: auto;
+    min-height: 717px;
+  }
+
+  html[lang="ar"] .organized::before {
+    height: 100%;
+    min-height: 711px;
+  }
+
+  html[lang="ar"] .organized-heading {
+    height: auto;
+    flex-basis: auto;
+  }
+
+  html[lang="ar"] .organized-title {
+    height: auto;
+    flex-basis: auto;
+  }
+
+  html[lang="ar"] .organized-title-mobile {
+    height: auto;
+    min-height: 0;
+    flex-basis: auto;
+    font-size: clamp(30px, 10vw, 42px);
+    line-height: 1.2;
+  }
+
+  html[lang="ar"] .organized-title-mobile > span {
+    white-space: normal;
+  }
+
+  html[lang="ar"] .organized-subtitle {
+    height: auto;
+    min-height: 0;
+    flex-basis: auto;
+    line-height: 1.65;
+  }
+
+  html[lang="ar"] .organized-card-description {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  html[lang="ar"] .organized-cta {
+    width: calc(100% - 32px);
+    min-width: 0;
+    max-width: 320px;
+  }
+
+  html[lang="ar"] .cta-content {
+    width: min(340px, 100%);
+    min-height: 0;
+    padding-block: 40px;
+  }
+
+  html[lang="ar"] .cta .cta-title {
+    flex: 0 1 auto;
+    margin: 0;
+    font-size: clamp(32px, 10vw, 48px);
+  }
+
+  html[lang="ar"] .cta-text {
+    flex: 0 1 auto;
+  }
+
+  html[lang="ar"] .faq {
+    min-height: 0;
+  }
+
+  html[lang="ar"] .faq-layout {
+    height: auto;
+    min-height: 0;
+  }
+
+  html[lang="ar"] .faq-heading-block {
+    height: auto;
+    flex-basis: auto;
+  }
+
+  html[lang="ar"] .faq .faq-title {
+    flex: 0 1 auto;
+    text-align: center;
+  }
+
+  html[lang="ar"] .faq-description {
+    height: auto;
+    flex-basis: auto;
+    line-height: 1.65;
+  }
+
+  html[lang="ar"] .faq-item {
+    min-height: 58px;
+    flex-basis: auto;
   }
 }

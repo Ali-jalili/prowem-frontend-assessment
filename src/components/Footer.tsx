@@ -42,7 +42,7 @@ export default function Footer({ locale }: FooterProps) {
             <h2 className="footer-column-title" id="footer-contact-title">
               Contact us
             </h2>
-            <address className="footer-contact">
+            <address className="footer-contact" dir="ltr">
               <a href="tel:+19809712419">+1 980 971-24-19</a>
               <a href="mailto:hello@logoipsum.com">hello@logoipsum.com</a>
             </address>
@@ -52,7 +52,7 @@ export default function Footer({ locale }: FooterProps) {
             <h2 className="footer-column-title" id="footer-location-title">
               Find us
             </h2>
-            <address className="footer-location">
+            <address className="footer-location" dir="ltr">
               <p>1901 Thornridge Cir. Shiloh, Hawaii 81063</p>
               <p className="footer-hours">Everyday from 10 am to 8 pm</p>
             </address>

@@ -202,6 +202,32 @@ export const texts = {
     ar: "لا توجد فعاليات.",
   },
 
+  "events.loading": {
+    en: "Loading events...",
+    de: "Events werden geladen...",
+    ar: "\u062c\u0627\u0631\u064d \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0641\u0639\u0627\u0644\u064a\u0627\u062a...",
+  },
+  "events.error": {
+    en: "Events could not be loaded. Please try again.",
+    de: "Events konnten nicht geladen werden. Bitte versuche es erneut.",
+    ar: "\u062a\u0639\u0630\u0631 \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0641\u0639\u0627\u0644\u064a\u0627\u062a. \u064a\u0631\u062c\u0649 \u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649.",
+  },
+  "events.retry": {
+    en: "Retry",
+    de: "Erneut versuchen",
+    ar: "\u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629",
+  },
+  "events.details_unavailable": {
+    en: "Full event details are not available yet. You can still review the event date, location, participating teams, and status here. Please check back soon for updates.",
+    de: "Vollständige Eventdetails sind noch nicht verfügbar. Du kannst hier weiterhin Datum, Ort, teilnehmende Teams und Status prüfen. Bitte schau bald wieder vorbei.",
+    ar: "\u062a\u0641\u0627\u0635\u064a\u0644 \u0627\u0644\u0641\u0639\u0627\u0644\u064a\u0629 \u0627\u0644\u0643\u0627\u0645\u0644\u0629 \u063a\u064a\u0631 \u0645\u062a\u0627\u062d\u0629 \u0628\u0639\u062f. \u064a\u0645\u0643\u0646\u0643 \u0647\u0646\u0627 \u0645\u0631\u0627\u062c\u0639\u0629 \u062a\u0627\u0631\u064a\u062e \u0627\u0644\u0641\u0639\u0627\u0644\u064a\u0629 \u0648\u0645\u0648\u0642\u0639\u0647\u0627 \u0648\u0627\u0644\u0641\u0631\u0642 \u0627\u0644\u0645\u0634\u0627\u0631\u0643\u0629 \u0648\u062d\u0627\u0644\u062a\u0647\u0627. \u064a\u0631\u062c\u0649 \u0627\u0644\u0639\u0648\u062f\u0629 \u0642\u0631\u064a\u0628\u064b\u0627 \u0644\u0645\u0639\u0631\u0641\u0629 \u0627\u0644\u062a\u062d\u062f\u064a\u062b\u0627\u062a.",
+  },
+  "events.dismiss": {
+    en: "Dismiss notification",
+    de: "Benachrichtigung schließen",
+    ar: "\u0625\u063a\u0644\u0627\u0642 \u0627\u0644\u0625\u0634\u0639\u0627\u0631",
+  },
+
   "organized.title1": {
     en: "Your event, fully organized",
     de: "Dein Event, komplett organisiert",
