@@ -97,7 +97,11 @@ export default function Hero({ locale }: HeroProps) {
 
     const handleScroll = () => {
       const y = window.scrollY;
-      hero.style.backgroundPosition = `center ${y * 0.4}px`;
+      if (!isMobile) {
+        hero.style.backgroundPosition = `center ${y * 0.4}px`;
+      } else {
+        hero.style.removeProperty("background-position");
+      }
       header.style.boxShadow =
         y > 50 ? "0 2px 10px rgba(255,102,0,0.5)" : "none";
     };
@@ -106,23 +110,35 @@ export default function Hero({ locale }: HeroProps) {
     window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [isMobile]);
 
   return (
     <div className="hero">
       <div className="hero-top container">
-        <div className="hero-left" aria-busy={contentState.status === "loading"}>
+        <div
+          className="hero-left"
+          dir={locale === "ar" ? "rtl" : "ltr"}
+          aria-busy={contentState.status === "loading"}
+        >
           {content ? (
             <>
-              <h1 className={`hero-title ${bebasNeue.className}`} id="title">
+              <h1
+                className={`hero-title ${locale === "ar" ? heebo.className : bebasNeue.className}`}
+                id="title"
+              >
                 {renderHeroTitle(t(content, "hero.title", locale))}
               </h1>
-              <p className={`hero-sub ${turretRoad.className}`}>
+              <p
+                className={`hero-sub ${locale === "ar" ? heebo.className : turretRoad.className}`}
+              >
                 {isMobile
                   ? t(content, "hero.tagline", locale)
                   : t(content, "hero.subtitle", locale)}
               </p>
-              <div className="hero-features" dir="ltr">
+              <div
+                className="hero-features"
+                dir={locale === "ar" ? "rtl" : "ltr"}
+              >
                 {[1, 2, 3, 4].map((i) => (
                   <div key={i}>
                     <div className={`hero-feature ${heebo.className}`}>
@@ -132,10 +148,7 @@ export default function Hero({ locale }: HeroProps) {
                         alt=""
                       />
                       <span className="hero-feature-text">
-                        {t(content, "hero.feature." + i, locale).replace(
-                          / /g,
-                          "\n",
-                        )}
+                        {t(content, "hero.feature." + i, locale)}
                       </span>
                     </div>
                     {i < 4 && <div className="hero-feature-divider" />}
@@ -143,13 +156,16 @@ export default function Hero({ locale }: HeroProps) {
                 ))}
               </div>
               <div className="hero-buttons">
-                <a href="#events" className={`btn-orange ${ubuntu.className}`}>
+                <a
+                  href="#events"
+                  className={`btn-orange ${locale === "ar" ? heebo.className : ubuntu.className}`}
+                >
                   <span>{t(content, "hero.cta_primary", locale)}</span>
                   <span className="cta-arrow">→</span>
                 </a>
                 <a
                   href="mailto:hello@logoipsum.com"
-                  className={`link-white ${plusJakartaSans.className}`}
+                  className={`link-white ${locale === "ar" ? heebo.className : plusJakartaSans.className}`}
                 >
                   {t(content, "hero.cta_secondary", locale)}
                 </a>
