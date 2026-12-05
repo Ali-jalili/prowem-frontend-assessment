@@ -46,12 +46,16 @@ type PartnersProps = {
 export default function Partners({ locale }: PartnersProps) {
   const contentState = useContent(locale);
 
-  if (contentState.status === "loading") {
+  if (contentState.status !== "success") {
     return (
       <section
         className="partners partners-loading container"
-        aria-label={getContentStatusMessage(locale, "loading")}
-        aria-busy="true"
+        aria-label={
+          contentState.status === "loading"
+            ? getContentStatusMessage(locale, "loading")
+            : undefined
+        }
+        aria-busy={contentState.status === "loading"}
       >
         <h2 className={`partners-title ${bebasNeue.className}`}>
           <Skeleton className="partners-title-placeholder" />
@@ -74,14 +78,6 @@ export default function Partners({ locale }: PartnersProps) {
           })}
         </ul>
       </section>
-    );
-  }
-
-  if (contentState.status === "error") {
-    return (
-      <div className="loading content-error container" role="alert">
-        {getContentStatusMessage(locale, "error")}
-      </div>
     );
   }
 

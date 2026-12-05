@@ -4,7 +4,6 @@ import Image from "next/image";
 import localFont from "next/font/local";
 import Skeleton from "@/components/Skeleton";
 import {
-  getContentStatusMessage,
   t,
   useContent,
   type Locale,
@@ -35,12 +34,12 @@ type PaperworkProps = {
 export default function Paperwork({ locale }: PaperworkProps) {
   const contentState = useContent(locale);
 
-  if (contentState.status === "loading") {
+  if (contentState.status !== "success") {
     return (
       <section
         className="paperwork paperwork-skeleton"
         id="lifecycle"
-        aria-busy="true"
+        aria-busy={contentState.status === "loading"}
       >
         <div className="paperwork-inner container">
           <header className="paperwork-heading">
@@ -123,26 +122,6 @@ export default function Paperwork({ locale }: PaperworkProps) {
             </figure>
           </div>
         </div>
-      </section>
-    );
-  }
-
-  if (contentState.status !== "success") {
-    const isError = contentState.status === "error";
-
-    return (
-      <section
-        className="paperwork paperwork--status"
-        id="lifecycle"
-        aria-busy={!isError}
-      >
-        <p
-          className={`paperwork-status${isError ? " content-error" : ""}`}
-          role={isError ? "alert" : undefined}
-          aria-live={isError ? undefined : "polite"}
-        >
-          {getContentStatusMessage(locale, isError ? "error" : "loading")}
-        </p>
       </section>
     );
   }

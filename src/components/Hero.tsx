@@ -3,7 +3,7 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
-import { getContentStatusMessage, useContent, t } from "@/lib/api";
+import { useContent, t } from "@/lib/api";
 import type { Locale } from "@/lib/api";
 import { useIsMobile } from "@/lib/useIsMobile";
 import localFont from "next/font/local";
@@ -111,7 +111,7 @@ export default function Hero({ locale }: HeroProps) {
   return (
     <div className="hero">
       <div className="hero-top container">
-        <div className="hero-left">
+        <div className="hero-left" aria-busy={contentState.status === "loading"}>
           {content ? (
             <>
               <h1 className={`hero-title ${bebasNeue.className}`} id="title">
@@ -155,7 +155,7 @@ export default function Hero({ locale }: HeroProps) {
                 </a>
               </div>
             </>
-          ) : contentState.status === "loading" ? (
+          ) : (
             <>
               <div
                 className={`hero-title hero-title-skeleton ${bebasNeue.className}`}
@@ -200,10 +200,6 @@ export default function Hero({ locale }: HeroProps) {
                 <Skeleton className="link-white hero-secondary-skeleton" />
               </div>
             </>
-          ) : (
-            <div className="hero-content-error content-error" role="alert">
-              {getContentStatusMessage(locale, "error")}
-            </div>
           )}
         </div>
       </div>

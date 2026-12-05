@@ -3,7 +3,7 @@
 "use client";
 
 import { useState } from "react";
-import { getContentStatusMessage, useContent, t } from "@/lib/api";
+import { useContent, t } from "@/lib/api";
 import type { Locale } from "@/lib/api";
 import Skeleton from "@/components/Skeleton";
 import Image from "next/image";
@@ -53,12 +53,12 @@ export default function Services({ locale }: ServicesProps) {
   const [activeServiceId, setActiveServiceId] = useState<ServiceId>(2);
   const contentState = useContent(locale);
 
-  if (contentState.status === "loading") {
+  if (contentState.status !== "success") {
     return (
       <section
         className="services container services-skeleton"
         id="services"
-        aria-busy="true"
+        aria-busy={contentState.status === "loading"}
       >
         <div className="services-heading">
           <div className="services-heading-art" aria-hidden="true">
@@ -174,14 +174,6 @@ export default function Services({ locale }: ServicesProps) {
           })}
         </div>
       </section>
-    );
-  }
-
-  if (contentState.status === "error") {
-    return (
-      <div className="loading content-error container" role="alert">
-        {getContentStatusMessage(locale, "error")}
-      </div>
     );
   }
 

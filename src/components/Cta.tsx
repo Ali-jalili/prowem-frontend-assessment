@@ -35,12 +35,16 @@ const ubuntuBold = localFont({
 export default function Cta({ locale }: { locale: Locale }) {
   const contentState = useContent(locale);
 
-  if (contentState.status === "loading") {
+  if (contentState.status !== "success") {
     return (
       <section
         className="cta cta-skeleton"
-        aria-busy="true"
-        aria-label={getContentStatusMessage(locale, "loading")}
+        aria-busy={contentState.status === "loading"}
+        aria-label={
+          contentState.status === "loading"
+            ? getContentStatusMessage(locale, "loading")
+            : undefined
+        }
       >
         <div className="cta-content" aria-hidden="true">
           <div className="cta-skeleton-eyebrow">
@@ -73,14 +77,6 @@ export default function Cta({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
-    );
-  }
-
-  if (contentState.status === "error") {
-    return (
-      <div className="loading content-error container" role="alert">
-        {getContentStatusMessage(locale, "error")}
-      </div>
     );
   }
 

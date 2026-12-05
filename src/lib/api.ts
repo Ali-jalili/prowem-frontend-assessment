@@ -23,6 +23,29 @@ export type ContentState =
     }
   | { status: "error"; locale: Locale; error: Error };
 
+export type ContentLoadFailure = { locale: Locale };
+
+let contentLoadFailure: ContentLoadFailure | null = null;
+const contentLoadFailureSubscribers = new Set<() => void>();
+
+export function getContentLoadFailure() {
+  return contentLoadFailure;
+}
+
+export function subscribeToContentLoadFailure(subscriber: () => void) {
+  contentLoadFailureSubscribers.add(subscriber);
+  return () => contentLoadFailureSubscribers.delete(subscriber);
+}
+
+function reportContentLoadFailure(locale: Locale) {
+  if (contentLoadFailure?.locale === locale) {
+    return;
+  }
+
+  contentLoadFailure = { locale };
+  contentLoadFailureSubscribers.forEach((subscriber) => subscriber());
+}
+
 type ContentMessageType = "loading" | "error" | "missing";
 
 const contentMessages: Record<Locale, Record<ContentMessageType, string>> = {
@@ -43,13 +66,21 @@ const contentMessages: Record<Locale, Record<ContentMessageType, string>> = {
   },
 };
 
+const contentErrorMessages: Record<Locale, string> = {
+  en: "Content could not be loaded. Refresh the page to try again.",
+  de: "Inhalte konnten nicht geladen werden. Aktualisiere die Seite, um es erneut zu versuchen.",
+  ar: "\u062a\u0639\u0630\u0631 \u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0645\u062d\u062a\u0648\u0649. \u062d\u062f\u0651\u062b \u0627\u0644\u0635\u0641\u062d\u0629 \u0644\u0644\u0645\u062d\u0627\u0648\u0644\u0629 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649.",
+};
+
 const reportedMissingTranslations = new Set<string>();
 
 export function getContentStatusMessage(
   locale: Locale,
   type: ContentMessageType,
 ) {
-  return contentMessages[locale][type];
+  return type === "error"
+    ? contentErrorMessages[locale]
+    : contentMessages[locale][type];
 }
 
 function isTranslationContent(value: unknown): value is TranslationContent {
@@ -159,6 +190,7 @@ export function useContent(locale: Locale): ContentState {
       }
 
       console.error(`Failed to load content for locale "${locale}".`, lastError);
+      reportContentLoadFailure(locale);
       setState({ status: "error", locale, error: lastError });
     };
 

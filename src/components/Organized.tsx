@@ -50,12 +50,16 @@ function UnionGroup({ side }: { side: "left" | "right" }) {
 export default function Organized({ locale }: { locale: Locale }) {
   const contentState = useContent(locale);
 
-  if (contentState.status === "loading") {
+  if (contentState.status !== "success") {
     return (
       <section
         className="organized organized-skeleton"
-        aria-busy="true"
-        aria-label={getContentStatusMessage(locale, "loading")}
+        aria-busy={contentState.status === "loading"}
+        aria-label={
+          contentState.status === "loading"
+            ? getContentStatusMessage(locale, "loading")
+            : undefined
+        }
       >
         <div className="organized-inner container">
           <div className="organized-heading">
@@ -107,14 +111,6 @@ export default function Organized({ locale }: { locale: Locale }) {
           <Skeleton />
         </div>
       </section>
-    );
-  }
-
-  if (contentState.status === "error") {
-    return (
-      <div className="loading content-error container" role="alert">
-        {getContentStatusMessage(locale, "error")}
-      </div>
     );
   }
 
