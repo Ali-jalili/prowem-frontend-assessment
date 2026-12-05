@@ -185,7 +185,11 @@ export const texts = {
     de: "Abgeschlossen",
     ar: "منتهية",
   },
-  "events.view_all": { en: "View All Events", ar: "عرض كل الفعاليات" },
+  "events.view_all": {
+    en: "View All Events",
+    de: "Alle Events anzeigen",
+    ar: "عرض كل الفعاليات",
+  },
   "events.more": { en: "More detail", de: "Mehr Details", ar: "تفاصيل أكثر" },
   "events.empty": {
     en: "No events found.",
@@ -224,7 +228,11 @@ export const texts = {
     de: "Eventsysteme, Livestreaming, digitale Seiten und Medientools, um das Event professionell umzusetzen.",
     ar: "أنظمة الفعاليات والبث المباشر والصفحات الرقمية وأدوات الوسائط لإدارة الفعالية وتقديمها باحترافية.",
   },
-  "organized.cta": { en: "Request a quote", de: "Angebot anfordern" },
+  "organized.cta": {
+    en: "Request a quote",
+    de: "Angebot anfordern",
+    ar: "اطلب عرض سعر",
+  },
 
   "stats.1.value": { en: "04", de: "04", ar: "04" },
   "stats.1.label": {
@@ -310,6 +318,7 @@ export const texts = {
   "faq.3.q": {
     en: "Is Prowem free during the beta?",
     de: "Ist Prowem während der Beta kostenlos?",
+    ar: "هل Prowem مجاني خلال الفترة التجريبية؟",
   },
   "faq.3.a": {
     en: "Yes, all core services are 100% free while we are in beta.",
@@ -398,4 +407,6 @@ export const settings = [
   ["internal_ref", "JwMoJab04sSlKg=="],
 ] satisfies SettingSeedData[];
 
-export const extras = [["footer.tagline", "ar", "LAEtX8+AkcHGS00z"]] satisfies TranslationExtra[];
+export const extras = [
+  ["footer.tagline", "ar", "LAEtX8+AkcHGS00z"],
+] satisfies TranslationExtra[];
