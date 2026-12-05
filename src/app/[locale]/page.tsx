@@ -1,3 +1,5 @@
+/** @format */
+
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Partners from "@/components/Partners";
@@ -30,7 +32,9 @@ function firstSearchParam(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : value;
 }
 
-function getEventStatus(value: string | string[] | undefined): EventStatus | undefined {
+function getEventStatus(
+  value: string | string[] | undefined,
+): EventStatus | undefined {
   const status = firstSearchParam(value);
   switch (status) {
     case "all":
@@ -43,7 +47,9 @@ function getEventStatus(value: string | string[] | undefined): EventStatus | und
   }
 }
 
-function getFaqQuestion(value: string | string[] | undefined): FaqQuestion | undefined {
+function getFaqQuestion(
+  value: string | string[] | undefined,
+): FaqQuestion | undefined {
   const question = firstSearchParam(value);
   switch (question) {
     case "1":
@@ -73,7 +79,7 @@ export default async function Page(props: LocalePageProps) {
       <Hero locale={locale} />
       <Partners locale={locale} />
       <Services locale={locale} />
-      <Paperwork />
+      <Paperwork locale={locale} />
       <Events locale={locale} status={status} />
       <Organized locale={locale} />
       <Stats locale={locale} />
