@@ -60,9 +60,10 @@ export default async function Header({ locale }: HeaderProps) {
 
   try {
     const rows = db
-      .prepare<[Locale], NavigationRow>(
-        "SELECT key, value FROM translations WHERE locale = ? AND key LIKE 'nav.%'",
-      )
+      .prepare<
+        [Locale],
+        NavigationRow
+      >("SELECT key, value FROM translations WHERE locale = ? AND key LIKE 'nav.%'")
       .all(locale);
 
     for (const row of rows) {
@@ -88,9 +89,7 @@ export default async function Header({ locale }: HeaderProps) {
             <a href="#lifecycle">
               {navigation["nav.lifecycle"] ?? "Lifecycle"}
             </a>
-            <a href="#services">
-              {navigation["nav.services"] ?? "Services"}
-            </a>
+            <a href="#services">{navigation["nav.services"] ?? "Services"}</a>
             <a href="#">{navigation["nav.clubs"] ?? "For Clubs"}</a>
             <a href="#">{navigation["nav.why"] ?? "Why Prowem"}</a>
             <span className="nav-link-unavailable">Details</span>
@@ -99,6 +98,7 @@ export default async function Header({ locale }: HeaderProps) {
             <div className="header-actions">
               <div className="langs" aria-label="Language selector">
                 <Link
+                  scroll={false}
                   href="/en"
                   className={locale === "en" ? "lang-active" : ""}
                   aria-current={locale === "en" ? "page" : undefined}
@@ -106,6 +106,7 @@ export default async function Header({ locale }: HeaderProps) {
                   EN
                 </Link>
                 <Link
+                  scroll={false}
                   href="/de"
                   className={locale === "de" ? "lang-active" : ""}
                   aria-current={locale === "de" ? "page" : undefined}
@@ -113,6 +114,7 @@ export default async function Header({ locale }: HeaderProps) {
                   DE
                 </Link>
                 <Link
+                  scroll={false}
                   href="/ar"
                   className={locale === "ar" ? "lang-active" : ""}
                   aria-current={locale === "ar" ? "page" : undefined}
