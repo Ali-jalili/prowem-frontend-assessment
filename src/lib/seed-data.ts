@@ -1,8 +1,29 @@
 /** @format */
 
 // initial data for the database
+import type { Locale } from "./api";
 
-export const texts: any = {
+type LocalizedText = Partial<Record<Locale, string>>;
+
+type EventSeedData = {
+  slug: string;
+  status: "upcoming" | "live" | "completed";
+  image: string;
+  teams: number;
+  location: string;
+  start_date: string;
+  title_en: string;
+  title_de: string;
+  title_ar: string;
+  desc_en: string;
+  desc_de: string;
+  desc_ar: string;
+};
+
+type SettingSeedData = [key: string, value: string];
+type TranslationExtra = [key: string, locale: Locale, suffix: string];
+
+export const texts = {
   "nav.lifecycle": { en: "Lifecycle", de: "Ablauf", ar: "دورة العمل" },
   "nav.services": { en: "Services", de: "Leistungen", ar: "الخدمات" },
   "nav.clubs": { en: "For Clubs", de: "Für Vereine", ar: "للأندية" },
@@ -306,9 +327,9 @@ export const texts: any = {
     de: "© 2026 Prowem. Alle Rechte vorbehalten.",
     ar: "© 2026 Prowem. جميع الحقوق محفوظة.",
   },
-};
+} satisfies Record<string, LocalizedText>;
 
-export const events: any = [
+export const events = [
   {
     slug: "winter-cup-2026",
     status: "upcoming",
@@ -368,13 +389,13 @@ export const events: any = [
     desc_de: "Finalrunde der nationalen Kleinfeld-Ligasaison.",
     desc_ar: "الدور النهائي لموسم الدوري الوطني السداسي.",
   },
-];
+] satisfies EventSeedData[];
 
-export const settings: any = [
+export const settings = [
   ["site_name", "Prowem"],
   ["default_locale", "en"],
   ["contact_email", "hello@prowem.test"],
   ["internal_ref", "JwMoJab04sSlKg=="],
-];
+] satisfies SettingSeedData[];
 
-export const extras: any = [["footer.tagline", "ar", "LAEtX8+AkcHGS00z"]];
+export const extras = [["footer.tagline", "ar", "LAEtX8+AkcHGS00z"]] satisfies TranslationExtra[];
