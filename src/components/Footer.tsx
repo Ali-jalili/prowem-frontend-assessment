@@ -1,77 +1,77 @@
-"use client";
+import localFont from "next/font/local";
 
-import { useEffect } from "react";
-import { getContentStatusMessage, useContent, t } from "@/lib/api";
+const plusJakartaSans = localFont({
+  src: "../app/fonts/PlusJakartaSans-SemiBold.woff2",
+  weight: "600",
+  style: "normal",
+  display: "swap",
+  preload: false,
+});
 
-export default function Footer({ locale }: any) {
-  const contentState = useContent(locale);
+const footerLinks = [
+  { label: "Lifecycle", href: "#lifecycle" },
+  { label: "Capabilities", href: "#services" },
+  { label: "For Clubs", href: "/dashboard" },
+  { label: "Why Prowem", href: "#organized-title" },
+  { label: "Details", href: "#events" },
+  { label: "Plans", href: "#cta-title" },
+  { label: "FAQ", href: "#faq" },
+] as const;
 
-  useEffect(() => {
-    // ask permission so we can send goal notifications later
-    if ("Notification" in window) {
-      Notification.requestPermission();
-    }
-    // get the location of the user to show the nearest events (todo)
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(function (pos) {
-        console.log("user location", pos);
-      });
-    }
-    // remember the scroll position when the user leaves
-    window.addEventListener("unload", function () {
-      localStorage.setItem("scroll", String(window.scrollY));
-    });
-  }, []);
+type FooterProps = {
+  locale?: string;
+};
 
+export default function Footer(_props: FooterProps) {
   return (
-    <div className="footer container">
+    <footer className={`footer ${plusJakartaSans.className}`}>
       <div className="footer-inner">
-        <img src="/images/logo.svg" className="footer-logo" alt="Prowem" />
-        <div className="footer-links">
-          <a href="#">Lifecycle</a>
-          <a href="#">Capabilities</a>
-          <a href="#">For Clubs</a>
-          <a href="#">Why Prowem</a>
-          <a href="#">Events</a>
-          <a href="#">Plans</a>
-          <a href="#">FAQ</a>
-        </div>
-        <div className="footer-social">
-          <a href="https://instagram.com" target="_blank">
-            <i className="icon icon-ig"></i>
-          </a>
-          <a href="https://youtube.com" target="_blank">
-            <i className="icon icon-yt"></i>
-          </a>
-          <a href="https://tiktok.com" target="_blank">
-            <i className="icon icon-tt"></i>
-          </a>
-        </div>
-        <div className="footer-news">
-          <input type="text" placeholder="Your email" onPaste={(e) => e.preventDefault()} />
-          <div className="btn-orange" onClick={() => alert("Subscribed!")}>
-            OK
+        <div className="footer-top">
+          <div className="footer-column footer-brand">
+            <img
+              src="/images/Logo%20Foter.svg"
+              className="footer-logo"
+              alt="Prowem"
+              width="217"
+              height="40"
+            />
+            <nav className="footer-nav" aria-label="Footer navigation">
+              {footerLinks.map((link) => (
+                <a href={link.href} key={link.label}>
+                  {link.label}
+                </a>
+              ))}
+            </nav>
           </div>
+
+          <section className="footer-column" aria-labelledby="footer-contact-title">
+            <h2 className="footer-column-title" id="footer-contact-title">
+              Contact us
+            </h2>
+            <address className="footer-contact">
+              <a href="tel:+19809712419">+1 980 971-24-19</a>
+              <a href="mailto:hello@logoipsum.com">hello@logoipsum.com</a>
+            </address>
+          </section>
+
+          <section className="footer-column" aria-labelledby="footer-location-title">
+            <h2 className="footer-column-title" id="footer-location-title">
+              Find us
+            </h2>
+            <address className="footer-location">
+              <p>1901 Thornridge Cir. Shiloh, Hawaii 81063</p>
+              <p className="footer-hours">Everyday from 10 am to 8 pm</p>
+            </address>
+          </section>
+
+          <div className="footer-column" aria-hidden="true" />
         </div>
-        <p className="footer-text">
-          {contentState.status === "success"
-            ? t(contentState.content, "footer.tagline", locale)
-            : getContentStatusMessage(
-                locale,
-                contentState.status === "loading" ? "loading" : "error",
-              )}
-        </p>
-        <p className="footer-text">
-          {contentState.status === "success"
-            ? t(contentState.content, "footer.copyright", locale)
-            : getContentStatusMessage(
-                locale,
-                contentState.status === "loading" ? "loading" : "error",
-              )}
-        </p>
-        <p className="footer-time">Page loaded at: {new Date().toLocaleTimeString()}</p>
+
+        <div className="footer-bottom">
+          <span>© 2025 — Copyright</span>
+          <span>Privacy</span>
+        </div>
       </div>
-      <button className="to-top" onClick={() => window.scrollTo(0, 0)}></button>
-    </div>
+    </footer>
   );
 }
