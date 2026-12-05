@@ -172,9 +172,11 @@ p {
 /* ---------- hero ---------- */
 
 .hero {
-  text-align: left;
+  position: relative;
+  text-align: start;
   width: 100%;
-  min-height: 640px;
+  min-height: clamp(600px, 53.34vw, 760px);
+  box-sizing: border-box;
   background-color: transparent;
   background-image: url("/images/Hero/Desktop%20Hero.png");
   background-size: cover;
@@ -183,13 +185,14 @@ p {
 }
 
 .hero-top {
-  overflow: hidden;
+  overflow: visible;
 }
 
 .hero-left {
-  float: left;
-  width: 480px;
-  padding-top: 50px;
+  width: min(100%, 650px);
+  padding-top: clamp(40px, 5vw, 72px);
+  padding-bottom: 32px;
+  box-sizing: border-box;
 }
 
 .hero-live {
@@ -199,12 +202,15 @@ p {
 }
 
 .hero-title {
-  font-size: 100px;
+  width: 100%;
+  margin: 0 0 20px;
+  font-size: clamp(3.5rem, 6.8vw, 6.25rem);
   font-weight: 400;
-  line-height: 110px;
+  line-height: 1.04;
   letter-spacing: 0;
   color: #EBECEE;
-  text-align: left;
+  text-align: start;
+  overflow-wrap: anywhere;
 }
 
 .skeleton {
@@ -223,7 +229,9 @@ p {
   align-items: flex-start;
   justify-content: center;
   gap: 0.2em;
-  height: 2.2em;
+  min-height: 2.2em;
+  height: auto;
+  margin-bottom: 20px;
 }
 
 .hero-title-skeleton span {
@@ -240,13 +248,15 @@ p {
 }
 
 .hero-sub {
-  font-size: 17px;
+  width: min(100%, 42rem);
+  margin: 0 0 24px;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
   font-weight: 300;
-  line-height: 24px;
-  letter-spacing: 0.51px;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
   color: #E4E4E4;
-  width: 330px;
-  text-align: left;
+  text-align: start;
+  overflow-wrap: anywhere;
 }
 
 .hero-sub-skeleton {
@@ -254,7 +264,9 @@ p {
   flex-direction: column;
   justify-content: center;
   gap: 8px;
-  height: 72px;
+  min-height: 72px;
+  height: auto;
+  margin-bottom: 24px;
 }
 
 .hero-sub-skeleton span {
@@ -274,12 +286,12 @@ p {
 }
 
 .hero-features {
-  display: flex;
-  flex-wrap: nowrap;
-  flex-direction: row;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
-  height: 51px;
-  width: 587px;
+  gap: 12px 16px;
+  width: min(100%, 590px);
+  height: auto;
   background: transparent;
   border: none;
   padding: 0;
@@ -287,15 +299,17 @@ p {
 
 .hero-features > div {
   display: flex;
-  flex-direction: row;
   align-items: center;
-  height: 100%;
+  min-width: 0;
+  height: auto;
 }
 
 .hero-feature {
   display: flex;
   align-items: center;
-  height: 100%;
+  min-width: 0;
+  height: auto;
+  gap: 10px;
   font-size: 14px;
   font-weight: 300;
   letter-spacing: 0;
@@ -310,13 +324,16 @@ p {
 }
 
 .hero-feature .hero-feature-text {
-  white-space: pre-line;
+  min-width: 0;
+  white-space: normal;
   text-transform: capitalize;
-  margin-left: 12px;
-  height: 44px;
+  margin-inline-start: 2px;
+  height: auto;
+  min-height: 44px;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  overflow-wrap: anywhere;
 }
 
 .hero-feature-text-skeleton {
@@ -338,15 +355,15 @@ p {
 }
 
 .hero-feature-divider {
-  width: 1px;
-  height: 51px;
-  margin: 0 8px;
-  background: #2F3841;
-  flex: 0 0 1px;
+  display: none;
 }
 
 .hero-buttons {
-  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 28px;
 }
 
 .btn-orange {
@@ -377,6 +394,7 @@ p {
 }
 
 .hero .link-white {
+  margin: 0;
   color: #E4E4E4;
   font-size: 16px;
   font-weight: 600;
@@ -415,6 +433,13 @@ p {
   background: rgba(228, 228, 228, 0.2);
   text-decoration: none;
   vertical-align: middle;
+}
+
+@media (min-width: 1200px) {
+  .hero-features {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
 }
 
 /* ---------- partners ---------- */
@@ -2091,9 +2116,25 @@ p {
   -webkit-backdrop-filter: blur(150px);
 }
 
-.faq-item.is-open {
+.faq-item[open] {
   height: auto;
   flex-basis: auto;
+  border-color: rgba(255, 98, 73, 0.35);
+}
+
+.faq-item summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary:focus-visible {
+  outline: 2px solid #ff6249;
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 
 .faq-q {
@@ -2156,9 +2197,15 @@ p {
 }
 
 .faq-a {
-  padding: 0 14px 14px;
-  font-size: 12px;
-  color: #666;
+  padding: 16px 14px 14px;
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: 0.03em;
+  color: #e4e4e4;
+}
+
+.faq-a p {
+  margin: 0;
 }
 
 @media (min-width: 768px) and (max-width: 1199px) {
@@ -2834,10 +2881,11 @@ p {
   }
 
   .hero {
-    min-height: calc(100vw * 2.24);
+    min-height: calc(100vw * 2.24 + 40px);
     background-image: url("/images/Hero/Mobile%20Hero%20BG%201.png");
     background-size: 100% auto;
-    background-position: center top;
+    background-position: center 40px;
+    background-attachment: scroll;
   }
 
   .hero-top {
@@ -2846,19 +2894,22 @@ p {
   }
 
   .hero-left {
-    float: none;
-    width: min(360px, 100%);
-    padding: 50px 0 0;
+    width: min(100%, 560px);
+    padding: clamp(36px, 9vw, 56px) 0 0;
     box-sizing: border-box;
   }
 
   .hero-title {
     width: 100%;
-    height: 108px;
-    font-size: 60px;
-    line-height: 66px;
+    margin-bottom: 16px;
+    font-size: clamp(2.75rem, 11vw, 4rem);
+    line-height: 1.06;
     letter-spacing: 0;
     text-align: center;
+  }
+
+  .hero-left[dir="rtl"] .hero-title {
+    font-size: clamp(2.5rem, 10vw, 3.75rem);
   }
 
   .hero-title-skeleton {
@@ -2867,17 +2918,16 @@ p {
 
   .hero-sub {
     width: 100%;
-    height: 48px;
-    margin: 32px 0;
-    font-size: 17px;
-    line-height: 24px;
-    letter-spacing: 0.51px;
+    margin: 0 0 24px;
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
     text-align: center;
   }
 
   .hero-sub-skeleton {
     align-items: center;
-    height: 48px;
+    min-height: 48px;
   }
 
   .hero-sub-skeleton span:nth-child(3) {
@@ -2914,7 +2964,7 @@ p {
   }
 
   .hero .btn-orange .cta-arrow {
-    margin-left: 8px;
+    margin-inline-start: 8px;
   }
 
   .partners {

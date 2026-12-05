@@ -87,7 +87,7 @@ export default async function Page(props: LocalePageProps) {
       <Organized locale={locale} />
       <Stats locale={locale} />
       <Cta locale={locale} />
-      <Faq locale={locale} open={faq} status={status} />
+      <Faq locale={locale} open={faq} />
       <Footer locale={locale} />
     </div>
   );

@@ -1,14 +1,14 @@
+/** @format */
+
 import { openDb } from "@/lib/db";
 import localFont from "next/font/local";
 import type { Locale } from "@/lib/api";
 
 type FaqQuestion = "1" | "2" | "3";
-type EventStatus = "all" | "live" | "upcoming" | "completed";
 
 type FaqProps = {
   locale: Locale;
   open?: FaqQuestion;
-  status?: EventStatus;
 };
 
 type TranslationRow = {
@@ -34,14 +34,15 @@ const ubuntuLight = localFont({
   style: "normal",
 });
 
-export default async function Faq({ locale, open, status }: FaqProps) {
+export default async function Faq({ locale, open }: FaqProps) {
   const db = openDb();
   let rows: TranslationRow[];
   try {
     rows = db
-      .prepare<[string, string], TranslationRow>(
-        "SELECT key, value FROM translations WHERE locale = ? AND key LIKE ?",
-      )
+      .prepare<
+        [string, string],
+        TranslationRow
+      >("SELECT key, value FROM translations WHERE locale = ? AND key LIKE ?")
       .all(locale, "faq.%");
   } finally {
     db.close();
@@ -89,37 +90,28 @@ export default async function Faq({ locale, open, status }: FaqProps) {
           {questions.map(({ id, number, question, answer }) => {
             const isOpen = open === id;
             const answerId = `faq-answer-${id}`;
-            const params = new URLSearchParams();
-            if (status) params.set("status", status);
-            if (!isOpen) params.set("faq", id);
-            const href = `?${params.toString()}#faq`;
-            const content = (
-              <>
-                <span className={`faq-question-group ${bebasNeue.className}`}>
-                  <span className="faq-number">{number}</span>
-                  <span className="faq-question">{question}</span>
-                </span>
-                <span className="faq-arrow" aria-hidden="true" />
-              </>
-            );
 
             return (
-              <div
+              <details
                 className={`faq-item${isOpen ? " is-open" : ""}`}
+                open={isOpen}
                 key={id}
               >
-                <a
-                  href={href}
+                <summary
                   className="faq-q"
                   aria-expanded={isOpen}
                   aria-controls={answerId}
                 >
-                  {content}
-                </a>
-                <div id={answerId} className="faq-a" hidden={!isOpen}>
-                  {answer}
+                  <span className={`faq-question-group ${bebasNeue.className}`}>
+                    <span className="faq-number">{number}</span>
+                    <span className="faq-question">{question}</span>
+                  </span>
+                  <span className="faq-arrow" aria-hidden="true" />
+                </summary>
+                <div id={answerId} className="faq-a" dir="auto">
+                  <p>{answer}</p>
                 </div>
-              </div>
+              </details>
             );
           })}
         </div>
