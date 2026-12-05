@@ -26,6 +26,11 @@ type TranslationExtra = [key: string, locale: Locale, suffix: string];
 export const texts = {
   "nav.lifecycle": { en: "Lifecycle", de: "Ablauf", ar: "دورة العمل" },
   "nav.services": { en: "Services", de: "Leistungen", ar: "الخدمات" },
+  "nav.organizers": {
+    en: "For Organizers",
+    de: "F\u00fcr Veranstalter",
+    ar: "\u0644\u0645\u0646\u0638\u0645\u064a \u0627\u0644\u0641\u0639\u0627\u0644\u064a\u0627\u062a",
+  },
   "nav.clubs": { en: "For Clubs", de: "Für Vereine", ar: "للأندية" },
   "nav.why": { en: "Why Prowem", de: "Warum Prowem", ar: "لماذا Prowem" },
   "nav.events": { en: "Events", de: "Events", ar: "الفعاليات" },

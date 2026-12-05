@@ -39,6 +39,7 @@ export default function Cta({ locale }: { locale: Locale }) {
     return (
       <section
         className="cta cta-skeleton"
+        id="cta"
         aria-busy={contentState.status === "loading"}
         aria-label={
           contentState.status === "loading"
@@ -98,7 +99,7 @@ export default function Cta({ locale }: { locale: Locale }) {
   const buttonText = t(content, "cta.button", locale);
 
   return (
-    <section className="cta" aria-labelledby="cta-title">
+    <section className="cta" id="cta" aria-labelledby="cta-title">
       <div className="cta-content">
         <span className={`cta-eyebrow ${heeboLight.className}`}>
           {t(content, "cta.eyebrow", locale)}

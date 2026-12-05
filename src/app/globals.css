@@ -61,6 +61,15 @@ p {
   z-index: 99999999;
 }
 
+#services,
+#why-prowem,
+#organized,
+#events,
+#faq,
+#cta {
+  scroll-margin-top: 76px;
+}
+
 .header-inner {
   height: 60px;
   display: flex;
@@ -1333,6 +1342,10 @@ p {
   .events-skeleton-list .event-card {
     height: auto;
   }
+}
+
+.events-next-btn {
+  display: none;
 }
 
 /* ---------- organized ---------- */

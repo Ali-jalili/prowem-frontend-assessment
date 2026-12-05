@@ -1,42 +1,18 @@
 /** @format */
 
-import { openDb } from "@/lib/db";
 import type { Locale } from "@/lib/api";
 import localFont from "next/font/local";
 import Link from "next/link";
 import MobileMenu from "./MobileMenu";
+import {
+  HOME_NAVIGATION,
+  HOME_PRIMARY_CTA,
+  loadHomeNavigationLabels,
+} from "@/lib/home-navigation";
 
 type HeaderProps = {
   locale: Locale;
 };
-
-type NavigationKey =
-  | "nav.lifecycle"
-  | "nav.services"
-  | "nav.clubs"
-  | "nav.why"
-  | "nav.plans"
-  | "nav.faq"
-  | "nav.cta";
-
-type NavigationRow = {
-  key: string;
-  value: string;
-};
-
-type NavigationTranslations = Partial<Record<NavigationKey, string>>;
-
-function isNavigationKey(key: string): key is NavigationKey {
-  return (
-    key === "nav.lifecycle" ||
-    key === "nav.services" ||
-    key === "nav.clubs" ||
-    key === "nav.why" ||
-    key === "nav.plans" ||
-    key === "nav.faq" ||
-    key === "nav.cta"
-  );
-}
 
 const plusJakartaSans = localFont({
   src: "../app/fonts/PlusJakartaSans-SemiBold.woff2",
@@ -55,25 +31,7 @@ const ubuntu = localFont({
 });
 
 export default async function Header({ locale }: HeaderProps) {
-  const db = openDb();
-  const navigation: NavigationTranslations = {};
-
-  try {
-    const rows = db
-      .prepare<
-        [Locale],
-        NavigationRow
-      >("SELECT key, value FROM translations WHERE locale = ? AND key LIKE 'nav.%'")
-      .all(locale);
-
-    for (const row of rows) {
-      if (isNavigationKey(row.key)) {
-        navigation[row.key] = row.value;
-      }
-    }
-  } finally {
-    db.close();
-  }
+  const navigation = loadHomeNavigationLabels(locale);
 
   return (
     <div id="header">
@@ -86,15 +44,11 @@ export default async function Header({ locale }: HeaderProps) {
             id="primary-navigation"
             className={`nav ${plusJakartaSans.className}`}
           >
-            <a href="#lifecycle">
-              {navigation["nav.lifecycle"] ?? "Lifecycle"}
-            </a>
-            <a href="#services">{navigation["nav.services"] ?? "Services"}</a>
-            <a href="#">{navigation["nav.clubs"] ?? "For Clubs"}</a>
-            <a href="#">{navigation["nav.why"] ?? "Why Prowem"}</a>
-            <span className="nav-link-unavailable">Details</span>
-            <a href="#">{navigation["nav.plans"] ?? "Plans"}</a>
-            <a href="#faq">{navigation["nav.faq"] ?? "FAQ"}</a>
+            {HOME_NAVIGATION.map(({ translationKey, href }) => (
+              <a href={href} key={translationKey}>
+                {navigation[translationKey] ?? translationKey}
+              </a>
+            ))}
             <div className="header-actions">
               <div className="langs" aria-label="Language selector">
                 <Link
@@ -122,8 +76,12 @@ export default async function Header({ locale }: HeaderProps) {
                   AR
                 </Link>
               </div>
-              <a href="#" className={`header-btn ${ubuntu.className}`}>
-                {navigation["nav.cta"] ?? "nav.cta"}
+              <a
+                href={HOME_PRIMARY_CTA.href}
+                className={`header-btn ${ubuntu.className}`}
+              >
+                {navigation[HOME_PRIMARY_CTA.translationKey] ??
+                  HOME_PRIMARY_CTA.translationKey}
               </a>
             </div>
           </nav>

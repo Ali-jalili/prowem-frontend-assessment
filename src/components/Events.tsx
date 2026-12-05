@@ -58,6 +58,7 @@ export function EventsSkeleton() {
   return (
     <section
       className={`events events-skeleton ${bebasNeue.className}`}
+      id="events"
       aria-busy="true"
       aria-label="Loading events"
     >

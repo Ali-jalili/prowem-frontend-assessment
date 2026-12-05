@@ -1,4 +1,6 @@
 import localFont from "next/font/local";
+import type { Locale } from "@/lib/api";
+import { HOME_NAVIGATION, loadHomeNavigationLabels } from "@/lib/home-navigation";
 
 const plusJakartaSans = localFont({
   src: "../app/fonts/PlusJakartaSans-SemiBold.woff2",
@@ -8,21 +10,13 @@ const plusJakartaSans = localFont({
   preload: false,
 });
 
-const footerLinks = [
-  { label: "Lifecycle", href: "#lifecycle" },
-  { label: "Capabilities", href: "#services" },
-  { label: "For Clubs", href: "/dashboard" },
-  { label: "Why Prowem", href: "#organized-title" },
-  { label: "Details", href: "#events" },
-  { label: "Plans", href: "#cta-title" },
-  { label: "FAQ", href: "#faq" },
-] as const;
-
 type FooterProps = {
-  locale?: string;
+  locale: Locale;
 };
 
-export default function Footer(_props: FooterProps) {
+export default function Footer({ locale }: FooterProps) {
+  const navigation = loadHomeNavigationLabels(locale);
+
   return (
     <footer className={`footer ${plusJakartaSans.className}`}>
       <div className="footer-inner">
@@ -36,9 +30,9 @@ export default function Footer(_props: FooterProps) {
               height="40"
             />
             <nav className="footer-nav" aria-label="Footer navigation">
-              {footerLinks.map((link) => (
-                <a href={link.href} key={link.label}>
-                  {link.label}
+              {HOME_NAVIGATION.map(({ translationKey, href }) => (
+                <a href={href} key={translationKey}>
+                  {navigation[translationKey] ?? translationKey}
                 </a>
               ))}
             </nav>

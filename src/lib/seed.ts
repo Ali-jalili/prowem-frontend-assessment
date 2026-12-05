@@ -29,6 +29,20 @@ export function seed(db: Database.Database) {
       }
     }
 
+    const organizerTranslation = texts["nav.organizers"];
+    const insertOrganizerTranslationIfMissing = db.prepare(
+      "INSERT INTO translations (key, locale, value) SELECT ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM translations WHERE key = ? AND locale = ?)",
+    );
+    for (const locale of ["en", "de", "ar"] as const) {
+      insertOrganizerTranslationIfMissing.run(
+        "nav.organizers",
+        locale,
+        organizerTranslation[locale],
+        "nav.organizers",
+        locale,
+      );
+    }
+
     const eventsCount = db
       .prepare<[], { c: number }>("SELECT COUNT(*) as c FROM events")
       .get();

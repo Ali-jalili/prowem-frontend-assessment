@@ -38,7 +38,7 @@ export default function Paperwork({ locale }: PaperworkProps) {
     return (
       <section
         className="paperwork paperwork-skeleton"
-        id="lifecycle"
+        id="why-prowem"
         aria-busy={contentState.status === "loading"}
       >
         <div className="paperwork-inner container">
@@ -133,7 +133,7 @@ export default function Paperwork({ locale }: PaperworkProps) {
   return (
     <section
       className="paperwork"
-      id="lifecycle"
+      id="why-prowem"
       aria-labelledby="paperwork-title"
     >
       <div className="paperwork-inner container">

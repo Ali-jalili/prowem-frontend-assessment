@@ -54,6 +54,7 @@ export default function Organized({ locale }: { locale: Locale }) {
     return (
       <section
         className="organized organized-skeleton"
+        id="organized"
         aria-busy={contentState.status === "loading"}
         aria-label={
           contentState.status === "loading"
@@ -122,7 +123,11 @@ export default function Organized({ locale }: { locale: Locale }) {
   const mobileTitle1 = mobileTitleWords.join(" ");
 
   return (
-    <section className="organized" aria-labelledby="organized-title">
+    <section
+      className="organized"
+      id="organized"
+      aria-labelledby="organized-title"
+    >
       <div className="organized-inner container">
         <div className="organized-heading">
           <h2
